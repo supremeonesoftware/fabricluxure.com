@@ -43,9 +43,11 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cors())
+app.get("/", (req, res) => res.json({ status: "ok", message: "Fabric Luxure API is running" }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/uploads/custom_monograms", express.static(path.join(__dirname, "..", "uploads", "custom_monograms")));
 app.use("/uploads/home", express.static(path.join(__dirname, "..", "uploads", "home")));
+app.get("/", (req, res) => res.json({ status: "ok", message: "Fabric Luxure API is running" }));
 app.use('/api/contact', contactRoutes);
 app.use("/api/category", categoryRoutes);
 app.use('/api/auth', authRoutes);
