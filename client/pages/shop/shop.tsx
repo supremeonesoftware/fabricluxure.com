@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -80,6 +80,7 @@ function Shop() {
 
     // Pagination states
     const [currentPage, setCurrentPage] = useState(1);
+    const gridTopRef = useRef<HTMLDivElement>(null); // results bar, scrolled to when the page changes
     const [pageSize, setPageSize] = useState(24);
 
     // Responsive pageSize handler
@@ -368,14 +369,33 @@ function Shop() {
         return activeType ? activeType.name : "All Products";
     };
 
+    // Page buttons with "…" gaps when there are many pages
+    const pageNumbers: (number | "gap")[] = (() => {
+        if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+        const set = new Set([1, totalPages, activePage - 1, activePage, activePage + 1]);
+        const list = [...set].filter(p => p >= 1 && p <= totalPages).sort((a, b) => a - b);
+        const out: (number | "gap")[] = [];
+        list.forEach((p, i) => { if (i > 0 && p - (list[i - 1] as number) > 1) out.push("gap"); out.push(p); });
+        return out;
+    })();
+
+    const goToPage = (page: number) => {
+        setCurrentPage(page);
+        gridTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
     if (loading) {
         return (
-            <div className='bg-tertiary py-12 md:py-16 w-full flex flex-col items-center justify-center overflow-hidden font-sans min-h-[600px]'>
-                <h1 className="text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center mb-8">
-                    ( shop )
-                </h1>
-                <div className="text-light/60 font-sans text-sm animate-pulse tracking-widest uppercase">
-                    Loading Shop Catalog...
+            <div className='bg-[#F8F4EC] py-14 md:py-20 w-full font-sans min-h-[600px] px-4 sm:px-8 lg:px-16'>
+                <div className='max-w-7xl mx-auto'>
+                    <div className='h-3 w-24 bg-[#0C1A3A]/10 rounded-full animate-pulse' />
+                    <div className='mt-4 h-9 w-64 bg-[#0C1A3A]/10 rounded-lg animate-pulse' />
+                    <div className='mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5'>
+                        {Array.from({ length: 8 }).map((_, i) => (
+                            <div key={i} className='aspect-square rounded-xl bg-[#0C1A3A]/[0.06] animate-pulse' />
+                        ))}
+                    </div>
+                    <p className="sr-only">Loading shop catalog…</p>
                 </div>
             </div>
         );
@@ -383,11 +403,17 @@ function Shop() {
 
     return (
         <>
-            <div className='bg-tertiary py-12 md:py-16 w-full flex flex-col items-center justify-center overflow-hidden font-sans'>
+            <div className='bg-[#F8F4EC] py-12 md:py-16 w-full flex flex-col items-center justify-center overflow-hidden font-sans'>
                 <div className='w-full flex flex-col'>
-                    <h1 className="text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center">
-                        shop
-                    </h1>
+                    <div className='px-4 sm:px-8 lg:px-16'>
+                        <div className='flex items-center gap-3'>
+                            <span className='h-px w-10 bg-[#B8902F]/50' />
+                            <span className='text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#B8902F]'>Shop</span>
+                        </div>
+                        <h1 className="mt-3 font-instrumentserif text-3xl sm:text-4xl lg:text-5xl text-[#0C1A3A] leading-tight">
+                            {getHeading()}
+                        </h1>
+                    </div>
                     <Filterby
                         selectedProductTypeId={selectedProductTypeId}
                         onProductTypeIdChange={handleProductTypeChange}
@@ -396,53 +422,56 @@ function Shop() {
                         onCategorySelect={handleCategorySelect}
                         visibleCategories={visibleCategories}
                     />
-                    {(selectedProductTypeId !== null || selectedCategory !== null) ? (
-                        <>
-                            <div className="flex items-center gap-2 text-xs sm:text-sm font-medium tracking-wider text-light/50 font-sans uppercase px-6 sm:px-12 lg:px-16 mt-10">
-                                <span
-                                    onClick={() => {
-                                        if (selectedCategory !== null) {
-                                            handleCategorySelect(null);
-                                        } else {
-                                            handleProductTypeChange(null);
-                                        }
-                                    }}
-                                    className="hover:text-light cursor-pointer transition-colors"
-                                >
-                                    {selectedProductTypeId !== null ? (productTypes.find(t => t.id === selectedProductTypeId)?.name || "All") : "All"}
-                                </span>
-                                {selectedCategory && (
-                                    <>
-                                        <span className="select-none text-light/30">/</span>
-                                        <span className="text-[#D4AF37] font-bold select-none">
-                                            {selectedCategory.name}
-                                        </span>
-                                    </>
-                                )}
-                            </div>
-                            <div className='flex flex-col sm:flex-row justify-center sm:justify-between items-center sm:items-end gap-4 sm:gap-0 mt-4 pt-2 px-6 sm:px-12 lg:px-16'>
-                                <h2 className="text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center">
-                                    All Products
-                                </h2>
-                                <span className="text-sm md:text-base text-light tracking-wide text-center sm:text-right">
-                                    Showing {paginatedProducts.length} of {totalProductsCount} Products
-                                </span>
-                            </div>
-                        </>
-                    ) : (
-                        <div className='flex flex-col sm:flex-row justify-center sm:justify-between items-center sm:items-end gap-4 sm:gap-0 mt-10 pt-2 px-6 sm:px-12 lg:px-16'>
-                            <h2 className="text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center">
-                                All Products
-                            </h2>
-                            <span className="text-sm md:text-base text-light tracking-wide text-center sm:text-right">
-                                Showing {paginatedProducts.length} of {totalProductsCount} Products
-                            </span>
+                    {/* Results bar: breadcrumb (click to step back) + count */}
+                    <div ref={gridTopRef} className='scroll-mt-28 mt-8 mx-4 sm:mx-8 lg:mx-16 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl bg-white border border-[#0C1A3A]/8 px-4 sm:px-5 py-3'>
+                        <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#4B4B4B] min-w-0">
+                            {(selectedProductTypeId !== null || selectedCategory !== null) ? (
+                                <>
+                                    <span
+                                        onClick={() => {
+                                            if (selectedCategory !== null) {
+                                                handleCategorySelect(null);
+                                            } else {
+                                                handleProductTypeChange(null);
+                                            }
+                                        }}
+                                        className="hover:text-[#B8902F] cursor-pointer transition-colors underline-offset-4 hover:underline"
+                                    >
+                                        {selectedProductTypeId !== null ? (productTypes.find(t => t.id === selectedProductTypeId)?.name || "All") : "All"}
+                                    </span>
+                                    {selectedCategory && (
+                                        <>
+                                            <span className="select-none text-[#0C1A3A]/25">/</span>
+                                            <span className="text-[#0C1A3A] font-semibold select-none truncate">
+                                                {selectedCategory.name}
+                                            </span>
+                                        </>
+                                    )}
+                                </>
+                            ) : (
+                                <span className="text-[#0C1A3A] font-semibold">All Products</span>
+                            )}
                         </div>
-                    )}
+                        <span className="text-xs sm:text-sm text-[#4B4B4B] shrink-0">
+                            Showing <span className="font-semibold text-[#0C1A3A]">{paginatedProducts.length}</span> of <span className="font-semibold text-[#0C1A3A]">{totalProductsCount}</span> products
+                        </span>
+                    </div>
                     {firstHalfProducts.length > 0 ? (
                         <Products list={firstHalfProducts} />
                     ) : (
-                        <div className="text-center text-light/50 py-12">No products found.</div>
+                        <div className="mx-4 sm:mx-8 lg:mx-16 mt-8 rounded-xl border border-dashed border-[#0C1A3A]/15 bg-white/60 py-14 text-center">
+                            <p className="font-instrumentserif text-2xl text-[#0C1A3A]">No products found</p>
+                            <p className="mt-2 text-sm text-[#4B4B4B]">Try another category or view all products.</p>
+                            {(selectedProductTypeId !== null || selectedCategory !== null) && (
+                                <button
+                                    type="button"
+                                    onClick={() => handleProductTypeChange(null)}
+                                    className="mt-5 inline-flex rounded-full bg-[#0C1A3A] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#B8902F] transition-colors cursor-pointer"
+                                >
+                                    View All Products
+                                </button>
+                            )}
+                        </div>
                     )}
                 </div>
             </div>
@@ -454,54 +483,55 @@ function Shop() {
 
             {/* Second half of products grid */}
             {secondHalfProducts.length > 0 && (
-                <div className='bg-tertiary pt-10 pb-6 w-full flex flex-col items-center justify-center overflow-hidden font-sans'>
+                <div className='bg-[#F8F4EC] pt-4 pb-2 w-full flex flex-col items-center justify-center overflow-hidden font-sans'>
                     <div className='w-full flex flex-col'>
                         <Products list={secondHalfProducts} />
                     </div>
                 </div>
             )}
 
-            {/* Pagination Controls Footer */}
-            <div className='bg-tertiary pb-12 md:pb-16 w-full flex flex-col items-center justify-center overflow-hidden font-sans'>
-                <div className='w-full flex flex-col'>
-                    <div className="px-6 sm:px-12 lg:px-16">
-                        <div
-                            className='group mt-12 flex flex-row md:grid md:grid-cols-3 justify-between items-center py-4 md:py-5 px-5 md:px-8 rounded-[14px] transition-shadow duration-[400ms] ease-in-out border border-[#D4AF37]/20 shadow-[0_12px_30px_rgba(0,0,0,0.25)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.35)]'
-                            style={{ background: 'linear-gradient(90deg, #132652 0%, #1C356B 50%, #132652 100%)' }}
-                        >
-                            <div className="flex justify-start order-1">
-                                <p className='text-[#F5F1E8] font-semibold tracking-[1px] uppercase text-sm md:text-[15px]'>
-                                    Page {String(activePage).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
-                                </p>
-                            </div>
-
-                            <div className="hidden md:flex justify-center order-2">
-                                <Image src="/images/FL New Logo Final.png" alt="logo" height={80} width={80} className='h-14 md:h-16 w-auto object-contain brightness-0 invert drop-shadow-[0_0_12px_rgba(212,175,55,0.20)]' />
-                            </div>
-
-                            <div className='flex justify-end gap-2 md:gap-3 order-3'>
+            {/* Pagination */}
+            <div className='bg-[#F8F4EC] pb-14 md:pb-20 w-full font-sans'>
+                {totalPages > 1 ? (
+                    <nav aria-label="Product pages" className="px-4 sm:px-8 lg:px-16 pt-10 flex flex-col items-center gap-3">
+                        <div className='flex items-center gap-1.5 sm:gap-2'>
+                            <button
+                                type='button'
+                                disabled={activePage === 1}
+                                onClick={() => goToPage(Math.max(1, activePage - 1))}
+                                className='w-10 h-10 rounded-full flex items-center justify-center border border-[#0C1A3A]/15 bg-white text-[#0C1A3A] transition-colors hover:bg-[#0C1A3A] hover:text-white disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1A3A] cursor-pointer'
+                                aria-label="Previous page"
+                            >
+                                <ChevronLeft size={18} />
+                            </button>
+                            {pageNumbers.map((p, i) => p === "gap" ? (
+                                <span key={`gap-${i}`} className="w-6 text-center text-[#0C1A3A]/40 select-none">…</span>
+                            ) : (
                                 <button
-                                    type='button'
-                                    disabled={activePage === 1}
-                                    onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-                                    className='w-9 h-9 md:w-10 md:h-10 rounded-[10px] flex items-center justify-center transition-all duration-[350ms] ease-out disabled:bg-white/12 disabled:text-white/40 disabled:cursor-not-allowed disabled:hover:transform-none disabled:hover:shadow-none disabled:hover:bg-white/12 bg-[#D4AF37] text-[#132652] hover:bg-[#E6C068] hover:-translate-y-[3px] hover:shadow-[0_8px_18px_rgba(212,175,55,0.45)] active:scale-95 cursor-pointer'
-                                    aria-label="Previous page"
+                                    key={p}
+                                    type="button"
+                                    onClick={() => goToPage(p)}
+                                    aria-current={p === activePage ? "page" : undefined}
+                                    className={`min-w-10 h-10 px-3 rounded-full text-sm font-semibold transition-colors cursor-pointer ${p === activePage ? 'bg-[#0C1A3A] text-white' : 'bg-white border border-[#0C1A3A]/15 text-[#0C1A3A] hover:border-[#B8902F] hover:text-[#B8902F]'}`}
                                 >
-                                    <ChevronLeft size={20} strokeWidth={2.5} />
+                                    {p}
                                 </button>
-                                <button
-                                    type='button'
-                                    disabled={activePage === totalPages}
-                                    onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-                                    className='w-9 h-9 md:w-10 md:h-10 rounded-[10px] flex items-center justify-center transition-all duration-[350ms] ease-out disabled:bg-white/12 disabled:text-white/40 disabled:cursor-not-allowed disabled:hover:transform-none disabled:hover:shadow-none disabled:hover:bg-white/12 bg-[#D4AF37] text-[#132652] hover:bg-[#E6C068] hover:-translate-y-[3px] hover:shadow-[0_8px_18px_rgba(212,175,55,0.45)] active:scale-95 cursor-pointer'
-                                    aria-label="Next page"
-                                >
-                                    <ChevronRight size={20} strokeWidth={2.5} />
-                                </button>
-                            </div>
+                            ))}
+                            <button
+                                type='button'
+                                disabled={activePage === totalPages}
+                                onClick={() => goToPage(Math.min(totalPages, activePage + 1))}
+                                className='w-10 h-10 rounded-full flex items-center justify-center border border-[#0C1A3A]/15 bg-white text-[#0C1A3A] transition-colors hover:bg-[#0C1A3A] hover:text-white disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white disabled:hover:text-[#0C1A3A] cursor-pointer'
+                                aria-label="Next page"
+                            >
+                                <ChevronRight size={18} />
+                            </button>
                         </div>
-                    </div>
-                </div>
+                        <p className='text-xs uppercase tracking-wider text-[#4B4B4B]'>
+                            Page {activePage} of {totalPages}
+                        </p>
+                    </nav>
+                ) : null}
             </div>
         </>
     )

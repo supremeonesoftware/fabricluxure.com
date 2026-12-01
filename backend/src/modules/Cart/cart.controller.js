@@ -73,7 +73,7 @@ const addToCart = async (req, res) => {
     const qty = parseInt(quantity, 10) || 1;
 
     // Fetch product stock info
-    const [products] = await ConnectDB.query("SELECT stock_quantity, stock_unit FROM product_master WHERE pro_id = ?", [pro_id]);
+    const [products] = await ConnectDB.query("SELECT stock_quantity, stock_unit FROM product_master WHERE pro_id = ? AND (is_deleted = 0 OR is_deleted IS NULL)", [pro_id]);
     if (products.length === 0) {
       return res.status(404).json({ success: false, error: "Product not found." });
     }

@@ -321,7 +321,7 @@ export default function AdminBlogsPage() {
             
             <div className="pb-8">
               <label className="block text-[13px] font-bold uppercase tracking-wider text-[#D4AF37] mb-1">Blog Content *</label>
-              <div className="bg-white text-black rounded">
+              <div className="fl-theme-keep bg-white text-black rounded">
                   <Controller
                     name="blog_content"
                     control={control}

@@ -40,7 +40,7 @@ export default function FeaturedEvent({ featuredEvent, previewConfig }: Featured
   }, [previewConfig]);
 
   if (loading) {
-    return <div className="py-24 bg-[#081B46]"></div>;
+    return <div className="py-24 bg-[#EAF0F8]"></div>;
   }
 
   const activeConfig = previewConfig || cmsConfig;
@@ -75,17 +75,17 @@ export default function FeaturedEvent({ featuredEvent, previewConfig }: Featured
   };
 
   return (
-    <section className="bg-[#081B46] py-24 px-4 md:px-8 overflow-hidden">
-      <div className="max-w-[1400px] mx-auto">
+    <section className="bg-[#EAF0F8] py-16 md:py-24 px-4 md:px-8 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
         <motion.div
-          className="flex flex-col lg:flex-row items-stretch gap-0 border border-[#D4AF37]/30 group"
+          className="flex flex-col lg:flex-row items-stretch gap-0 rounded-2xl overflow-hidden bg-white border border-[#0C1A3A]/10 shadow-[0_20px_50px_-25px_rgba(12,26,58,0.35)] group"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
           variants={staggerContainer}
         >
           {/* Left Image / Video */}
-          <motion.div variants={fadeUp} className="w-full lg:w-1/2 relative min-h-[400px] lg:min-h-[500px] overflow-hidden">
+          <motion.div variants={fadeUp} className="w-full lg:w-1/2 relative min-h-[320px] lg:min-h-[480px] overflow-hidden bg-[#EFE8DC]">
             {featuredEvent.media_type === "Video" ? (
               <video
                 src={getMediaUrl(featuredEvent.event_media)}
@@ -106,24 +106,24 @@ export default function FeaturedEvent({ featuredEvent, previewConfig }: Featured
           </motion.div>
 
           {/* Right Content */}
-          <motion.div variants={fadeUp} className="w-full lg:w-1/2 p-10 md:p-16 lg:p-20 flex flex-col justify-center bg-[#05112E]">
+          <motion.div variants={fadeUp} className="w-full lg:w-1/2 p-10 md:p-16 lg:p-20 flex flex-col justify-center bg-white">
             <div className="inline-flex items-center gap-3 mb-6">
-              <span className="w-12 h-[1px] bg-[#D4AF37]" />
-              <span className="text-[#D4AF37] uppercase tracking-[0.2em] text-xs font-semibold">{activeConfig.section_title || "FEATURED EVENT"}</span>
+              <span className="w-12 h-[1px] bg-[#B8902F]/60" />
+              <span className="text-[#B8902F] uppercase tracking-[0.2em] text-xs font-semibold">{activeConfig.section_title || "FEATURED EVENT"}</span>
             </div>
 
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-6 leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-instrumentserif text-[#0C1A3A] mb-6 leading-tight">
               {featuredEvent.event_title}
             </h2>
 
-            <div className="flex flex-col md:flex-row md:items-center gap-4 text-slate-400 mb-8 font-mono text-sm">
+            <div className="flex flex-col md:flex-row md:items-center gap-4 text-slate-500 mb-8 font-mono text-sm">
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-[#D4AF37]" />
                 <span>{new Date(featuredEvent.event_date).toLocaleDateString()}</span>
               </div>
             </div>
 
-            <p className="text-slate-300 font-light leading-relaxed mb-10 text-lg opacity-90">
+            <p className="text-[#4B4B4B] font-light leading-relaxed mb-10 text-lg">
               {featuredEvent.short_description}
             </p>
           </motion.div>

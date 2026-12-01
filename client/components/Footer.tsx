@@ -95,204 +95,175 @@ function Footer({ forceShow = false }: FooterProps) {
       navLink: page.page_route
     }));
 
+  // Quick Links = main pages, Explore = everything else (+ FAQs, Corporate Orders). Same admin-driven links as before.
+  const QUICK_ROUTES = ["/", "/shop", "/about", "/events"];
+  const normalize = (route: string) => (route || "").toLowerCase().replace(/\/+$/, "") || "/";
+  const quickLinks = siteIndex.filter((d) => QUICK_ROUTES.includes(normalize(d.navLink)));
+  const exploreLinks = siteIndex.filter((d) => !QUICK_ROUTES.includes(normalize(d.navLink)));
+
+  const policyRouteMap: Record<string, string> = {
+    "shipping-policy": "/Conditions/shipping",
+    "terms-and-conditions": "/Conditions/termsconditions",
+    "cancellation-and-refunds": "/Conditions/returnexchangepolicy",
+    "privacy-policy": "/Conditions/privacypolicy",
+  };
+
   if (settings && settings.is_enabled === 0 && !forceShow) {
     return null;
   }
 
+  const GOLD = "#D4A72C";
+  const linkClass = "fl-footer-link inline-block text-[14.5px] leading-snug text-white/80 hover:text-[#D4A72C] transition-colors duration-200 text-left";
+  const socialClass = "flex items-center justify-center w-10 h-10 lg:w-9 lg:h-9 xl:w-10 xl:h-10 rounded-full border border-[#D4A72C]/45 text-[#D4A72C] hover:bg-[#D4A72C] hover:text-[#061630] transition-colors duration-300";
+  const colDivider = ""; // vertical gold dividers removed on request
+
+  const Heading = ({ children }: { children: React.ReactNode }) => (
+    <div className="mb-5 lg:mb-6">
+      <h3 className="font-semibold text-[#D4A72C] text-[12.5px] tracking-[0.18em] xl:tracking-[0.22em] uppercase leading-none whitespace-nowrap">{children}</h3>
+      <div className="w-8 h-px bg-[#D4A72C]/70 mt-3" />
+    </div>
+  );
+
   return (
-    <footer className="relative w-full bg-[#090909] font-sans overflow-hidden">
-      {/* Subtle Woven Linen Texture Overlay */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
-          opacity: 0.03
-        }}
-      />
+    <footer className="relative w-full bg-[#061630] font-sans overflow-hidden" style={{ borderTop: `1px solid ${GOLD}40` }}>
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-8 xl:px-14 pt-14 lg:pt-16 pb-8">
 
-      <div className="relative z-10 mx-auto max-w-[1600px] px-6 sm:px-12 lg:px-12 pt-[70px] pb-[40px]">
+        {/* Main footer: 1 col (mobile) -> 2 cols (tablet) -> 5 cols with gold dividers (desktop) */}
+        <div className="grid grid-cols-2 lg:grid-cols-[1.15fr_0.85fr_0.9fr_1fr_1.5fr] gap-x-6 lg:gap-x-0 gap-y-0">
 
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-24 mb-16">
-
-          {/* Column 1: Logo, Tagline, Socials */}
-          <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-8">
-            <div className="flex flex-col items-center lg:items-start animate-fade-in">
-              <Image
-                src="/images/FL New Logo Final.png"
-                alt="logo"
-                height={180}
-                width={180}
-                className="h-24 w-auto object-contain brightness-0 invert"
-              />
-              <p className="text-[16px] text-[#A5A5A5] font-serif italic mt-6 leading-relaxed max-w-[280px]">
-                {settings?.footer_description || "EXPERIENCE LUXURY LINEN LIKE NEVER BEFORE."}
-              </p>
-            </div>
-
-            <div className="flex items-center justify-center lg:justify-start gap-4 mt-2">
+          {/* 1. Brand */}
+          <div className="col-span-2 lg:col-span-1 flex flex-col items-center lg:items-start text-center lg:text-left pb-9 lg:pb-0 lg:pr-4 xl:pr-10 border-b border-[#D4A72C]/25 lg:border-b-0">
+            <Image
+              src="/images/FL New Logo Final.png"
+              alt="Fabric Luxure"
+              height={180}
+              width={180}
+              className="h-20 lg:h-24 w-auto object-contain brightness-0 invert"
+            />
+            <p className="mt-5 text-[13px] tracking-[0.12em] uppercase text-white/75 leading-relaxed max-w-[260px]">
+              {settings?.footer_description || "EXPERIENCE LUXURY LINEN LIKE NEVER BEFORE."}
+            </p>
+            <div className="flex items-center justify-center lg:justify-start gap-3 lg:gap-2.5 xl:gap-3 mt-6">
               {(!settings || settings.facebook_enabled === 1) && (
-                <Link
-                  href={settings?.facebook_url || social[0].link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-[42px] h-[42px] rounded-full border border-[rgba(212,175,55,0.35)] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black hover:scale-[1.08] transition-all duration-300"
-                >
-                  <Facebook size={18} strokeWidth={1.5} />
+                <Link href={settings?.facebook_url || social[0].link} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className={socialClass}>
+                  <Facebook size={17} strokeWidth={1.5} />
                 </Link>
               )}
               {(!settings || settings.instagram_enabled === 1) && (
-                <Link
-                  href={settings?.instagram_url || social[1].link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-[42px] h-[42px] rounded-full border border-[rgba(212,175,55,0.35)] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black hover:scale-[1.08] transition-all duration-300"
-                >
-                  <Instagram size={18} strokeWidth={1.5} />
+                <Link href={settings?.instagram_url || social[1].link} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={socialClass}>
+                  <Instagram size={17} strokeWidth={1.5} />
                 </Link>
               )}
               {(!settings || settings.x_enabled === 1) && (
-                <Link
-                  href={settings?.x_url || social[2].link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-[42px] h-[42px] rounded-full border border-[rgba(212,175,55,0.35)] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black hover:scale-[1.08] transition-all duration-300"
-                >
-                  <Twitter size={18} strokeWidth={1.5} />
+                <Link href={settings?.x_url || social[2].link} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={socialClass}>
+                  <Twitter size={17} strokeWidth={1.5} />
                 </Link>
               )}
               {(!settings || settings.youtube_enabled === 1) && (
-                <Link
-                  href={settings?.youtube_url || social[3].link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center w-[42px] h-[42px] rounded-full border border-[rgba(212,175,55,0.35)] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black hover:scale-[1.08] transition-all duration-300"
-                >
-                  <Youtube size={18} strokeWidth={1.5} />
+                <Link href={settings?.youtube_url || social[3].link} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className={socialClass}>
+                  <Youtube size={17} strokeWidth={1.5} />
                 </Link>
               )}
             </div>
           </div>
 
-          {/* Column 2: Links */}
-          <div className="flex flex-col items-center lg:items-start">
-            <div className="mb-8 flex flex-col items-center lg:items-start">
-              <h3 className="font-bold text-[#D4AF37] text-[20px] tracking-[0.8px] uppercase">QUICK LINKS</h3>
-              <div className="w-[60px] h-[2px] bg-[#D4AF37] mt-3"></div>
-            </div>
-            <div className="flex flex-col items-center lg:items-start gap-4">
-              {siteIndex.map((d) => (
-                <Link href={d.navLink} key={d.id} className="inline-block text-[16px] text-[#E5E5E5] hover:text-[#D4AF37] hover:translate-x-1 transition-all duration-300">
-                  {d.navText}
-                </Link>
+          {/* 2. Quick Links */}
+          <nav aria-label="Quick links" className={`col-span-1 pt-9 pb-9 lg:py-0 lg:px-5 xl:px-9 ${colDivider}`}>
+            <Heading>Quick Links</Heading>
+            <ul className="flex flex-col gap-3.5">
+              {quickLinks.map((d) => (
+                <li key={d.id}><Link href={d.navLink} className={linkClass}>{d.navText}</Link></li>
               ))}
-              <button
-                onClick={() => setIsCorporateModalOpen(true)}
-                className="inline-block text-[16px] text-[#E5E5E5] hover:text-[#D4AF37] hover:translate-x-1 transition-all duration-300"
-              >
-                Corporate Orders
-              </button>
-            </div>
-          </div>
+            </ul>
+          </nav>
 
-          {/* Column 3: Policy */}
-          <div className="flex flex-col items-center lg:items-start">
-            <div className="mb-8 flex flex-col items-center lg:items-start">
-              <h3 className="font-bold text-[#D4AF37] text-[20px] tracking-[0.8px] uppercase">POLICIES</h3>
-              <div className="w-[60px] h-[2px] bg-[#D4AF37] mt-3"></div>
-            </div>
-            <div className="flex flex-col items-center lg:items-start gap-4">
-              {policies.map((d) => {
-                const routeMap: Record<string, string> = {
-                  "shipping-policy": "/Conditions/shipping",
-                  "terms-and-conditions": "/Conditions/termsconditions",
-                  "cancellation-and-refunds": "/Conditions/returnexchangepolicy",
-                  "privacy-policy": "/Conditions/privacypolicy",
-                };
-                const href = routeMap[d.page_key] || "#";
-                return (
-                  <Link href={href} key={d.page_id} className="inline-block text-[16px] text-[#E5E5E5] hover:text-[#D4AF37] hover:translate-x-1 transition-all duration-300">
-                    {d.hero_title}
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
+          {/* 3. Explore */}
+          <nav aria-label="Explore" className={`col-span-1 pt-9 pb-9 lg:py-0 lg:px-5 xl:px-9 ${colDivider}`}>
+            <Heading>Explore</Heading>
+            <ul className="flex flex-col gap-3.5">
+              {exploreLinks.map((d) => (
+                <li key={d.id}><Link href={d.navLink} className={linkClass}>{d.navText}</Link></li>
+              ))}
+              {!siteIndex.some((d) => d.navLink === "/faqs") && (
+                <li><Link href="/faqs" className={linkClass}>FAQs</Link></li>
+              )}
+              <li>
+                <button type="button" onClick={() => setIsCorporateModalOpen(true)} className={`${linkClass} cursor-pointer`}>
+                  Corporate Orders
+                </button>
+              </li>
+            </ul>
+          </nav>
 
-          {/* Column 4: Contacts */}
-          <div className="flex flex-col items-center lg:items-start">
-            <div className="mb-8 flex flex-col items-center lg:items-start">
-              <h3 className="font-bold text-[#D4AF37] text-[20px] tracking-[0.8px] uppercase">GET IN TOUCH WITH US</h3>
-              <div className="w-[60px] h-[2px] bg-[#D4AF37] mt-3"></div>
-            </div>
-            <div className="flex flex-col items-center lg:items-start gap-6 w-full">
+          {/* 4. Policies */}
+          <nav aria-label="Policies" className={`col-span-2 md:col-span-1 pt-9 pb-9 lg:py-0 lg:px-5 xl:px-9 border-t border-[#D4A72C]/25 lg:border-t-0 ${colDivider}`}>
+            <Heading>Policies</Heading>
+            <ul className="flex flex-col gap-3.5">
+              {policies.map((d) => (
+                <li key={d.page_id}>
+                  <Link href={policyRouteMap[d.page_key] || "#"} className={linkClass}>{d.hero_title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
+          {/* 5. Get in touch */}
+          <div className={`col-span-2 md:col-span-1 pt-9 pb-2 lg:py-0 lg:pl-5 xl:pl-9 border-t border-[#D4A72C]/25 lg:border-t-0 ${colDivider}`}>
+            <Heading>Get In Touch</Heading>
+            <ul className="flex flex-col gap-5">
               {(!settings || settings.phone_enabled === 1) && (
-                <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 lg:gap-4 text-center lg:text-left group">
-                  <div className="mt-1 text-[#D4AF37]">
-                    <Phone size={20} strokeWidth={1.5} />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[14px] text-[#A5A5A5] uppercase tracking-wider">Phone</span>
-                    <a href={`tel:${settings?.phone_number || "+91 73050 15970"}`} className="text-[16px] text-[#E5E5E5] hover:text-[#D4AF37] transition-colors duration-300">
+                <li className="flex items-start gap-3.5">
+                  <span className="shrink-0 w-9 h-9 rounded-full border border-[#D4A72C]/40 text-[#D4A72C] flex items-center justify-center"><Phone size={16} strokeWidth={1.6} /></span>
+                  <div className="min-w-0">
+                    <span className="block text-[10.5px] text-white/50 uppercase tracking-[0.2em]">Phone</span>
+                    <a href={`tel:${settings?.phone_number || "+91 73050 15970"}`} className="text-[14.5px] text-white/90 hover:text-[#D4A72C] transition-colors">
                       {settings?.phone_number || "+91 73050 15970"}
                     </a>
                   </div>
-                </div>
+                </li>
               )}
-
               {(!settings || settings.email_enabled === 1) && (
-                <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 lg:gap-4 text-center lg:text-left group">
-                  <div className="mt-1 text-[#D4AF37]">
-                    <Mail size={20} strokeWidth={1.5} />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[14px] text-[#A5A5A5] uppercase tracking-wider">Email</span>
-                    <a href={`mailto:${settings?.email || "support@fabricluxure.com"}`} className="text-[16px] text-[#E5E5E5] hover:text-[#D4AF37] transition-colors duration-300">
+                <li className="flex items-start gap-3.5">
+                  <span className="shrink-0 w-9 h-9 rounded-full border border-[#D4A72C]/40 text-[#D4A72C] flex items-center justify-center"><Mail size={16} strokeWidth={1.6} /></span>
+                  <div className="min-w-0">
+                    <span className="block text-[10.5px] text-white/50 uppercase tracking-[0.2em]">Email</span>
+                    <a href={`mailto:${settings?.email || "support@fabricluxure.com"}`} className="text-[14.5px] text-white/90 hover:text-[#D4A72C] transition-colors break-all">
                       {settings?.email || "support@fabricluxure.com"}
                     </a>
                   </div>
-                </div>
+                </li>
               )}
-
               {(!settings || settings.address_enabled === 1) && (
-                <div className="flex flex-col lg:flex-row items-center lg:items-start gap-3 lg:gap-4 text-center lg:text-left group">
-                  <div className="mt-1 text-[#D4AF37]">
-                    <MapPin size={20} strokeWidth={1.5} />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="text-[14px] text-[#A5A5A5] uppercase tracking-wider">Address</span>
+                <li className="flex items-start gap-3.5">
+                  <span className="shrink-0 w-9 h-9 rounded-full border border-[#D4A72C]/40 text-[#D4A72C] flex items-center justify-center"><MapPin size={16} strokeWidth={1.6} /></span>
+                  <div className="min-w-0">
+                    <span className="block text-[10.5px] text-white/50 uppercase tracking-[0.2em]">Address</span>
                     <a
                       href={settings?.google_map_url || "https://maps.app.goo.gl/TDbC7gTuZhS57MxS6"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[16px] text-[#E5E5E5] hover:text-[#D4AF37] transition-colors duration-300 leading-relaxed max-w-[260px]"
+                      className="text-[14px] text-white/85 hover:text-[#D4A72C] transition-colors leading-relaxed"
                     >
                       {settings?.address ? (
-                        <span className="whitespace-pre-wrap">{settings.address}</span>
+                        <span className="whitespace-pre-line">{settings.address}</span>
                       ) : (
-                        <>Fabric Luxure A Brand Owned By <br />VIJAYLAKSHMI GLOBAL EMART (OPC) PRIVATE LIMITED<br />36/11, CHB Colony Street No-04, Velur road, Tiruchengode 637211, Namakkal Dt. Tamil Nadu.</>
+                        <>Fabric Luxure A Brand Owned By VIJAYLAKSHMI GLOBAL EMART (OPC) PRIVATE LIMITED<br />36/11, CHB Colony Street No-04, Velur road, Tiruchengode 637211, Namakkal Dt. Tamil Nadu.</>
                       )}
                     </a>
                   </div>
-                </div>
+                </li>
               )}
-
-            </div>
+            </ul>
           </div>
-
         </div>
 
-        {/* Premium Gradient Divider */}
-        <div className="w-full h-[1px] mb-8" style={{ background: 'linear-gradient(90deg, transparent, rgba(212,175,55,0.55), transparent)' }} />
-
-        {/* Bottom Copyright */}
-        <div className="text-center animate-fade-in">
-          <p className="text-[#9A9A9A] text-[14px] tracking-wide">
-            © 2026 | All Rights Reserved by <span className="text-[#D4AF37] font-semibold">Fabric Luxure</span>. Designed by Xplore Intellects
+        {/* Copyright */}
+        <div className="mt-10 lg:mt-14 h-px w-full bg-[#D4A72C]/50" />
+        <div className="pt-6 flex items-center justify-center text-center">
+          <p className="text-white/60 text-[13px] tracking-wide leading-relaxed">
+            © 2026. | All Rights Reserved by <span className="text-[#D4A72C] font-semibold">Fabric Luxure</span>. Designed by Xplore Intellects
           </p>
         </div>
-
       </div>
 
       <CorporateOrderModal
@@ -302,5 +273,4 @@ function Footer({ forceShow = false }: FooterProps) {
     </footer>
   );
 }
-
 export default Footer;

@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Plus, Upload, ChevronDown } from "lucide-react";
+import { Plus, Upload, ChevronDown, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { showAlert } from "../../../../utils/modalUtils";
 import { Category, Product } from "./ProductsTable";
 
 interface AddProductFormProps {
@@ -271,9 +272,32 @@ export default function AddProductForm({ initialProduct, onCancel, onSave }: Add
     }
   };
 
+  // Remove buttons (the change is saved with the product)
+  const removeCover = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setCoverImageFile(null);
+    setCoverImagePreview("");
+    if (coverInputRef.current) coverInputRef.current.value = "";
+  };
+
+  const removeAdditional = (index: number) => (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (index === 1) setAddImage1(null);
+    else if (index === 2) setAddImage2(null);
+    else if (index === 3) setAddImage3(null);
+    else if (index === 4) setAddImage4(null);
+    const ref = getAddonRef(index);
+    if (ref.current) ref.current.value = "";
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !selectedCatId) return;
+    // An existing product keeps its cover until a new one is uploaded, so a removed cover must be replaced.
+    if (initialProduct?.pro_img && !coverImageFile && !coverImagePreview) {
+      showAlert("warning", "Cover image needed", "You removed the cover image. Upload a new cover image before saving the product.");
+      return;
+    }
     try {
       const res = await onSave({
         cat_id: selectedCatId,
@@ -768,6 +792,15 @@ export default function AddProductForm({ initialProduct, onCancel, onSave }: Add
                   <Upload className="w-6 h-6 text-[#D4AF37] mb-1" />
                   <span className="text-[10px] uppercase font-mono tracking-wider">Change Cover Image</span>
                 </div>
+                <button
+                  type="button"
+                  onClick={removeCover}
+                  title="Remove cover image"
+                  aria-label="Remove cover image"
+                  className="absolute top-2 right-2 z-10 w-8 h-8 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </>
             ) : (
               <>
@@ -808,6 +841,15 @@ export default function AddProductForm({ initialProduct, onCancel, onSave }: Add
                           <Upload className="w-4 h-4 text-[#D4AF37] mb-1" />
                           <span className="text-[8px] uppercase font-mono tracking-wider">Change {num}</span>
                         </div>
+                        <button
+                          type="button"
+                          onClick={removeAdditional(num)}
+                          title={`Remove image ${num}`}
+                          aria-label={`Remove image ${num}`}
+                          className="absolute top-1 right-1 z-10 w-6 h-6 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
                       </>
                     ) : (
                       <>

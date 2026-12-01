@@ -12,11 +12,11 @@ function EveryConversationSection({ previewConfig, previewMode }: { previewConfi
     }
 
     return (
-        <div className='relative mx-auto mt-20 bg-primary w-full max-w-4xl rounded-xl p-8 sm:p-12 md:p-16 flex flex-col items-center justify-center text-center shadow-sm mb-10'>
-            <h2 className='mb-10 text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center'>
+        <div className='relative mx-auto mt-20 bg-white border border-[#0C1A3A]/10 w-full max-w-4xl rounded-2xl p-8 sm:p-12 md:p-16 flex flex-col items-center justify-center text-center shadow-sm mb-10'>
+            <h2 className='mb-8 text-center uppercase font-instrumentserif text-2xl md:text-3xl text-[#0C1A3A] tracking-wide leading-tight'>
                 {activeConfig.section_title || defaultTitle}
             </h2>
-            <p className='text-Pinball text-sm sm:text-base md:text-lg lg:text-xl font-normal leading-relaxed tracking-wide max-w-3xl pb-6 md:pb-8 select-none'>
+            <p className='text-[#4B4B4B] text-sm sm:text-base md:text-lg lg:text-xl font-normal leading-relaxed tracking-wide max-w-3xl pb-6 md:pb-8 select-none'>
                 {activeConfig.section_content || defaultContent}
             </p>
             <div

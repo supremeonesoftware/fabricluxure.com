@@ -145,7 +145,7 @@ export default function InventoryDashboard() {
   };
 
   return (
-    <div className="flex flex-col h-auto sm:h-full overflow-visible sm:overflow-hidden animate-fade-in text-white w-full px-3.5 sm:px-6">
+    <div className="flex flex-col animate-fade-in text-white w-full px-3.5 sm:px-6">
       <div className="shrink-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#102554] p-4 sm:p-6 rounded-xl border border-[#081A42]/50 text-left mb-6">
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-wider font-mono uppercase leading-tight">Inventory Management</h1>
@@ -229,7 +229,7 @@ export default function InventoryDashboard() {
         ) : (
           <>
             {/* Desktop Table View */}
-            <div className="hidden sm:block flex-1 overflow-auto w-full">
+            <div className="hidden sm:block overflow-x-auto w-full">
               <table className="w-full min-w-[800px] lg:min-w-full text-left border-collapse">
                 <thead className="sticky top-0 bg-[#102554] z-10 shadow-sm">
                   <tr className="text-gray-300 text-[10px] uppercase tracking-wider font-mono">

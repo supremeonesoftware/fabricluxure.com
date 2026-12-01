@@ -75,7 +75,7 @@ const ScaledPreview = ({ children, bg = "bg-transparent" }: { children: React.Re
   return (
     <div 
       ref={containerRef} 
-      className={`w-full relative overflow-hidden rounded border border-gray-800 shadow-2xl transition-all duration-300 ${bg}`}
+      className={`fl-theme-keep w-full relative overflow-hidden rounded border border-gray-800 shadow-2xl transition-all duration-300 ${bg}`}
       style={{ height: `${height}px` }}
     >
       <div 
@@ -1170,14 +1170,14 @@ export default function HomePageAdmin() {
 
     if (currentHero.is_enabled === 0) {
       return (
-        <div className="w-full min-h-[60vh] h-[60vh] flex flex-col items-center justify-center bg-gray-900 border border-gray-800 text-gray-500 rounded">
+        <div className="fl-theme-keep w-full min-h-[60vh] h-[60vh] flex flex-col items-center justify-center bg-gray-900 border border-gray-800 text-gray-500 rounded">
           Hero Section is Currently Disabled
         </div>
       );
     }
 
     return (
-      <div className="relative z-0 w-full min-h-[80vh] h-[80vh] rounded border border-gray-800 overflow-hidden shadow-2xl">
+      <div className="fl-theme-keep relative z-0 w-full min-h-[80vh] h-[80vh] rounded border border-gray-800 overflow-hidden shadow-2xl bg-[#050505]">
         <div className='relative z-0 w-full h-full flex items-center overflow-hidden px-6 md:px-16 lg:px-24'>
             {currentImage && (
               <img

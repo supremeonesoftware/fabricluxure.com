@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { ShieldCheck, Fingerprint, Truck, RotateCcw } from "lucide-react";
+import SectionHeading from "../home/SectionHeading";
 
 export default function WhyChooseFabricLuxure() {
   const features = [
@@ -25,16 +26,14 @@ export default function WhyChooseFabricLuxure() {
   ];
 
   return (
-    <section className="w-full bg-[#0C1A3A] pt-12 pb-24 px-4 sm:px-8 md:px-12 lg:px-16 relative flex justify-center">
+    <section className="w-full bg-[#EAF0F8] pt-14 pb-24 px-4 sm:px-8 md:px-12 lg:px-16 relative flex justify-center">
       <div className="max-w-7xl w-full relative">
 
-        {/* Main Cream Card */}
-        <div className="bg-[#FAF7F2] rounded-3xl p-6 pb-12 sm:p-12 lg:p-16 shadow-2xl border border-white/10 text-center relative mx-2 sm:mx-0">
+        {/* Main Card */}
+        <div className="bg-white rounded-3xl p-6 pb-16 sm:p-12 sm:pb-20 lg:p-16 lg:pb-24 shadow-[0_20px_50px_-25px_rgba(12,26,58,0.35)] border border-[#0C1A3A]/10 text-center relative mx-2 sm:mx-0">
 
           {/* Card Title */}
-          <h2 className="font-instrumentserif text-3xl sm:text-4xl text-[#0C1A3A] tracking-wider uppercase mb-12 scale-y-105">
-            Why Shop With Fabric Luxure
-          </h2>
+          <SectionHeading eyebrow="Our Promise" title="Why Shop With Fabric Luxure" className="mb-10 sm:mb-12" />
 
           {/* Features Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
@@ -42,7 +41,7 @@ export default function WhyChooseFabricLuxure() {
               const IconComponent = feature.icon;
               return (
                 <div key={idx} className="flex flex-col items-center gap-4 group">
-                  <div className="w-16 h-16 rounded-full bg-[#0C1A3A]/5 border border-[#0C1A3A]/10 flex items-center justify-center text-[#A37646] group-hover:scale-110 transition-transform duration-300">
+                  <div className="w-16 h-16 rounded-full bg-[#F8F4EC] border border-[#B8902F]/25 flex items-center justify-center text-[#B8902F] group-hover:scale-110 transition-transform duration-300">
                     <IconComponent className="w-7 h-7 stroke-[1.5]" />
                   </div>
                   <span className="font-sans text-xs sm:text-sm font-semibold tracking-wider text-[#0C1A3A] uppercase">

@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Bell, Search, Calendar, ChevronDown } from "lucide-react";
+import { Bell, Search, Calendar, ChevronDown, Sun, Moon } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { getNotifications, setNotifications, NotificationItem } from "../data/mockStore";
 import { useAdmin } from "./AdminContext";
+import { AdminTheme, readAdminTheme, saveAdminTheme } from "./adminTheme";
 
 interface HeaderProps {
   sidebarOpen: boolean;
@@ -19,9 +20,18 @@ export default function Header({ sidebarOpen, onToggleSidebar, onToggleMobileSid
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { admin } = useAdmin();
 
+  const [theme, setTheme] = useState<AdminTheme>("dark");
+
   useEffect(() => {
     setLocalNotifications(getNotifications());
+    setTheme(readAdminTheme());
   }, []);
+
+  const toggleTheme = () => {
+    const next: AdminTheme = theme === "dark" ? "light" : "dark";
+    saveAdminTheme(next);
+    setTheme(next);
+  };
 
   const handleMarkAllRead = () => {
     const updated = notifications.map((n) => ({ ...n, read: true }));
@@ -107,6 +117,17 @@ export default function Header({ sidebarOpen, onToggleSidebar, onToggleMobileSid
           <Calendar className="w-4 h-4 text-[#D4AF37]" />
           {currentDate}
         </div>
+
+        {/* Light / dark theme switch */}
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+          title={theme === "dark" ? "Light theme" : "Dark theme"}
+          className="p-2 rounded-full hover:bg-[#102554]/40 text-[#D3D3D3]/75 hover:text-white transition-colors cursor-pointer"
+        >
+          {theme === "dark" ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        </button>
 
         {/* Notifications */}
         <div className="relative">

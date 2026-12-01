@@ -50,7 +50,7 @@ export default function BlogsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#FDFBF7]">
+    <main className="min-h-screen bg-[#F8F4EC]">
       <BlogsHero />
 
       {/* BLOGS LISTING */}

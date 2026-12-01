@@ -498,7 +498,13 @@ const deleteProduct = async (id) => {
     WHERE pro_id = ?
   `;
   const [result] = await ConnectDB.execute(query, [id]);
-  return result.affectedRows > 0;
+  if (result.affectedRows === 0) return false;
+
+  // Remove the deleted product from every customer's cart and wishlist so it
+  // can't be shown or checked out. Past orders keep their own item records.
+  await ConnectDB.execute(`DELETE FROM cart WHERE pro_id = ?`, [id]);
+  await ConnectDB.execute(`DELETE FROM wishlist WHERE pro_id = ?`, [id]);
+  return true;
 };
 
 // ========================

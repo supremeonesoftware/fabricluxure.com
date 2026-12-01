@@ -34,7 +34,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
     <div className="max-w-xl mx-auto mb-12 px-4">
       <div className="flex items-center justify-between relative">
         {/* Track Line */}
-        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-white/10 z-0" />
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#0C1A3A]/10 z-0" />
         <div
           className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-bg-blue transition-all duration-500 z-0"
           style={{ width: currentStep === 1 ? "0%" : currentStep === 2 ? "50%" : "100%" }}
@@ -50,14 +50,14 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold font-mono transition-all duration-300 border ${isCompleted
                   ? "bg-bg-blue border-transparent text-light"
                   : isActive
-                    ? "bg-[#EBE3D5] border-transparent text-black"
-                    : "bg-tertiary border-white/10 text-Pinball"
+                    ? "bg-[#0C1A3A] border-transparent text-white"
+                    : "bg-[#FAF7F2] border-[#0C1A3A]/15 text-[#4B4B4B]"
                   }`}
               >
                 {isCompleted ? "✓" : step.number}
               </div>
               <span
-                className={`text-[10px] sm:text-xs uppercase tracking-wider mt-2.5 font-semibold transition-colors duration-300 ${isActive ? "text-[#EBE3D5]" : isCompleted ? "text-bg-blue" : "text-Pinball/50"
+                className={`text-[10px] sm:text-xs uppercase tracking-wider mt-2.5 font-semibold transition-colors duration-300 ${isActive ? "text-[#0C1A3A]" : isCompleted ? "text-bg-blue" : "text-[#4B4B4B]/70"
                   }`}
               >
                 {step.label}
@@ -259,8 +259,8 @@ export default function OrderSummaryPage() {
   // If cart is empty, render clean Empty State page
   if (cartItems.length === 0) {
     return (
-      <div className="bg-tertiary min-h-screen pt-28 md:pt-36 pb-16 px-6 sm:px-12 lg:px-16 flex flex-col items-center justify-center font-sans text-light">
-        <div className="max-w-md w-full bg-primary border border-light/5 rounded-2xl p-8 text-center shadow-2xl relative overflow-hidden animate-fade-in">
+      <div className="bg-white min-h-screen pt-28 md:pt-36 pb-16 px-6 sm:px-12 lg:px-16 flex flex-col items-center justify-center font-sans text-[#0C1A3A]">
+        <div className="max-w-md w-full bg-white border border-[#0C1A3A]/10 rounded-2xl p-8 text-center shadow-[0_12px_40px_rgba(12,26,58,0.10)] relative overflow-hidden animate-fade-in">
           {/* Gold Glow Radial Background */}
           <div className="absolute -top-24 -left-24 w-48 h-48 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -268,11 +268,11 @@ export default function OrderSummaryPage() {
             <ShoppingBag className="w-10 h-10 text-bg-blue stroke-[1.5]" />
           </div>
 
-          <h2 className="font-instrumentserif text-3xl sm:text-4xl font-normal uppercase tracking-wider text-light mb-3 leading-tight">
+          <h2 className="font-instrumentserif text-3xl sm:text-4xl font-normal uppercase tracking-wider text-[#0C1A3A] mb-3 leading-tight">
             Your cart is empty.
           </h2>
 
-          <p className="text-sm text-Pinball leading-relaxed font-light mb-8 max-w-xs mx-auto">
+          <p className="text-sm text-[#4B4B4B] leading-relaxed font-light mb-8 max-w-xs mx-auto">
             You do not have any items in your checkout summary. Add items to cart to proceed.
           </p>
 
@@ -291,11 +291,11 @@ export default function OrderSummaryPage() {
   const { subtotal, stitching, shipping, grandTotal } = calculateOrderSummary(cartItems);
 
   return (
-    <div className="bg-tertiary min-h-screen pt-28 md:pt-36 pb-16 px-4 sm:px-8 lg:px-16 font-sans text-light">
+    <div className="bg-white min-h-screen pt-28 md:pt-36 pb-16 px-4 sm:px-8 lg:px-16 font-sans text-[#0C1A3A]">
       <div className="max-w-6xl mx-auto">
 
         {/* Title */}
-        <h1 className="text-center uppercase font-instrumentserif text-2xl md:text-4xl lg:text-5xl text-light leading-[1.1] transform scale-y-130 origin-center mb-10 select-none">
+        <h1 className="text-center uppercase font-instrumentserif text-2xl md:text-4xl lg:text-5xl text-[#0C1A3A] leading-[1.1] transform scale-y-130 origin-center mb-10 select-none">
           Order Summary
         </h1>
 
@@ -308,11 +308,11 @@ export default function OrderSummaryPage() {
           <div className="lg:col-span-2 space-y-6">
 
             {/* Section 1: Delivery Address */}
-            <div className="bg-primary rounded-xl border border-light/5 p-6 text-left shadow-sm">
+            <div className="bg-white rounded-xl border border-[#0C1A3A]/10 p-6 text-left shadow-sm">
               <div className="flex justify-between items-start mb-4">
                 <div className="flex items-center gap-2">
                   <MapPin className="w-5 h-5 text-bg-blue stroke-[1.5]" />
-                  <h3 className="text-base font-bold uppercase tracking-wider text-light">
+                  <h3 className="text-base font-bold uppercase tracking-wider text-[#0C1A3A]">
                     Delivery Address
                   </h3>
                 </div>
@@ -323,7 +323,7 @@ export default function OrderSummaryPage() {
                       setAddressToEdit(null);
                       setIsAddModalOpen(true);
                     }}
-                    className="text-[10px] uppercase font-bold tracking-widest text-bg-blue hover:text-light transition-colors"
+                    className="text-[10px] uppercase font-bold tracking-widest text-bg-blue hover:text-[#0C1A3A] transition-colors"
                   >
                     Add New Address
                   </button>
@@ -332,60 +332,60 @@ export default function OrderSummaryPage() {
 
               <div className="flex flex-col gap-4">
                 {isGuest ? (
-                  <div className="bg-tertiary border border-white/5 p-5 rounded-lg space-y-4">
-                    <p className="text-sm font-light text-Pinball">Please provide your details for delivery.</p>
+                  <div className="bg-[#FAF7F2] border border-[#0C1A3A]/10 p-5 rounded-lg space-y-4">
+                    <p className="text-sm font-light text-[#4B4B4B]">Please provide your details for delivery.</p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">First Name *</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.firstName} onChange={e => setGuestData({ ...guestData, firstName: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">First Name *</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.firstName} onChange={e => setGuestData({ ...guestData, firstName: e.target.value })} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">Last Name *</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.lastName} onChange={e => setGuestData({ ...guestData, lastName: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">Last Name *</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.lastName} onChange={e => setGuestData({ ...guestData, lastName: e.target.value })} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">Email Address *</label>
-                        <input type="email" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.email} onChange={e => setGuestData({ ...guestData, email: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">Email Address *</label>
+                        <input type="email" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.email} onChange={e => setGuestData({ ...guestData, email: e.target.value })} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">Mobile Number *</label>
-                        <input type="tel" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.mobile} onChange={e => setGuestData({ ...guestData, mobile: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">Mobile Number *</label>
+                        <input type="tel" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.mobile} onChange={e => setGuestData({ ...guestData, mobile: e.target.value })} />
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">House/Building *</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.houseBuilding} onChange={e => setGuestData({ ...guestData, houseBuilding: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">House/Building *</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.houseBuilding} onChange={e => setGuestData({ ...guestData, houseBuilding: e.target.value })} />
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">Street/Locality *</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.streetLocality} onChange={e => setGuestData({ ...guestData, streetLocality: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">Street/Locality *</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.streetLocality} onChange={e => setGuestData({ ...guestData, streetLocality: e.target.value })} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">Landmark</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.landmark} onChange={e => setGuestData({ ...guestData, landmark: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">Landmark</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.landmark} onChange={e => setGuestData({ ...guestData, landmark: e.target.value })} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">Postal Code *</label>
-                        <input type="text" maxLength={6} className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.postalCode} onChange={handleGuestPostalCodeChange} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">Postal Code *</label>
+                        <input type="text" maxLength={6} className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.postalCode} onChange={handleGuestPostalCodeChange} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">City *</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.city} onChange={e => setGuestData({ ...guestData, city: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">City *</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.city} onChange={e => setGuestData({ ...guestData, city: e.target.value })} />
                       </div>
                       <div>
-                        <label className="block text-[10px] uppercase font-bold tracking-widest text-Pinball mb-1">State *</label>
-                        <input type="text" className="w-full bg-[#08142c] border border-white/10 rounded px-3 py-2 text-sm text-light focus:outline-none focus:border-[#D4AF37]" value={guestData.state} onChange={e => setGuestData({ ...guestData, state: e.target.value })} />
+                        <label className="block text-[10px] uppercase font-bold tracking-widest text-[#4B4B4B] mb-1">State *</label>
+                        <input type="text" className="w-full bg-white border border-[#0C1A3A]/15 rounded px-3 py-2 text-sm text-[#0C1A3A] focus:outline-none focus:border-[#D4AF37]" value={guestData.state} onChange={e => setGuestData({ ...guestData, state: e.target.value })} />
                       </div>
                     </div>
                   </div>
                 ) : loadingAddresses ? (
-                  <p className="text-xs text-Pinball/50 italic py-2">Loading delivery address...</p>
+                  <p className="text-xs text-[#4B4B4B]/70 italic py-2">Loading delivery address...</p>
                 ) : addresses.length > 0 ? (
                   addresses.map((addr) => (
                     <label
                       key={addr.addressId}
                       className={`flex items-start gap-4 p-5 rounded-lg border cursor-pointer transition-colors ${selectedAddress?.addressId === addr.addressId
-                          ? "bg-tertiary border-[#D4AF37]"
-                          : "bg-tertiary border-white/5 hover:border-white/20"
+                          ? "bg-[#FAF7F2] border-[#D4AF37]"
+                          : "bg-[#FAF7F2] border-[#0C1A3A]/10 hover:border-[#0C1A3A]/25"
                         }`}
                     >
                       <input
@@ -399,7 +399,7 @@ export default function OrderSummaryPage() {
                       <div className="flex-1">
                         <div className="flex items-start justify-between mb-2 flex-wrap gap-2">
                           <div className="flex items-center gap-3 flex-wrap">
-                            <span className="font-semibold text-base text-light">{addr.fullName}</span>
+                            <span className="font-semibold text-base text-[#0C1A3A]">{addr.fullName}</span>
                             <span className="px-2 py-0.5 rounded text-[9px] uppercase font-mono font-bold bg-[#EBE3D5] text-black">
                               {addr.addressType}
                             </span>
@@ -408,7 +408,7 @@ export default function OrderSummaryPage() {
                                 Default
                               </span>
                             )}
-                            <span className="text-sm text-Pinball font-mono">{addr.mobile}</span>
+                            <span className="text-sm text-[#4B4B4B] font-mono">{addr.mobile}</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <button
@@ -418,7 +418,7 @@ export default function OrderSummaryPage() {
                                 e.stopPropagation();
                                 setAddressToEdit(addr);
                               }}
-                              className="text-[10px] bg-white/5 border border-white/10 hover:bg-white/10 text-light px-2.5 py-1 rounded transition-colors uppercase font-bold tracking-widest cursor-pointer"
+                              className="text-[10px] bg-[#FAF7F2] border border-[#0C1A3A]/15 hover:bg-[#0C1A3A]/5 text-[#0C1A3A] px-2.5 py-1 rounded transition-colors uppercase font-bold tracking-widest cursor-pointer"
                             >
                               Edit
                             </button>
@@ -429,13 +429,13 @@ export default function OrderSummaryPage() {
                                 e.stopPropagation();
                                 setAddressToDelete(addr.addressId!);
                               }}
-                              className="text-[10px] bg-red-500/10 border border-red-500/20 hover:bg-red-500/20 text-red-400 px-2.5 py-1 rounded transition-colors uppercase font-bold tracking-widest cursor-pointer"
+                              className="text-[10px] bg-red-500/10 border border-red-200 hover:bg-red-500/20 text-red-600 px-2.5 py-1 rounded transition-colors uppercase font-bold tracking-widest cursor-pointer"
                             >
                               Delete
                             </button>
                           </div>
                         </div>
-                        <p className="text-sm text-Pinball/90 leading-relaxed font-light mt-2 text-left text-light">
+                        <p className="text-sm text-[#4B4B4B]/90 leading-relaxed font-light mt-2 text-left text-[#0C1A3A]">
                           {addr.houseBuilding}, {addr.streetLocality}
                           {addr.landmark ? `, Near ${addr.landmark}` : ""}
                           , {addr.city}, {addr.state} - {addr.postalCode}, {addr.country || "India"}
@@ -445,7 +445,7 @@ export default function OrderSummaryPage() {
                   ))
                 ) : (
                   <div className="text-center py-4">
-                    <p className="text-xs text-Pinball/50 italic mb-3">No delivery address found.</p>
+                    <p className="text-xs text-[#4B4B4B]/70 italic mb-3">No delivery address found.</p>
                     <button
                       type="button"
                       onClick={() => setIsAddModalOpen(true)}
@@ -459,10 +459,10 @@ export default function OrderSummaryPage() {
             </div>
 
             {/* Section 2: Ordered Products */}
-            <div className="bg-primary rounded-xl border border-light/5 p-6 text-left shadow-sm">
+            <div className="bg-white rounded-xl border border-[#0C1A3A]/10 p-6 text-left shadow-sm">
               <div className="flex items-center gap-2 mb-6">
                 <Truck className="w-5 h-5 text-bg-blue stroke-[1.5]" />
-                <h3 className="text-base font-bold uppercase tracking-wider text-light">
+                <h3 className="text-base font-bold uppercase tracking-wider text-[#0C1A3A]">
                   Ordered Products
                 </h3>
               </div>
@@ -485,11 +485,11 @@ export default function OrderSummaryPage() {
                     return (
                       <div
                         key={item.cart_id}
-                        className="bg-tertiary border border-white/5 rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-stretch group"
+                        className="bg-[#FAF7F2] border border-[#0C1A3A]/10 rounded-xl p-4 flex flex-col sm:flex-row gap-4 items-stretch group"
                       >
                         <div className="flex flex-row gap-4">
                           {/* Image Thumbnail */}
-                          <div className="relative w-20 h-20 sm:w-24 sm:h-24 bg-primary rounded-lg overflow-hidden shrink-0">
+                          <div className="relative w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-lg overflow-hidden shrink-0">
                             <Image
                               src={resolveImageUrl(item.pro_img)}
                               alt={item.pro_name}
@@ -504,11 +504,11 @@ export default function OrderSummaryPage() {
                           <div className="flex-1 flex flex-col justify-between text-left min-w-0">
                             <div>
                               <div className="flex justify-between items-start gap-2">
-                                <h4 className="text-sm sm:text-base font-bold text-light truncate uppercase text-left">
+                                <h4 className="text-sm sm:text-base font-bold text-[#0C1A3A] truncate uppercase text-left">
                                   {item.pro_name}
                                 </h4>
                               </div>
-                              <p className="text-xs sm:text-sm text-Pinball mt-1 leading-relaxed line-clamp-2 font-light">
+                              <p className="text-xs sm:text-sm text-[#4B4B4B] mt-1 leading-relaxed line-clamp-2 font-light">
                                 {item.cover_description}
                               </p>
                             </div>
@@ -516,15 +516,15 @@ export default function OrderSummaryPage() {
                             {/* Desktop Monogram Section */}
                             <div className="hidden sm:block">
                               {item.monogram?.enabled && (
-                                <div className="mt-3 bg-[#0a152e] border border-white/5 rounded-lg p-3">
+                                <div className="mt-3 bg-[#FAF7F2] border border-[#0C1A3A]/10 rounded-lg p-3">
                                   <div className="flex justify-between items-center mb-2">
-                                    <h5 className="text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">
+                                    <h5 className="text-[10px] font-bold tracking-widest text-[#9C7A26] uppercase">
                                       {item.monogram.type === 'upload' || item.monogram.upload_file ? "Custom Monogram" : "Monogram"}
                                     </h5>
                                   </div>
                                   {item.monogram.type === 'upload' || item.monogram.upload_file ? (
-                                    <div className="flex items-center justify-between text-xs text-white/80">
-                                      <span className="font-mono text-white text-[11px] truncate max-w-[150px] sm:max-w-[200px]">
+                                    <div className="flex items-center justify-between text-xs text-[#0C1A3A]/80">
+                                      <span className="font-mono text-[#0C1A3A] text-[11px] truncate max-w-[150px] sm:max-w-[200px]">
                                         {item.monogram.file_name || item.monogram.upload_file?.split('/').pop() || 'logo.pdf'}
                                       </span>
                                       {item.monogram.upload_file && (
@@ -532,21 +532,21 @@ export default function OrderSummaryPage() {
                                           href={item.monogram.upload_file.startsWith('http') ? item.monogram.upload_file : `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${item.monogram.upload_file}`}
                                           target="_blank"
                                           rel="noreferrer"
-                                          className="text-[9px] sm:text-[10px] text-[#D4AF37] hover:underline font-semibold uppercase tracking-wider whitespace-nowrap ml-2"
+                                          className="text-[9px] sm:text-[10px] text-[#9C7A26] hover:underline font-semibold uppercase tracking-wider whitespace-nowrap ml-2"
                                         >
                                           View File
                                         </a>
                                       )}
                                     </div>
                                   ) : (
-                                    <div className="flex flex-col gap-1.5 text-xs text-white/80">
-                                      <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Text:</span> <span className="tracking-widest text-right">{item.monogram.text}</span></div>
-                                      <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Placement:</span> <span className="text-right">{item.monogram.placement_name}</span></div>
-                                      <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Color:</span> <span className="text-right">{item.monogram.color_name}</span></div>
-                                      <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Font:</span> <span className="text-right">{item.monogram.font_name}</span></div>
+                                    <div className="flex flex-col gap-1.5 text-xs text-[#0C1A3A]/80">
+                                      <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Text:</span> <span className="tracking-widest text-right">{item.monogram.text}</span></div>
+                                      <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Placement:</span> <span className="text-right">{item.monogram.placement_name}</span></div>
+                                      <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Color:</span> <span className="text-right">{item.monogram.color_name}</span></div>
+                                      <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] sm:text-xs uppercase tracking-widest sm:normal-case sm:tracking-normal whitespace-nowrap">Font:</span> <span className="text-right">{item.monogram.font_name}</span></div>
                                     </div>
                                   )}
-                                  <div className="text-[10px] sm:text-xs font-bold text-[#D4AF37] mt-2 pt-1.5 border-t border-white/10 flex justify-between items-center">
+                                  <div className="text-[10px] sm:text-xs font-bold text-[#9C7A26] mt-2 pt-1.5 border-t border-[#0C1A3A]/15 flex justify-between items-center">
                                     <span className="whitespace-nowrap">Additional Charge:</span>
                                     <span>₹{item.monogram.extra_price}</span>
                                   </div>
@@ -555,18 +555,18 @@ export default function OrderSummaryPage() {
                             </div>
 
                             {/* Selections / Specifications details */}
-                            <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 select-none text-[12px] font-bold tracking-wider text-Pinball">
+                            <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 select-none text-[12px] font-bold tracking-wider text-[#4B4B4B]">
                               {item.fit_style && (
                                 <div className="flex flex-row items-center gap-1 w-full sm:w-auto mb-0.5">
-                                  <span className="text-[#D3D3D3]/40 whitespace-nowrap text-[10px] sm:text-xs uppercase">Fit Style:</span>
-                                  <span className="text-light uppercase">{item.fit_style}</span>
+                                  <span className="text-[#4B4B4B]/70 whitespace-nowrap text-[10px] sm:text-xs uppercase">Fit Style:</span>
+                                  <span className="text-[#0C1A3A] uppercase">{item.fit_style}</span>
                                 </div>
                               )}
 
                               {isCustom ? (
                                 <div className="flex flex-col w-full gap-1 mt-1">
                                   <div className="text-[#A37646]">CUSTOM MEASUREMENTS</div>
-                                  <div className="text-light text-[11px] font-sans tracking-wide mt-1.5 normal-case font-normal select-text">
+                                  <div className="text-[#0C1A3A] text-[11px] font-sans tracking-wide mt-1.5 normal-case font-normal select-text">
                                     {isPant || isShorts ? (
                                       <>Waist: {Number(item.custom_waist).toFixed(2)}" | Inseam: {Number(item.custom_inseam).toFixed(2)}" | Hip: {Number(item.custom_hip).toFixed(2)}" | Thigh: {Number(item.custom_thigh).toFixed(2)}" {!isShorts && `| Knee: ${Number(item.custom_knee).toFixed(2)}"`} | Leg Opening: {Number(item.custom_leg_opening).toFixed(2)}"</>
                                     ) : (
@@ -577,22 +577,22 @@ export default function OrderSummaryPage() {
                               ) : (
                                 item.selected_size && (
                                   <div className="flex flex-row items-center gap-1 w-full sm:w-auto">
-                                    <span className="text-[#D3D3D3]/40 whitespace-nowrap text-[10px] sm:text-xs uppercase">Size:</span>
-                                    <span className="text-light uppercase">{item.selected_size}</span>
+                                    <span className="text-[#4B4B4B]/70 whitespace-nowrap text-[10px] sm:text-xs uppercase">Size:</span>
+                                    <span className="text-[#0C1A3A] uppercase">{item.selected_size}</span>
                                   </div>
                                 )
                               )}
 
                               {item.selected_sleeve && (
                                 <div className="flex flex-row items-center gap-1 w-full sm:w-auto mt-1 sm:mt-0">
-                                  <span className="text-[#D3D3D3]/40 whitespace-nowrap text-[10px] sm:text-xs uppercase">Sleeve:</span>
-                                  <span className="text-light uppercase">{item.selected_sleeve}</span>
+                                  <span className="text-[#4B4B4B]/70 whitespace-nowrap text-[10px] sm:text-xs uppercase">Sleeve:</span>
+                                  <span className="text-[#0C1A3A] uppercase">{item.selected_sleeve}</span>
                                 </div>
                               )}
 
                               {!isCustom && item.fit_style && item.selected_size && (
                                 <div className="w-full">
-                                  <CartItemMeasurements productType={item.pro_type_name || 'Shirt'} fitStyle={item.fit_style} sizeName={item.selected_size} />
+                                  <CartItemMeasurements productType={item.pro_type_name || 'Shirt'} fitStyle={item.fit_style} sizeName={item.selected_size} light />
                                 </div>
                               )}
 
@@ -600,12 +600,12 @@ export default function OrderSummaryPage() {
                                 <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-1 w-full mt-1 sm:mt-0">
                                   {item.pro_type_name?.toLowerCase().includes('towel') ? (
                                     <>
-                                      <span className="text-[#D3D3D3]/40 whitespace-nowrap text-[10px] sm:text-xs uppercase">Standard Size:</span>
+                                      <span className="text-[#4B4B4B]/70 whitespace-nowrap text-[10px] sm:text-xs uppercase">Standard Size:</span>
                                       <span className="text-[#A37646] uppercase">{item.selected_meter}</span>
                                     </>
                                   ) : (
                                     <>
-                                      <span className="text-[#D3D3D3]/40 whitespace-nowrap text-[10px] sm:text-xs uppercase">Length:</span>
+                                      <span className="text-[#4B4B4B]/70 whitespace-nowrap text-[10px] sm:text-xs uppercase">Length:</span>
                                       <span className="text-[#A37646] uppercase">{item.selected_meter} Meter</span>
                                     </>
                                   )}
@@ -614,9 +614,9 @@ export default function OrderSummaryPage() {
                             </div>
 
                             {/* Sizing Specifications & Qty */}
-                            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5 mt-3">
+                            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#0C1A3A]/10 mt-3">
                               <div className="flex flex-col">
-                                <span className="text-sm sm:text-base font-bold text-light whitespace-nowrap">
+                                <span className="text-sm sm:text-base font-bold text-[#0C1A3A] whitespace-nowrap">
                                   Rs. {(() => {
                                     // Assuming calculateItemPrice is imported from utils/pricing at the top
                                     // Wait, calculateItemPrice is not imported yet. I need to add it to imports.
@@ -625,19 +625,19 @@ export default function OrderSummaryPage() {
                                   })()}/-
                                 </span>
                                 {item.pro_type_name?.toLowerCase().includes('fabric') && item.selected_meter && (
-                                  <span className="text-[10px] text-Pinball">
+                                  <span className="text-[10px] text-[#4B4B4B]">
                                     (Rs. {item.price} / Meter)
                                   </span>
                                 )}
                               </div>
-                              <div className="flex items-center gap-2 px-3 py-1 bg-primary rounded-md border border-white/10">
-                                <span className="text-xs uppercase font-semibold text-white/50 tracking-wider">Qty</span>
-                                <span className="text-sm font-bold text-light">{item.quantity}</span>
+                              <div className="flex items-center gap-2 px-3 py-1 bg-white rounded-md border border-[#0C1A3A]/15">
+                                <span className="text-xs uppercase font-semibold text-[#4B4B4B]/70 tracking-wider">Qty</span>
+                                <span className="text-sm font-bold text-[#0C1A3A]">{item.quantity}</span>
                               </div>
                             </div>
 
                             {/* Est Delivery Badge */}
-                            <div className="flex flex-row items-center justify-start gap-1 sm:gap-1.5 bg-[#EBE3D5]/5 border border-[#EBE3D5]/10 px-2 sm:px-2.5 py-1 rounded-md mt-4 self-start sm:ml-auto overflow-hidden max-w-[100%]">
+                            <div className="flex flex-row items-center justify-start gap-1 sm:gap-1.5 bg-[#F8F4EC] border border-[#0C1A3A]/10 px-2 sm:px-2.5 py-1 rounded-md mt-4 self-start sm:ml-auto overflow-hidden max-w-[100%]">
                               <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-bg-blue shrink-0" />
                               <span className="text-[8px] sm:text-[9px] uppercase tracking-wider font-semibold text-bg-blue truncate">
                                 Delivery: {dateString}
@@ -649,15 +649,15 @@ export default function OrderSummaryPage() {
                         {/* Mobile Monogram Section */}
                         <div className="block sm:hidden w-full">
                           {item.monogram?.enabled && (
-                            <div className="bg-[#0a152e] border border-white/5 rounded-lg p-3">
+                            <div className="bg-[#FAF7F2] border border-[#0C1A3A]/10 rounded-lg p-3">
                               <div className="flex justify-between items-center mb-2">
-                                <h5 className="text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">
+                                <h5 className="text-[10px] font-bold tracking-widest text-[#9C7A26] uppercase">
                                   {item.monogram.type === 'upload' || item.monogram.upload_file ? "Custom Monogram" : "Monogram"}
                                 </h5>
                               </div>
                               {item.monogram.type === 'upload' || item.monogram.upload_file ? (
-                                <div className="flex items-center justify-between text-xs text-white/80">
-                                  <span className="font-mono text-white text-[11px] truncate max-w-[150px]">
+                                <div className="flex items-center justify-between text-xs text-[#0C1A3A]/80">
+                                  <span className="font-mono text-[#0C1A3A] text-[11px] truncate max-w-[150px]">
                                     {item.monogram.file_name || item.monogram.upload_file?.split('/').pop() || 'logo.pdf'}
                                   </span>
                                   {item.monogram.upload_file && (
@@ -665,21 +665,21 @@ export default function OrderSummaryPage() {
                                       href={item.monogram.upload_file.startsWith('http') ? item.monogram.upload_file : `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${item.monogram.upload_file}`}
                                       target="_blank"
                                       rel="noreferrer"
-                                      className="text-[9px] text-[#D4AF37] hover:underline font-semibold uppercase tracking-wider whitespace-nowrap ml-2"
+                                      className="text-[9px] text-[#9C7A26] hover:underline font-semibold uppercase tracking-wider whitespace-nowrap ml-2"
                                     >
                                       View File
                                     </a>
                                   )}
                                 </div>
                               ) : (
-                                <div className="flex flex-col gap-1.5 text-xs text-white/80">
-                                  <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] uppercase tracking-widest whitespace-nowrap">Text:</span> <span className="tracking-widest text-right">{item.monogram.text}</span></div>
-                                  <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] uppercase tracking-widest whitespace-nowrap">Placement:</span> <span className="text-right">{item.monogram.placement_name}</span></div>
-                                  <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] uppercase tracking-widest whitespace-nowrap">Color:</span> <span className="text-right">{item.monogram.color_name}</span></div>
-                                  <div className="flex justify-between items-center"><span className="text-white/40 text-[10px] uppercase tracking-widest whitespace-nowrap">Font:</span> <span className="text-right">{item.monogram.font_name}</span></div>
+                                <div className="flex flex-col gap-1.5 text-xs text-[#0C1A3A]/80">
+                                  <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] uppercase tracking-widest whitespace-nowrap">Text:</span> <span className="tracking-widest text-right">{item.monogram.text}</span></div>
+                                  <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] uppercase tracking-widest whitespace-nowrap">Placement:</span> <span className="text-right">{item.monogram.placement_name}</span></div>
+                                  <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] uppercase tracking-widest whitespace-nowrap">Color:</span> <span className="text-right">{item.monogram.color_name}</span></div>
+                                  <div className="flex justify-between items-center"><span className="text-[#4B4B4B]/70 text-[10px] uppercase tracking-widest whitespace-nowrap">Font:</span> <span className="text-right">{item.monogram.font_name}</span></div>
                                 </div>
                               )}
-                              <div className="text-[10px] font-bold text-[#D4AF37] mt-2 pt-1.5 border-t border-white/10 flex justify-between items-center">
+                              <div className="text-[10px] font-bold text-[#9C7A26] mt-2 pt-1.5 border-t border-[#0C1A3A]/15 flex justify-between items-center">
                                 <span className="whitespace-nowrap">Additional Charge:</span>
                                 <span>₹{item.monogram.extra_price}</span>
                               </div>
@@ -697,31 +697,31 @@ export default function OrderSummaryPage() {
 
           {/* Right Side: Sticky Price details */}
           <div className="lg:col-sticky lg:top-28 space-y-6">
-            <div className="bg-primary rounded-xl border border-light/5 p-6 shadow-sm text-left">
-              <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono mb-4 pb-2 border-b border-white/5">
+            <div className="bg-white rounded-xl border border-[#0C1A3A]/10 p-6 shadow-sm text-left">
+              <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono mb-4 pb-2 border-b border-[#0C1A3A]/10">
                 Price Details
               </h3>
 
-              <div className="space-y-3.5 text-sm text-Pinball font-medium">
+              <div className="space-y-3.5 text-sm text-[#4B4B4B] font-medium">
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[#D3D3D3]/80">Subtotal (MRP)</span>
-                  <span className="font-bold text-light">Rs. {subtotal}/-</span>
+                  <span className="text-[#4B4B4B]/70">Subtotal (MRP)</span>
+                  <span className="font-bold text-[#0C1A3A]">Rs. {subtotal}/-</span>
                 </div>
                 <div className="flex justify-between items-center text-xs">
-                  <span className="text-[#D3D3D3]/80">GST (5%)</span>
-                  <span className="font-bold text-[#D4AF37]">Included</span>
+                  <span className="text-[#4B4B4B]/70">GST (5%)</span>
+                  <span className="font-bold text-[#9C7A26]">Included</span>
                 </div>
                 {stitching > 0 && (
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-[#D3D3D3]/80">Stitching Charge</span>
-                    <span className="font-bold text-light">Rs. {stitching}/-</span>
+                    <span className="text-[#4B4B4B]/70">Stitching Charge</span>
+                    <span className="font-bold text-[#0C1A3A]">Rs. {stitching}/-</span>
                   </div>
                 )}
                 <div className="flex justify-between">
                   <span>Shipping</span>
-                  <span className="text-light">
+                  <span className="text-[#0C1A3A]">
                     {shipping === "FREE" ? (
-                      <span className="text-emerald-500 font-bold uppercase font-sans">Free</span>
+                      <span className="text-emerald-600 font-bold uppercase font-sans">Free</span>
                     ) : (
                       <span className="font-mono">Rs. {shipping}/-</span>
                     )}
@@ -729,9 +729,9 @@ export default function OrderSummaryPage() {
                 </div>
               </div>
 
-              <div className="border-t border-white/5 pt-4 mt-4 flex justify-between items-baseline">
-                <span className="text-sm uppercase font-bold tracking-wider text-light">Total Amount</span>
-                <span className="text-xl font-bold text-light font-mono">Rs. {grandTotal}/-</span>
+              <div className="border-t border-[#0C1A3A]/10 pt-4 mt-4 flex justify-between items-baseline">
+                <span className="text-sm uppercase font-bold tracking-wider text-[#0C1A3A]">Total Amount</span>
+                <span className="text-xl font-bold text-[#0C1A3A] font-mono">Rs. {grandTotal}/-</span>
               </div>
 
               {/* Continue button */}
@@ -802,17 +802,17 @@ export default function OrderSummaryPage() {
               onClick={() => setAddressToDelete(null)}
             />
             <div
-              className="relative bg-[#08142c] border border-red-500/20 rounded-2xl w-full max-w-sm flex flex-col p-6 sm:p-8 shadow-2xl shadow-black text-light z-10 animate-fadeIn"
+              className="relative bg-white border border-red-200 rounded-2xl w-full max-w-sm flex flex-col p-6 sm:p-8 shadow-2xl shadow-[#0C1A3A]/15 text-[#0C1A3A] z-10 animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-center mb-6">
                 <div className="mx-auto w-12 h-12 bg-red-500/10 rounded-full flex items-center justify-center mb-4">
-                  <span className="text-red-500 text-2xl">!</span>
+                  <span className="text-red-600 text-2xl">!</span>
                 </div>
-                <h3 className="font-instrumentserif text-xl sm:text-2xl uppercase tracking-widest text-light leading-none mb-2">
+                <h3 className="font-instrumentserif text-xl sm:text-2xl uppercase tracking-widest text-[#0C1A3A] leading-none mb-2">
                   Delete Address
                 </h3>
-                <p className="text-xs text-Pinball/80">
+                <p className="text-xs text-[#4B4B4B]/80">
                   Are you sure you want to delete this address? This action cannot be undone.
                 </p>
               </div>
@@ -820,7 +820,7 @@ export default function OrderSummaryPage() {
                 <button
                   type="button"
                   onClick={() => setAddressToDelete(null)}
-                  className="flex-1 h-10 border border-white/10 hover:border-white/30 text-xs font-bold uppercase tracking-widest rounded transition-colors cursor-pointer"
+                  className="flex-1 h-10 border border-[#0C1A3A]/15 hover:border-[#0C1A3A]/25 text-xs font-bold uppercase tracking-widest rounded transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -844,17 +844,17 @@ export default function OrderSummaryPage() {
               onClick={() => setShowRegisteredUserModal(false)}
             />
             <div
-              className="relative bg-[#08142c] border border-white/20 rounded-2xl w-full max-w-sm flex flex-col p-6 sm:p-8 shadow-2xl shadow-black text-light z-10 animate-fadeIn"
+              className="relative bg-white border border-[#0C1A3A]/25 rounded-2xl w-full max-w-sm flex flex-col p-6 sm:p-8 shadow-2xl shadow-[#0C1A3A]/15 text-[#0C1A3A] z-10 animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-center mb-6">
                 <div className="mx-auto w-12 h-12 bg-[#EBE3D5] rounded-full flex items-center justify-center mb-4">
                   <span className="text-black text-2xl font-bold">!</span>
                 </div>
-                <h3 className="font-instrumentserif text-xl sm:text-2xl tracking-widest text-light leading-none mb-2">
+                <h3 className="font-instrumentserif text-xl sm:text-2xl tracking-widest text-[#0C1A3A] leading-none mb-2">
                   Already Registered
                 </h3>
-                <p className="text-xs text-Pinball/80 mt-3 leading-relaxed">
+                <p className="text-xs text-[#4B4B4B]/80 mt-3 leading-relaxed">
                   This email is already linked to an existing account.<br /><br />
                   Please sign in to continue your purchase. If you wish to use a different email, you can go back and change the email address in the Delivery Address form.
                 </p>
@@ -863,7 +863,7 @@ export default function OrderSummaryPage() {
                 <button
                   type="button"
                   onClick={() => setShowRegisteredUserModal(false)}
-                  className="flex-1 h-10 border border-white/10 hover:border-white/30 text-xs font-bold uppercase tracking-widest rounded transition-colors cursor-pointer"
+                  className="flex-1 h-10 border border-[#0C1A3A]/15 hover:border-[#0C1A3A]/25 text-xs font-bold uppercase tracking-widest rounded transition-colors cursor-pointer"
                 >
                   Go Back
                 </button>

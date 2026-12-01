@@ -36,6 +36,7 @@ const blogsPageRoutes = require('./modules/BlogsPage/blogsPage.routes');
 const aboutPageRoutes = require('./modules/AboutPage/aboutPage.routes');
 const contactPageRoutes = require('./modules/ContactPage/contactPage.routes');
 const footerSettingsRoutes = require('./modules/FooterSettings/footerSettings.routes');
+const smsSettingsRoutes = require('./modules/SmsSettings/smsSettings.routes');
 const policiesRoutes = require('./modules/Policies/policies.routes');
 const emailService = require('./services/email.service');
 
@@ -47,7 +48,6 @@ app.get("/", (req, res) => res.json({ status: "ok", message: "Fabric Luxure API 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/uploads/custom_monograms", express.static(path.join(__dirname, "..", "uploads", "custom_monograms")));
 app.use("/uploads/home", express.static(path.join(__dirname, "..", "uploads", "home")));
-app.get("/", (req, res) => res.json({ status: "ok", message: "Fabric Luxure API is running" }));
 app.use('/api/contact', contactRoutes);
 app.use("/api/category", categoryRoutes);
 app.use('/api/auth', authRoutes);
@@ -101,6 +101,8 @@ app.use('/api/admin/about-page', aboutPageRoutes.adminRouter);
 
 app.use('/api/footer-settings', footerSettingsRoutes.publicRouter);
 app.use('/api/admin/footer-settings', footerSettingsRoutes.adminRouter);
+app.use('/api/sms-settings', smsSettingsRoutes.publicRouter);
+app.use('/api/admin/sms-settings', smsSettingsRoutes.adminRouter);
 
 app.use('/api/policies', policiesRoutes.publicRouter);
 app.use('/api/admin/policies', policiesRoutes.adminRouter);

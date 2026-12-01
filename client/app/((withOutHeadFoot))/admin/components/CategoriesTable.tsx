@@ -71,7 +71,7 @@ export default function CategoriesTable({ categories, onToggleStatus, onEdit }: 
       </div>
 
       <div className="flex-1 overflow-hidden flex flex-col bg-[#102554] border-t border-[#081A42]/50 text-white min-h-0">
-        <div className="flex-1 overflow-y-auto">
+        <div className="overflow-x-auto">
           {/* Desktop Table View (hidden on mobile) */}
           <div className="hidden md:block">
             <table className="w-full text-left border-collapse">

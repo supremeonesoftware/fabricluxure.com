@@ -5,6 +5,8 @@ import { useRouter, usePathname } from "next/navigation";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import { AdminProvider, useAdmin } from "./components/AdminContext";
+import { applyAdminTheme, readAdminTheme } from "./components/adminTheme";
+import "./admin-theme.css";
 
 function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -53,6 +55,16 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
     checkAdminAuth();
   }, [pathname, isLoginPage, router, setAdmin]);
+
+  // Light / dark theme (chosen in the header). The login page keeps its own light design.
+  useEffect(() => {
+    if (isLoginPage) {
+      applyAdminTheme(null);
+      return;
+    }
+    applyAdminTheme(readAdminTheme());
+    return () => applyAdminTheme(null);
+  }, [isLoginPage]);
 
   // Lock body scroll when mobile sidebar drawer is open
   useEffect(() => {

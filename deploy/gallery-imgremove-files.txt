@@ -1,0 +1,2 @@
+client/app/((withOutHeadFoot))/admin/components/AddProductForm.tsx
+client/pages/productDetail/ProductViewHero.tsx

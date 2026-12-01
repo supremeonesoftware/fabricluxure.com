@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react'
+import ImageLightbox from '../../components/product/ImageLightbox'
 import Image from 'next/image'
 import { Plus, Minus, Heart, Ruler, ZoomIn, Layers, ChevronLeft, ChevronRight, Upload, FileText, X, Camera, Loader2, Info } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -127,6 +128,7 @@ export default function ProductViewHero() {
     const [isZoomed, setIsZoomed] = useState(false)
     const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 })
     const containerRef = useRef<HTMLDivElement>(null)
+    const [lightboxOpen, setLightboxOpen] = useState(false) // full-screen photo viewer
 
     // Fetch product details
     useEffect(() => {
@@ -511,104 +513,99 @@ export default function ProductViewHero() {
     };
 
     return (
-        <div className="w-full min-h-screen bg-tertiary text-Pinball flex flex-col">
-            <section className="w-full flex-grow flex items-stretch">
-                <div className="w-full grid grid-cols-1 lg:grid-cols-2 items-stretch">
-                    {/* Left Side: Image Viewer */}
-                    <div
-                        ref={containerRef}
-                        onMouseMove={handleMouseMove}
-                        onMouseLeave={() => {
-                            setIsZoomed(false)
-                            setZoomPos({ x: 50, y: 50 })
-                        }}
-                        className={`w-full relative bg-milk-jug flex flex-col justify-between overflow-hidden select-none ${isZoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'
-                            }`}
-                        onClick={toggleZoom}
-                    >
-                        <div className="relative w-full h-full min-h-137.5 lg:min-h-screen overflow-hidden bg-[#F6F4EF]">
-                            <Image
-                                src={resolveImageUrl(imageThumbs[activeImg])}
-                                alt={`${product?.pro_name} - View ${activeImg + 1}`}
-                                fill
-                                priority
-                                className="object-contain object-center transition-transform duration-200 ease-out"
-                                style={{
-                                    transform: isZoomed ? 'scale(2.5)' : 'scale(1)',
-                                    transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`
-                                }}
-                                unoptimized
-                            />
-
-                            {/* Action Floating Buttons */}
-                            <div
-                                className="absolute top-32 right-6 flex flex-col gap-5 z-10 items-end"
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                <button
-                                    type="button"
-                                    onClick={toggleZoom}
-                                    className={`w-8 h-8 rounded-md flex items-center justify-center shadow-sm transition-colors ${isZoomed
-                                        ? 'bg-[#A37646] text-light'
-                                        : 'bg-white text-black/70 hover:text-black'
-                                        }`}
-                                    aria-label="Zoom Image"
-                                >
-                                    <ZoomIn className="w-6 h-6" />
-                                </button>
-                            </div>
-
-                            {/* Image Carousel Selection Thumbnails */}
-                            <div
-                                className={`absolute bottom-6 left-1/2 -translate-x-1/2 grid gap-3 w-full z-10 bg-white/40 backdrop-blur-md p-2 rounded-lg shadow-sm ${getGridColsClass(imageThumbs.length)}`}
-                                onClick={(e) => e.stopPropagation()}
-                            >
+        <div className="w-full bg-[#F8F4EC] text-[#4B4B4B] flex flex-col">
+            <section className="w-full pt-24 sm:pt-28 lg:pt-32 pb-12 lg:pb-16 px-4 sm:px-8 lg:px-12">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+                    {/* Left Side: Image Gallery — thumbnails beside (desktop) / below (mobile) a large framed image */}
+                    <div className="lg:sticky lg:top-28 flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 min-w-0">
+                        {imageThumbs.length > 1 && (
+                            <div className="flex sm:flex-col gap-3 overflow-x-auto sm:overflow-visible no-scrollbar sm:w-20 md:w-24 shrink-0">
                                 {imageThumbs.map((src, idx) => (
                                     <button
                                         key={idx}
                                         type="button"
                                         onClick={() => setActiveImg(idx)}
                                         aria-pressed={activeImg === idx}
-                                        className={`relative aspect-square rounded-md overflow-hidden bg-white border-2 outline-none focus:outline-none transition-all ${activeImg === idx
-                                            ? 'border-[#2b6cb0] scale-102'
-                                            : 'border-transparent opacity-80 hover:opacity-100'
+                                        aria-label={`Show image ${idx + 1}`}
+                                        className={`relative shrink-0 w-16 sm:w-full aspect-[4/5] rounded-xl overflow-hidden bg-[#F6F4EF] border-2 outline-none transition-all ${activeImg === idx
+                                            ? 'border-[#B8902F] shadow-[0_6px_16px_-8px_rgba(184,144,47,0.7)]'
+                                            : 'border-[#0C1A3A]/10 opacity-80 hover:opacity-100 hover:border-[#B8902F]/50'
                                             }`}
                                     >
                                         <Image
                                             src={resolveImageUrl(src)}
-                                            alt={`Product thumbnail variant slot ${idx + 1}`}
+                                            alt={`${product?.pro_name || "Product"} thumbnail ${idx + 1}`}
                                             fill
-                                            sizes="(max-width: 340px) 20vw, 64px"
-                                            className="object-contain object-center bg-[#F6F4EF]"
+                                            sizes="96px"
+                                            className="object-contain object-center"
                                             unoptimized
                                         />
                                     </button>
                                 ))}
                             </div>
+                        )}
+
+                        <div
+                            ref={containerRef}
+                            onClick={() => setLightboxOpen(true)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightboxOpen(true); } }}
+                            aria-label="Open full-size photos"
+                            className="group relative flex-1 aspect-[4/5] rounded-2xl overflow-hidden bg-[#F6F4EF] border border-[#0C1A3A]/8 shadow-[0_24px_50px_-28px_rgba(12,26,58,0.45)] select-none cursor-zoom-in"
+                        >
+                            <Image
+                                src={resolveImageUrl(imageThumbs[activeImg])}
+                                alt={`${product?.pro_name} - View ${activeImg + 1}`}
+                                fill
+                                priority
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                className="object-contain object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                                unoptimized
+                            />
+
+                            {/* Wishlist */}
+                            <button
+                                type="button"
+                                onClick={(e) => { e.stopPropagation(); toggleWishlist(currentId); }}
+                                className={`absolute top-4 right-4 z-10 w-11 h-11 rounded-full flex items-center justify-center shadow-md transition-colors ${wishlisted
+                                    ? 'bg-white text-red-500'
+                                    : 'bg-white/95 text-[#0C1A3A] hover:text-red-500'
+                                    }`}
+                                aria-label="Toggle Wishlist"
+                            >
+                                <Heart className="w-5 h-5" fill={wishlisted ? "currentColor" : "none"} />
+                            </button>
+
+                            {/* Zoom hint */}
+                            <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0C1A3A]/75 backdrop-blur-sm px-3.5 py-1.5 text-[11px] font-semibold text-white">
+                                <ZoomIn className="w-3.5 h-3.5" />
+                                Click to view full size
+                            </span>
                         </div>
                     </div>
 
                     {/* Right Side: Product Details */}
-                    <div className="w-full flex flex-col justify-center border-b-2 border-bg-light-blue px-6 sm:pr-12 lg:pr-16 lg:pl-5 py-12 lg:py-18 lg:pt-30 max-w-full mx-auto lg:mx-0 flex flex-col gap-6">
+                    <div className="w-full min-w-0 flex flex-col gap-6">
 
                         {/* Breadcrumb Navigation + Prev/Next */}
                         <div className="flex items-center justify-between gap-4">
-                            <div className="flex items-center gap-2 text-[10px] sm:text-xs font-semibold tracking-wider text-light/40 font-sans uppercase min-w-0 overflow-hidden">
+                            <div className="flex items-center gap-2 text-[10px] sm:text-xs font-semibold tracking-wider text-[#0C1A3A]/50 font-sans uppercase min-w-0 overflow-hidden">
                                 <span
                                     onClick={handleFirstBreadcrumbClick}
-                                    className="hover:text-light cursor-pointer transition-colors whitespace-nowrap"
+                                    className="hover:text-[#0C1A3A] cursor-pointer transition-colors whitespace-nowrap"
                                 >
                                     {firstBreadcrumbText}
                                 </span>
-                                <span className="select-none text-light/20">/ </span>
+                                <span className="select-none text-[#0C1A3A]/25">/ </span>
                                 <span
                                     onClick={handleSecondBreadcrumbClick}
-                                    className="hover:text-light cursor-pointer transition-colors line-clamp-1"
+                                    className="hover:text-[#0C1A3A] cursor-pointer transition-colors line-clamp-1"
                                 >
                                     {product?.category_name}
                                 </span>
-                                <span className="select-none text-light/20">/</span>
-                                <span className="text-[#D4AF37] line-clamp-1 select-none font-bold">
+                                <span className="select-none text-[#0C1A3A]/25">/</span>
+                                <span className="text-[#B8902F] line-clamp-1 select-none font-bold">
                                     {product?.pro_name}
                                 </span>
                             </div>
@@ -620,20 +617,20 @@ export default function ProductViewHero() {
                                         type="button"
                                         disabled={!prevProductId}
                                         onClick={() => prevProductId && router.push(`/productdetailviewpage?id=${prevProductId}`)}
-                                        className="w-7 h-7 flex items-center justify-center rounded border border-light/20 text-light/50 hover:border-[#D4AF37] hover:text-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                                        className="w-7 h-7 flex items-center justify-center rounded border border-[#0C1A3A]/20 text-[#0C1A3A]/60 hover:border-[#B8902F] hover:text-[#B8902F] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                                         title="Previous product"
                                         aria-label="Previous product"
                                     >
                                         <ChevronLeft className="w-4 h-4" strokeWidth={2} />
                                     </button>
-                                    <span className="text-[10px] font-mono text-light/30 select-none px-1">
+                                    <span className="text-[10px] font-mono text-[#0C1A3A]/45 select-none px-1">
                                         {currentNavIdx + 1}/{navProductIds.length}
                                     </span>
                                     <button
                                         type="button"
                                         disabled={!nextProductId}
                                         onClick={() => nextProductId && router.push(`/productdetailviewpage?id=${nextProductId}`)}
-                                        className="w-7 h-7 flex items-center justify-center rounded border border-light/20 text-light/50 hover:border-[#D4AF37] hover:text-[#D4AF37] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                                        className="w-7 h-7 flex items-center justify-center rounded border border-[#0C1A3A]/20 text-[#0C1A3A]/60 hover:border-[#B8902F] hover:text-[#B8902F] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                                         title="Next product"
                                         aria-label="Next product"
                                     >
@@ -646,42 +643,29 @@ export default function ProductViewHero() {
                         {/* 1. Main Info Block */}
                         <div className="flex flex-col gap-4 text-left">
                             <div className="flex justify-between items-start gap-4 sm:gap-6 relative">
-                                <h1 className="font-instrumentserif text-2xl sm:text-4xl lg:text-5xl font-medium text-light leading-[1.2] uppercase transform scale-y-120 sm:scale-y-130 tracking-tighter origin-left break-words pr-2">
+                                <h1 className="font-instrumentserif text-3xl sm:text-4xl lg:text-5xl text-[#0C1A3A] leading-[1.1] break-words pr-2">
                                     {product?.pro_name}
                                 </h1>
-                                <button
-                                    type="button"
-                                    onClick={() => toggleWishlist(currentId)}
-                                    className={`p-2.5 border rounded-md transition-all -mt-1 shrink-0 ${wishlisted
-                                        ? 'border-red-500 bg-red-500/10 text-red-500'
-                                        : 'border-light text-Pinball hover:border-bg-blue hover:text-light'
-                                        }`}
-                                    aria-label="Toggle Wishlist"
-                                >
-                                    <Heart
-                                        className="w-4 h-4"
-                                        fill={wishlisted ? "currentColor" : "none"}
-                                    />
-                                </button>
+
                             </div>
 
-                            <p className="text-sm text-Pinball font-normal leading-relaxed text-left">
+                            <p className="text-sm text-[#4B4B4B] font-normal leading-relaxed text-left">
                                 {product?.cover_description || (product?.descriptions && product?.descriptions[0]?.text) || ""}
                             </p>
 
                             <div className="flex items-center gap-1 text-xs font-medium tracking-wide">
-                                <span className="text-xs text-pinball font-normal">4.0</span>
-                                <span className="text-xs text-pinball font-normal">★</span>
-                                <span className="ml-1 text-xs text-pinball font-normal">Ratings</span>
+                                <span className="text-xs text-[#4B4B4B] font-normal">4.0</span>
+                                <span className="text-xs text-[#4B4B4B] font-normal">★</span>
+                                <span className="ml-1 text-xs text-[#4B4B4B] font-normal">Ratings</span>
                             </div>
 
                             <div className="flex flex-col gap-1.5 text-left">
-                                <span className="text-xl sm:text-2xl font-semibold text-brown tracking-wide flex items-baseline gap-2">
-                                    Rs. {Number(product?.price || 0) * (isFabric ? (selectedMeter || Number(customMeter) || 1) : 1)}/-
-                                    {isFabric && <span className="text-sm font-normal text-Pinball opacity-80">(Rs. {Number(product?.price || 0)} / Meter)</span>}
+                                <span className="text-2xl sm:text-3xl font-semibold text-[#0C1A3A] tracking-wide flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                    ₹{(Number(product?.price || 0) * (isFabric ? (selectedMeter || Number(customMeter) || 1) : 1)).toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                                    {isFabric && <span className="text-sm font-normal text-[#4B4B4B]">(₹{Number(product?.price || 0).toLocaleString("en-IN")} / meter)</span>}
                                 </span>
                                 {(isBlazer || isShirt || isPant || isShorts) && monogramConfig?.enabled && monogramConfig.extra_price > 0 && (
-                                    <span className="text-xs font-semibold text-[#D4AF37] tracking-wide mb-1">
+                                    <span className="text-xs font-semibold text-[#B8902F] tracking-wide mb-1">
                                         Includes ₹{monogramConfig.extra_price} Monogram Customization
                                     </span>
                                 )}
@@ -690,12 +674,12 @@ export default function ProductViewHero() {
                                 {(product?.stock_quantity === 0) ? (
                                     <span className="text-sm font-bold text-red-500 uppercase tracking-widest mt-1 mb-2">OUT OF STOCK</span>
                                 ) : (product?.stock_quantity !== undefined && product?.stock_quantity !== null && product?.stock_quantity <= 10) ? (
-                                    <span className={`text-sm font-bold tracking-wide mt-1 mb-2 ${product.stock_quantity <= 5 ? 'text-red-400' : 'text-orange-400'}`}>
+                                    <span className={`text-sm font-bold tracking-wide mt-1 mb-2 ${product.stock_quantity <= 5 ? 'text-red-600' : 'text-orange-600'}`}>
                                         {product.stock_quantity <= 5 ? `Hurry! Only ${product.stock_quantity} left in stock` : `Only ${product.stock_quantity} left in stock`}
                                     </span>
                                 ) : null}
 
-                                <p className="text-sm text-pinball font-normal">
+                                <p className="text-sm text-[#4B4B4B] font-normal">
                                     Stitching charges calculated at checkout.
                                 </p>
                             </div>
@@ -703,13 +687,13 @@ export default function ProductViewHero() {
 
                         {/* Disclaimer Section */}
                         {product?.disclaimer && product.disclaimer.trim() !== "" && (
-                            <div className="bg-[#102554]/60 border border-[#102554] rounded-xl p-4 text-left flex gap-3 items-start w-full min-w-0">
-                                <Info className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                            <div className="bg-white border border-[#B8902F]/30 rounded-xl p-4 text-left flex gap-3 items-start w-full min-w-0">
+                                <Info className="w-4 h-4 text-[#B8902F] shrink-0 mt-0.5" />
                                 <div className="flex flex-col gap-1.5 min-w-0 flex-1">
-                                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#D4AF37] font-semibold">
+                                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#B8902F] font-semibold">
                                         Disclaimer
                                     </span>
-                                    <p className="text-[12px] leading-relaxed text-[#D3D3D3]/90 break-words overflow-wrap-anywhere">
+                                    <p className="text-[13px] leading-relaxed text-[#4B4B4B] break-words overflow-wrap-anywhere">
                                         {product.disclaimer}
                                     </p>
                                 </div>
@@ -719,14 +703,14 @@ export default function ProductViewHero() {
                         {/* 2. Specifications Section */}
                         {specList.length > 0 && (
                             <div className="flex flex-col gap-3 text-left">
-                                <h3 className="text-[#D4AF37] text-[16px] tracking-wider uppercase font-semibold font-mono">
+                                <h3 className="text-[#B8902F] text-[13px] tracking-[0.2em] uppercase font-semibold">
                                     Specifications
                                 </h3>
-                                <div className="bg-[#081A42] border border-[#102554]/40 rounded-xl px-4 py-2 divide-y divide-[#102554]/30">
+                                <div className="bg-white border border-[#0C1A3A]/10 rounded-xl px-4 py-1 divide-y divide-[#0C1A3A]/10">
                                     {specList.map((spec, index) => (
                                         <div key={index} className="flex justify-between items-center text-sm py-3">
-                                            <span className="text-[#D3D3D3] font-medium text-[14px]">{spec.name}</span>
-                                            <span className="text-white font-semibold text-[14px]">{spec.value}</span>
+                                            <span className="text-[#4B4B4B] font-medium text-[14px]">{spec.name}</span>
+                                            <span className="text-[#0C1A3A] font-semibold text-[14px] text-right">{spec.value}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -736,8 +720,8 @@ export default function ProductViewHero() {
                         {/* 3. New Flow: Quantity Selector & Fit Style Selector side-by-side */}
                         <div className="flex items-center gap-4 text-left">
                             <div className="flex flex-col gap-3">
-                                <label className="text-xs font-semibold uppercase tracking-wider text-light">Quantity</label>
-                                <div className="bg-[#F4EFE6]/60 rounded-md flex items-center justify-between border border-black/5 w-24 h-11 shrink-0">
+                                <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Quantity</label>
+                                <div className="bg-white rounded-md flex items-center justify-between border border-[#0C1A3A]/15 w-24 h-11 shrink-0">
                                     <button
                                         type="button"
                                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -760,11 +744,11 @@ export default function ProductViewHero() {
 
                             {(isBlazer || isShirt || isPant || isShorts) && (
                                 <div className="flex flex-col gap-3 grow">
-                                    <label className="text-xs font-semibold uppercase tracking-wider text-light">Fit Style</label>
+                                    <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Fit Style</label>
                                     <select
                                         value={fitStyleId || ""}
                                         onChange={(e) => setFitStyleId(Number(e.target.value))}
-                                        className="w-full h-11 px-4 text-xs font-semibold rounded-md border border-white/10 bg-[#07122a] text-light focus:outline-none focus:border-bg-blue transition-colors cursor-pointer"
+                                        className="w-full h-11 px-4 text-xs font-semibold rounded-md border border-[#0C1A3A]/15 bg-white text-[#0C1A3A] focus:outline-none focus:border-[#B8902F] transition-colors cursor-pointer"
                                     >
                                         {fitStyles.map(f => (
                                             <option key={f.fit_style_id} value={f.fit_style_id}>{f.fit_style_name}</option>
@@ -780,7 +764,7 @@ export default function ProductViewHero() {
                                 return (
                                     <div className="flex flex-col gap-5 text-left">
                                         <div className="flex flex-col gap-3">
-                                            <label className="text-xs font-semibold uppercase tracking-wider text-light">Select Length</label>
+                                            <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Select Length</label>
                                             <div className="flex flex-wrap gap-2 items-center">
                                                 {[1, 1.5, 2, 3].map((meter) => (
                                                     <button
@@ -791,8 +775,8 @@ export default function ProductViewHero() {
                                                             setCustomMeter('');
                                                         }}
                                                         className={`px-4 h-11 text-xs font-semibold rounded-md border transition-all uppercase flex items-center justify-center ${selectedMeter === meter
-                                                            ? 'bg-[#EBE3D5] border-transparent text-black font-bold'
-                                                            : 'border-black/5 bg-[#F4EFE6]/60 text-black/80 hover:border-black/20'
+                                                            ? 'bg-[#0C1A3A] border-[#0C1A3A] text-white font-bold'
+                                                            : 'border-[#0C1A3A]/15 bg-white text-[#0C1A3A]/80 hover:border-[#B8902F]'
                                                             }`}
                                                     >
                                                         {meter} Meter
@@ -801,19 +785,19 @@ export default function ProductViewHero() {
                                             </div>
                                         </div>
                                         <div className="flex flex-col gap-3">
-                                            <label className="text-xs font-semibold uppercase tracking-wider text-light">Custom Length</label>
+                                            <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Custom Length</label>
                                             <div className="flex items-center gap-2">
                                                 <input
                                                     type="text"
                                                     value={customMeter}
                                                     onChange={(e) => handleCustomMeterChange(e.target.value)}
                                                     placeholder="Enter length"
-                                                    className="w-32 h-11 px-3 bg-[#07122a] border border-white/10 rounded-md text-sm text-light focus:outline-none focus:border-[#D4AF37]"
+                                                    className="w-32 h-11 px-3 bg-white border border-[#0C1A3A]/15 rounded-md text-sm text-[#0C1A3A] placeholder:text-[#0C1A3A]/40 focus:outline-none focus:border-[#B8902F]"
                                                 />
-                                                <span className="text-xs font-semibold uppercase text-light">Meter</span>
+                                                <span className="text-xs font-semibold uppercase text-[#0C1A3A]">Meter</span>
                                             </div>
                                             {customMeter !== "" && (Number(customMeter) < 0.5 || Number(customMeter) > 50) && (
-                                                <p className="text-xs text-red-400">Please enter a valid fabric length (0.5 to 50).</p>
+                                                <p className="text-xs text-red-600">Please enter a valid fabric length (0.5 to 50).</p>
                                             )}
                                         </div>
                                     </div>
@@ -824,8 +808,8 @@ export default function ProductViewHero() {
                                 return (
                                     <div className="flex flex-col gap-5 text-left">
                                         <div className="flex flex-col gap-3">
-                                            <label className="text-xs font-semibold uppercase tracking-wider text-light">Standard Size</label>
-                                            <div className="bg-[#07122a] border border-white/10 rounded-md p-3 text-sm text-light font-medium tracking-wide w-max min-w-[200px]">
+                                            <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Standard Size</label>
+                                            <div className="bg-white border border-[#0C1A3A]/15 rounded-md p-3 text-sm text-[#0C1A3A] font-medium tracking-wide w-max min-w-[200px]">
                                                 {product?.standard_size || 'N/A'}
                                             </div>
                                         </div>
@@ -835,7 +819,7 @@ export default function ProductViewHero() {
 
                             return (
                                 <div className="flex flex-col gap-3 text-left">
-                                    <label className="text-xs font-semibold uppercase tracking-wider text-light">Select Size</label>
+                                    <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Select Size</label>
                                     <div className="flex flex-wrap gap-2 items-center">
                                         {shirtSizes.map((sizeObj) => (
                                             <button
@@ -843,8 +827,8 @@ export default function ProductViewHero() {
                                                 type="button"
                                                 onClick={() => setSelectedSize(sizeObj.size_name)}
                                                 className={`w-14 h-11 text-xs font-semibold rounded-md border transition-all uppercase flex items-center justify-center ${selectedSize === sizeObj.size_name
-                                                    ? 'bg-[#EBE3D5] border-transparent text-black font-bold'
-                                                    : 'border-black/5 bg-[#F4EFE6]/60 text-black/80 hover:border-black/20'
+                                                    ? 'bg-[#0C1A3A] border-[#0C1A3A] text-white font-bold'
+                                                    : 'border-[#0C1A3A]/15 bg-white text-[#0C1A3A]/80 hover:border-[#B8902F]'
                                                     }`}
                                             >
                                                 {sizeObj.size_name}
@@ -857,8 +841,8 @@ export default function ProductViewHero() {
                                                 setIsSizeChartOpen(true);
                                             }}
                                             className={`px-4 h-11 text-xs font-semibold rounded-md border transition-all uppercase flex items-center justify-center gap-1.5 cursor-pointer ${selectedSize === 'CUSTOM'
-                                                ? 'bg-[#EBE3D5] border-transparent text-black font-bold'
-                                                : 'border-black/5 bg-[#F4EFE6]/60 text-black/80 hover:border-black/20'
+                                                ? 'bg-[#0C1A3A] border-[#0C1A3A] text-white font-bold'
+                                                : 'border-[#0C1A3A]/15 bg-white text-[#0C1A3A]/80 hover:border-[#B8902F]'
                                                 }`}
                                         >
                                             <span>Custom</span>
@@ -869,7 +853,7 @@ export default function ProductViewHero() {
                                         <button
                                             type="button"
                                             onClick={() => setIsSizeChartOpen(true)}
-                                            className="flex items-center gap-1.5 ml-4 h-11 px-4 text-xs font-semibold rounded-md border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A1633] transition-all cursor-pointer uppercase shadow-lg shadow-[#D4AF37]/10"
+                                            className="flex items-center gap-1.5 sm:ml-2 h-11 px-4 text-xs font-semibold rounded-md border border-[#B8902F] text-[#B8902F] hover:bg-[#B8902F] hover:text-white transition-all cursor-pointer uppercase"
                                         >
                                             <Ruler className="w-3.5 h-3.5" />
                                             <span>Size Chart</span>
@@ -879,7 +863,7 @@ export default function ProductViewHero() {
                                     {/* Sleeve Selection */}
                                     {isShirt && (
                                         <div className="flex flex-col gap-3 mt-1">
-                                            <label className="text-xs font-semibold uppercase tracking-wider text-light">Sleeve</label>
+                                            <label className="text-xs font-semibold uppercase tracking-wider text-[#0C1A3A]">Sleeve</label>
                                             <div className="flex flex-wrap gap-2 items-center">
                                                 {sleeves.map((sleeveOpt) => (
                                                     <button
@@ -887,8 +871,8 @@ export default function ProductViewHero() {
                                                         type="button"
                                                         onClick={() => setSelectedSleeve(sleeveOpt.sleeve_name)}
                                                         className={`px-4 h-11 text-xs font-semibold rounded-md border transition-all uppercase flex items-center justify-center ${selectedSleeve === sleeveOpt.sleeve_name
-                                                            ? 'bg-[#EBE3D5] border-transparent text-black font-bold'
-                                                            : 'border-black/5 bg-[#F4EFE6]/60 text-black/80 hover:border-black/20'
+                                                            ? 'bg-[#0C1A3A] border-[#0C1A3A] text-white font-bold'
+                                                            : 'border-[#0C1A3A]/15 bg-white text-[#0C1A3A]/80 hover:border-[#B8902F]'
                                                             }`}
                                                     >
                                                         {sleeveOpt.sleeve_name}
@@ -900,13 +884,13 @@ export default function ProductViewHero() {
 
                                     {/* Monogram Section - Restricted to Shirt, Pant, Blazer, Shorts */}
                                     {isMonogramSupported(product?.product_type_name || product?.category_name) && (
-                                        <div className="flex flex-col gap-3 mt-3 p-4 rounded-xl border border-[#D4AF37]/30 bg-[#0A1633]/40 text-left">
+                                        <div className="flex flex-col gap-3 mt-3 p-4 rounded-xl border border-[#B8902F]/30 bg-white text-left">
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                                <span className="text-xs font-bold uppercase tracking-widest text-[#D4AF37]">
+                                                <span className="text-xs font-bold uppercase tracking-widest text-[#B8902F]">
                                                     Customization Options
                                                 </span>
                                                 {/* Toggle between Text Monogram & Upload Custom Monogram */}
-                                                <div className="flex items-center gap-4 text-xs font-semibold text-white">
+                                                <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs font-semibold text-[#0C1A3A]">
                                                     <label className="flex items-center gap-1.5 cursor-pointer">
                                                         <input
                                                             type="radio"
@@ -938,31 +922,31 @@ export default function ProductViewHero() {
                                                     <button
                                                         type="button"
                                                         onClick={() => setIsMonogramDrawerOpen(true)}
-                                                        className="flex items-center justify-center gap-1.5 h-10 px-4 text-xs font-semibold rounded-md border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A1633] transition-all cursor-pointer uppercase shadow-lg shadow-[#D4AF37]/10 w-fit"
+                                                        className="flex items-center justify-center gap-1.5 h-11 px-5 text-xs font-semibold rounded-full border border-[#0C1A3A] text-[#0C1A3A] hover:bg-[#0C1A3A] hover:text-white transition-all cursor-pointer uppercase w-full sm:w-fit"
                                                     >
                                                         <span>✨ {monogramConfig?.enabled ? "Edit Text Monogram" : "Add Text Monogram"}</span>
                                                     </button>
 
                                                     {/* Monogram Summary */}
                                                     {monogramConfig?.enabled && (
-                                                        <div className="flex flex-col gap-2 mt-2 p-3 rounded-lg border border-[#D4AF37]/20 bg-[#0A1633]/60 relative overflow-hidden">
-                                                            <h4 className="text-[#D4AF37] text-xs font-bold uppercase tracking-widest flex justify-between items-center">
+                                                        <div className="flex flex-col gap-2 mt-2 p-3 rounded-lg border border-[#0C1A3A]/10 bg-[#F8F4EC] relative overflow-hidden">
+                                                            <h4 className="text-[#B8902F] text-xs font-bold uppercase tracking-widest flex justify-between items-center">
                                                                 <span>Text Monogram Details</span>
-                                                                <button onClick={() => setIsMonogramDrawerOpen(true)} className="text-white/50 hover:text-white underline text-[10px]">Edit</button>
+                                                                <button onClick={() => setIsMonogramDrawerOpen(true)} className="text-[#0C1A3A]/60 hover:text-[#0C1A3A] underline text-[11px]">Edit</button>
                                                             </h4>
                                                             <div className="grid grid-cols-2 gap-y-1 gap-x-4 text-xs font-medium">
-                                                                <div className="text-white/60">Placement</div>
-                                                                <div className="text-white text-right">{monogramConfig.placement_name}</div>
+                                                                <div className="text-[#4B4B4B]">Placement</div>
+                                                                <div className="text-[#0C1A3A] text-right">{monogramConfig.placement_name}</div>
                                                                 {monogramConfig.placement_name !== 'None' && (
                                                                     <>
-                                                                        <div className="text-white/60">Text</div>
-                                                                        <div className="text-white text-right tracking-widest">{monogramConfig.text}</div>
-                                                                        <div className="text-white/60">Color</div>
-                                                                        <div className="text-white text-right">{monogramConfig.color_name}</div>
-                                                                        <div className="text-white/60">Font</div>
-                                                                        <div className="text-white text-right">{monogramConfig.font_name}</div>
-                                                                        <div className="text-white/60">Additional Charge</div>
-                                                                        <div className="text-[#D4AF37] text-right font-bold">₹{monogramConfig.extra_price}</div>
+                                                                        <div className="text-[#4B4B4B]">Text</div>
+                                                                        <div className="text-[#0C1A3A] text-right tracking-widest">{monogramConfig.text}</div>
+                                                                        <div className="text-[#4B4B4B]">Color</div>
+                                                                        <div className="text-[#0C1A3A] text-right">{monogramConfig.color_name}</div>
+                                                                        <div className="text-[#4B4B4B]">Font</div>
+                                                                        <div className="text-[#0C1A3A] text-right">{monogramConfig.font_name}</div>
+                                                                        <div className="text-[#4B4B4B]">Additional Charge</div>
+                                                                        <div className="text-[#B8902F] text-right font-bold">₹{monogramConfig.extra_price}</div>
                                                                     </>
                                                                 )}
                                                             </div>
@@ -973,12 +957,12 @@ export default function ProductViewHero() {
 
                                             {/* Upload Custom Monogram Option */}
                                             {monogramOption === 'upload' && (
-                                                <div className="flex flex-col gap-3 mt-1 bg-[#08142c]/60 p-4 rounded-lg border border-[#D4AF37]/20">
+                                                <div className="flex flex-col gap-3 mt-1 bg-[#F8F4EC] p-4 rounded-lg border border-[#0C1A3A]/10">
                                                     <div>
-                                                        <h4 className="text-[#D4AF37] text-sm font-semibold uppercase tracking-wider">
+                                                        <h4 className="text-[#B8902F] text-sm font-semibold uppercase tracking-wider">
                                                             Upload Your Own Monogram
                                                         </h4>
-                                                        <p className="text-xs text-white/70 mt-0.5">
+                                                        <p className="text-xs text-[#4B4B4B] mt-0.5">
                                                             {customSettings?.description || "Upload your logo, initials, artwork or embroidery-ready design."}
                                                         </p>
                                                     </div>
@@ -994,7 +978,7 @@ export default function ProductViewHero() {
                                                                     handleFileUpload(e.dataTransfer.files[0]);
                                                                 }
                                                             }}
-                                                            className="border-2 border-dashed border-[#D4AF37]/40 hover:border-[#D4AF37] rounded-lg p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-all bg-[#0A1633]/40 text-center"
+                                                            className="border-2 border-dashed border-[#B8902F]/40 hover:border-[#B8902F] rounded-lg p-5 flex flex-col items-center justify-center gap-2 cursor-pointer transition-all bg-white text-center"
                                                         >
                                                             <input
                                                                 type="file"
@@ -1008,17 +992,17 @@ export default function ProductViewHero() {
                                                                 className="hidden"
                                                             />
                                                             {uploadingFile ? (
-                                                                <div className="flex flex-col items-center gap-2 text-[#D4AF37]">
+                                                                <div className="flex flex-col items-center gap-2 text-[#B8902F]">
                                                                     <Loader2 className="w-6 h-6 animate-spin" />
                                                                     <span className="text-xs font-semibold">Uploading file...</span>
                                                                 </div>
                                                             ) : (
                                                                 <>
-                                                                    <Upload className="w-6 h-6 text-[#D4AF37]" />
-                                                                    <p className="text-xs text-white font-medium">
-                                                                        Drag & Drop your file here or <span className="text-[#D4AF37] underline">Browse Files</span>
+                                                                    <Upload className="w-6 h-6 text-[#B8902F]" />
+                                                                    <p className="text-xs text-[#0C1A3A] font-medium">
+                                                                        Drag & Drop your file here or <span className="text-[#B8902F] underline">Browse Files</span>
                                                                     </p>
-                                                                    <div className="flex items-center gap-4 text-[10px] text-white/60 mt-1">
+                                                                    <div className="flex flex-wrap justify-center items-center gap-x-4 gap-y-1 text-[10px] text-[#4B4B4B] mt-1">
                                                                         <span>Supported: {customSettings?.allowed_file_types || "PNG, JPG, JPEG, PDF"}</span>
                                                                         <span>•</span>
                                                                         <span>Max Size: {customSettings?.max_file_size_mb || 10} MB</span>
@@ -1027,10 +1011,10 @@ export default function ProductViewHero() {
                                                             )}
                                                         </div>
                                                     ) : (
-                                                        <div className="flex items-center justify-between p-3 rounded-lg border border-[#D4AF37]/40 bg-[#0A1633]/80">
+                                                        <div className="flex items-center justify-between gap-2 p-3 rounded-lg border border-[#0C1A3A]/10 bg-white">
                                                             <div className="flex items-center gap-3 overflow-hidden">
                                                                 {customFile.type === 'PDF' || customFile.name.endsWith('.pdf') ? (
-                                                                    <div className="p-2 bg-red-900/30 border border-red-500/30 rounded text-red-400 shrink-0">
+                                                                    <div className="p-2 bg-red-50 border border-red-200 rounded text-red-600 shrink-0">
                                                                         <FileText className="w-6 h-6" />
                                                                     </div>
                                                                 ) : (
@@ -1039,10 +1023,10 @@ export default function ProductViewHero() {
                                                                     </div>
                                                                 )}
                                                                 <div className="flex flex-col min-w-0">
-                                                                    <span className="text-xs font-semibold text-white truncate max-w-[160px] sm:max-w-[220px]">
+                                                                    <span className="text-xs font-semibold text-[#0C1A3A] truncate max-w-[140px] sm:max-w-[220px]">
                                                                         {customFile.name}
                                                                     </span>
-                                                                    <span className="text-[10px] text-[#D4AF37] font-bold">
+                                                                    <span className="text-[10px] text-[#B8902F] font-bold">
                                                                         {customFile.type === 'PDF' ? 'PDF Uploaded' : 'Image Uploaded'}
                                                                     </span>
                                                                 </div>
@@ -1052,14 +1036,14 @@ export default function ProductViewHero() {
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => fileInputRef.current?.click()}
-                                                                    className="px-2.5 py-1 text-[10px] font-semibold uppercase rounded border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-[#0A1633] transition-all"
+                                                                    className="px-2.5 py-1 text-[10px] font-semibold uppercase rounded border border-[#0C1A3A]/30 text-[#0C1A3A] hover:bg-[#0C1A3A] hover:text-white transition-all"
                                                                 >
                                                                     Replace
                                                                 </button>
                                                                 <button
                                                                     type="button"
                                                                     onClick={() => setCustomFile(null)}
-                                                                    className="p-1 text-red-400 hover:text-red-300"
+                                                                    className="p-1 text-red-600 hover:text-red-700"
                                                                     title="Remove File"
                                                                 >
                                                                     <X className="w-4 h-4" />
@@ -1068,9 +1052,9 @@ export default function ProductViewHero() {
                                                         </div>
                                                     )}
 
-                                                    <div className="flex justify-between items-center text-xs pt-1 border-t border-[#D4AF37]/10">
-                                                        <span className="text-white/70">Additional Charge:</span>
-                                                        <span className="text-[#D4AF37] font-bold">₹{customSettings?.upload_price || 599}</span>
+                                                    <div className="flex justify-between items-center text-xs pt-2 border-t border-[#0C1A3A]/10">
+                                                        <span className="text-[#4B4B4B]">Additional Charge:</span>
+                                                        <span className="text-[#B8902F] font-bold">₹{customSettings?.upload_price || 599}</span>
                                                     </div>
                                                 </div>
                                             )}
@@ -1081,9 +1065,9 @@ export default function ProductViewHero() {
                         })()}
 
                         {/* 5. Purchase Buttons Block */}
-                        <div className="flex flex-col gap-3 w-full">
+                        <div className="grid grid-cols-2 gap-3 w-full">
                             {(isBlazer || isShirt || isPant || isShorts) && selectedSize === 'CUSTOM' && !customMeasurements.confirmed && (
-                                <p className="text-xs text-amber-500 font-semibold text-left select-none animate-pulse">
+                                <p className="col-span-2 text-xs text-amber-700 font-semibold text-left select-none animate-pulse">
                                     * Please confirm your custom measurements in the Size Chart to enable purchase.
                                 </p>
                             )}
@@ -1091,10 +1075,10 @@ export default function ProductViewHero() {
                                 type="button"
                                 onClick={() => handleAddToCartClick(false)}
                                 disabled={product?.stock_quantity === 0 || ((isBlazer || isShirt || isPant || isShorts) && selectedSize === 'CUSTOM' && !customMeasurements.confirmed) || (isFabric && customMeter !== "" && (Number(customMeter) < 0.5 || Number(customMeter) > 50))}
-                                className={`w-full h-11 text-light text-[11px] font-semibold tracking-widest uppercase rounded-md flex items-center justify-center transition-colors duration-200 ${
+                                className={`w-full h-12 px-2 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-widest uppercase rounded-full border-2 flex items-center justify-center transition-colors duration-200 ${
                                     product?.stock_quantity === 0 || ((isBlazer || isShirt || isPant || isShorts) && selectedSize === 'CUSTOM' && !customMeasurements.confirmed) || (isFabric && customMeter !== "" && (Number(customMeter) < 0.5 || Number(customMeter) > 50))
-                                    ? "bg-bg-blue/40 text-light/40 cursor-not-allowed"
-                                    : "bg-bg-blue hover:bg-bg-blue/90 cursor-pointer"
+                                    ? "border-[#0C1A3A]/15 text-[#0C1A3A]/35 cursor-not-allowed"
+                                    : "border-[#0C1A3A] text-[#0C1A3A] hover:bg-[#0C1A3A] hover:text-white cursor-pointer"
                                     }`}
                             >
                                 Add To Cart
@@ -1103,10 +1087,10 @@ export default function ProductViewHero() {
                                 type="button"
                                 onClick={() => handleAddToCartClick(true)}
                                 disabled={product?.stock_quantity === 0 || ((isBlazer || isShirt || isPant || isShorts) && selectedSize === 'CUSTOM' && !customMeasurements.confirmed) || (isFabric && customMeter !== "" && (Number(customMeter) < 0.5 || Number(customMeter) > 50))}
-                                className={`w-full h-11 text-[11px] font-semibold tracking-widest uppercase rounded-md flex items-center justify-center transition-colors duration-200 ${
+                                className={`w-full h-12 px-2 text-[11px] sm:text-xs font-semibold tracking-wider sm:tracking-widest uppercase rounded-full flex items-center justify-center transition-colors duration-200 ${
                                     product?.stock_quantity === 0 || ((isBlazer || isShirt || isPant || isShorts) && selectedSize === 'CUSTOM' && !customMeasurements.confirmed) || (isFabric && customMeter !== "" && (Number(customMeter) < 0.5 || Number(customMeter) > 50))
-                                    ? "bg-[#D4AF37]/50 text-black/50 cursor-not-allowed"
-                                    : "bg-[#D4AF37] hover:bg-[#D4AF37]/90 text-[#0A1633] cursor-pointer"
+                                    ? "bg-[#D4AF37]/40 text-[#0C1A3A]/40 cursor-not-allowed"
+                                    : "bg-[#D4AF37] hover:bg-[#B8902F] text-[#0C1A3A] hover:text-white cursor-pointer"
                                     }`}
                             >
                                 Buy Now
@@ -1139,6 +1123,16 @@ export default function ProductViewHero() {
                     proTypeId={product?.pro_type_id}
                 />
             </section>
+
+            {lightboxOpen && imageThumbs.length > 0 && (
+                <ImageLightbox
+                    images={imageThumbs.map((src) => resolveImageUrl(src))}
+                    startIndex={activeImg}
+                    alt={product?.pro_name || "Product image"}
+                    onIndexChange={setActiveImg}
+                    onClose={() => setLightboxOpen(false)}
+                />
+            )}
         </div>
     )
 }

@@ -2,6 +2,7 @@
 import React, { Suspense, useState, useEffect } from 'react'
 import Products from '../../pages/shop/products';
 import { useSearchParams } from 'next/navigation';
+import SectionHeading from '../../components/home/SectionHeading';
 
 interface ProductItem {
     id: number;
@@ -58,13 +59,13 @@ function SimilarProductsContent() {
 
     if (loading) {
         return (
-            <div className="bg-tertiary py-12 md:py-16 w-full flex flex-col items-center justify-center overflow-hidden">
-                <div className="w-full flex flex-col px-6 sm:px-12 lg:px-16">
-                    <h1 className="uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center">
+            <div className="bg-[#F8F4EC] py-14 md:py-20 w-full flex flex-col items-center justify-center overflow-hidden">
+                <div className="w-full flex flex-col px-4 sm:px-8 lg:px-16">
+                    <SectionHeading eyebrow="You May Also Like" title="Similar Products" align="left" /><h1 className="sr-only">
                         Similar Products
                     </h1>
                 </div>
-                <div className="text-center text-light/50 py-10 font-sans text-sm animate-pulse">Loading Similar Products...</div>
+                <div className="text-center text-[#0C1A3A]/50 py-10 font-sans text-sm animate-pulse">Loading Similar Products...</div>
             </div>
         );
     }
@@ -86,16 +87,16 @@ function SimilarProductsContent() {
     const displayList = similarProductsList.slice(0, 4);
 
     return (
-        <div className='bg-tertiary py-12 md:py-16 w-full flex flex-col items-center justify-center overflow-hidden'>
-            <div className='w-full flex flex-col px-6 sm:px-12 lg:px-16'>
-                <h1 className="uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center">
+        <div className='bg-[#F8F4EC] py-14 md:py-20 w-full flex flex-col items-center justify-center overflow-hidden'>
+            <div className='w-full flex flex-col px-4 sm:px-8 lg:px-16'>
+                <SectionHeading eyebrow="You May Also Like" title="Similar Products" align="left" /><h1 className="sr-only">
                     Similar Products
                 </h1>
             </div>
             {displayList.length > 0 ? (
                 <Products list={displayList} />
             ) : (
-                <div className="text-center text-light/50 py-10 font-sans text-sm">No similar products found.</div>
+                <div className="text-center text-[#0C1A3A]/50 py-10 font-sans text-sm">No similar products found.</div>
             )}
         </div>
     );
@@ -104,13 +105,13 @@ function SimilarProductsContent() {
 function SimilarProducts() {
     return (
         <Suspense fallback={
-            <div className="bg-tertiary py-12 md:py-16 w-full flex flex-col items-center justify-center overflow-hidden">
-                <div className="w-full flex flex-col px-6 sm:px-12 lg:px-16">
-                    <h1 className="uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light/50 leading-[1.1] transform scale-y-150 origin-center">
+            <div className="bg-[#F8F4EC] py-14 md:py-20 w-full flex flex-col items-center justify-center overflow-hidden">
+                <div className="w-full flex flex-col px-4 sm:px-8 lg:px-16">
+                    <SectionHeading eyebrow="You May Also Like" title="Similar Products" align="left" /><h1 className="sr-only">
                         Similar Products
                     </h1>
                 </div>
-                <div className="text-center text-light/50 py-10">Loading Similar Products...</div>
+                <div className="text-center text-[#0C1A3A]/50 py-10">Loading Similar Products...</div>
             </div>
         }>
             <SimilarProductsContent />

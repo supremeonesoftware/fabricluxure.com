@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Search, Filter, Edit2, Power } from "lucide-react";
+import { Search, Filter, Edit2, Power, Trash2 } from "lucide-react";
 import Pagination from "./Pagination";
 
 export interface Category {
@@ -38,6 +38,7 @@ interface ProductsTableProps {
   categories: string[];
   onToggleStatus: (id: string, currentStatus: number) => void;
   onEdit: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -52,7 +53,7 @@ const getProductImageUrl = (img: string) => {
   return img;
 };
 
-export default function ProductsTable({ products, categories, onToggleStatus, onEdit }: ProductsTableProps) {
+export default function ProductsTable({ products, categories, onToggleStatus, onEdit, onDelete }: ProductsTableProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -134,33 +135,33 @@ export default function ProductsTable({ products, categories, onToggleStatus, on
 
       {/* Table Container */}
       <div className="flex-1 overflow-visible sm:overflow-hidden flex flex-col bg-[#102554] border-t border-[#081A42]/50 text-white min-h-0">
-        <div className="flex-1 overflow-y-auto hidden sm:block">
+        {/* The page scrolls as a whole; this box only scrolls sideways on narrow screens */}
+        <div className="overflow-x-auto hidden sm:block">
           <table className="w-full text-left border-collapse">
-            <thead className="sticky top-0 bg-[#081A42] z-10 shadow-sm border-b border-[#102554]">
+            <thead className="bg-[#081A42] shadow-sm border-b border-[#102554]">
               <tr>
-                <th className="p-4 pl-6 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Image</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Product Name</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Descriptions</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Specifications</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Category</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Product Type</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Top Pick</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Exclusive</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37]">Status</th>
-                <th className="p-4 text-[14px] uppercase font-mono tracking-wider text-[#D4AF37] text-center">Actions</th>
+                <th className="py-3 px-3 pl-4 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37]">Image</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37]">Product Name</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37]">Details</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37]">Category</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37]">Product Type</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37] text-center">Top Pick</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37] text-center">Exclusive</th>
+                <th className="py-3 px-3 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37]">Status</th>
+                <th className="py-3 px-3 pr-4 text-[12px] uppercase font-mono tracking-wider text-[#D4AF37] text-center">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#081A42]/30 text-[15px] text-[#D3D3D3]">
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={10} className="p-8 text-center text-[#D3D3D3]/50">
+                  <td colSpan={9} className="p-8 text-center text-[#D3D3D3]/50">
                     No products found.
                   </td>
                 </tr>
               ) : (
                 currentItems.map((p) => (
                   <tr key={p.pro_id} className={`hover:bg-[#081A42]/10 transition-colors ${p.is_active === 0 ? 'opacity-60 text-gray-400' : ''}`}>
-                    <td className="p-4 pl-6">
+                    <td className="py-3 px-3 pl-4">
                       <div className="w-12 h-12 bg-[#081A42] border border-[#102554] rounded-md overflow-hidden relative">
                         <img
                           src={getProductImageUrl(p.pro_img)}
@@ -169,48 +170,51 @@ export default function ProductsTable({ products, categories, onToggleStatus, on
                         />
                       </div>
                     </td>
-                    <td className={`p-4 font-semibold ${p.is_active === 0 ? 'text-gray-400' : 'text-white'}`}>{p.pro_name}</td>
-                    <td className="p-4 max-w-xs text-[14px] leading-relaxed truncate">
-                      {p.descriptions && p.descriptions.length > 0 ? (
-                        <>
-                          <span className="truncate inline-block max-w-[120px] align-middle">{p.descriptions[0].text}</span>
-                          {p.descriptions.length > 1 && (
-                            <span className="ml-1.5 text-[9px] text-[#D4AF37] font-semibold bg-[#D4AF37]/10 px-1 py-0.5 rounded font-mono align-middle">
-                              +{p.descriptions.length - 1} More
-                            </span>
-                          )}
-                        </>
-                      ) : (
-                        <span className="text-gray-500">-</span>
-                      )}
+                    <td className={`py-3 px-3 font-semibold ${p.is_active === 0 ? 'text-gray-400' : 'text-white'}`}>{p.pro_name}</td>
+                    {/* Details: first description above first specification */}
+                    <td className="py-3 px-3 text-[14px] leading-relaxed">
+                      <div className="flex items-center gap-1.5 max-w-[170px]" title="Descriptions">
+                        {p.descriptions && p.descriptions.length > 0 ? (
+                          <>
+                            <span className="truncate">{p.descriptions[0].text}</span>
+                            {p.descriptions.length > 1 && (
+                              <span className="shrink-0 text-[9px] text-[#D4AF37] font-semibold bg-[#D4AF37]/10 px-1 py-0.5 rounded font-mono">
+                                +{p.descriptions.length - 1} More
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <span className="text-gray-500">-</span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1.5 max-w-[170px] text-[#D3D3D3]/70" title="Specifications">
+                        {p.specifications && p.specifications.length > 0 ? (
+                          <>
+                            <span className="truncate">{`${p.specifications[0].key}: ${p.specifications[0].value}`}</span>
+                            {p.specifications.length > 1 && (
+                              <span className="shrink-0 text-[9px] text-[#D4AF37] font-semibold bg-[#D4AF37]/10 px-1 py-0.5 rounded font-mono">
+                                +{p.specifications.length - 1} More
+                              </span>
+                            )}
+                          </>
+                        ) : (
+                          <span className="text-gray-500">-</span>
+                        )}
+                      </div>
                     </td>
-                    <td className="p-4 max-w-xs text-[14px] leading-relaxed truncate">
-                      {p.specifications && p.specifications.length > 0 ? (
-                        <>
-                          <span className="truncate inline-block max-w-[120px] align-middle">{`${p.specifications[0].key}: ${p.specifications[0].value}`}</span>
-                          {p.specifications.length > 1 && (
-                            <span className="ml-1.5 text-[9px] text-[#D4AF37] font-semibold bg-[#D4AF37]/10 px-1 py-0.5 rounded font-mono align-middle">
-                              +{p.specifications.length - 1} More
-                            </span>
-                          )}
-                        </>
-                      ) : (
-                        <span className="text-gray-500">-</span>
-                      )}
-                    </td>
-                    <td className="p-4">{p.category_name}</td>
-                    <td className="p-4">{p.product_type_name}</td>
-                    <td className="p-4">
+                    <td className="py-3 px-3">{p.category_name}</td>
+                    <td className="py-3 px-3">{p.product_type_name}</td>
+                    <td className="py-3 px-3 text-center">
                       <span className={`px-2.5 py-0.5 rounded text-[10px] uppercase font-semibold font-mono ${p.is_top_pics ? "bg-yellow-500/10 text-yellow-300" : "bg-transparent text-Pinball/50"}`}>
                         {p.is_top_pics ? "Yes" : "No"}
                       </span>
                     </td>
-                    <td className="p-4">
+                    <td className="py-3 px-3 text-center">
                       <span className={`px-2.5 py-0.5 rounded text-[10px] uppercase font-semibold font-mono ${p.is_exclusive ? "bg-purple-500/10 text-purple-300" : "bg-transparent text-Pinball/50"}`}>
                         {p.is_exclusive ? "Yes" : "No"}
                       </span>
                     </td>
-                    <td className="p-4">
+                    <td className="py-3 px-3">
                       {p.is_active === 0 ? (
                         <span className="px-2.5 py-0.5 rounded text-[10px] uppercase font-semibold font-mono bg-red-500/10 text-red-300">
                           Inactive
@@ -221,7 +225,7 @@ export default function ProductsTable({ products, categories, onToggleStatus, on
                         </span>
                       )}
                     </td>
-                    <td className="p-4 text-center">
+                    <td className="py-3 px-3 pr-4 text-center">
                       <div className="flex justify-center gap-2">
                         <button
                           onClick={() => onEdit(String(p.pro_id))}
@@ -240,6 +244,13 @@ export default function ProductsTable({ products, categories, onToggleStatus, on
                           title={p.is_active === 0 ? "Enable" : "Disable"}
                         >
                           <Power className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => onDelete(String(p.pro_id))}
+                          className="p-1.5 border border-red-500/20 hover:border-red-500/50 hover:bg-red-500/10 rounded text-red-400 transition-all cursor-pointer"
+                          title="Delete"
+                        >
+                          <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </td>
@@ -340,6 +351,12 @@ export default function ProductsTable({ products, categories, onToggleStatus, on
                       }`}
                     >
                       {p.is_active === 0 ? "Enable" : "Disable"}
+                    </button>
+                    <button
+                      onClick={() => onDelete(String(p.pro_id))}
+                      className="flex-1 py-2 px-3 bg-red-500/10 border border-red-500/30 text-red-400 hover:bg-red-500/20 font-semibold rounded-lg transition-colors cursor-pointer text-xs uppercase tracking-wider text-center"
+                    >
+                      Delete
                     </button>
                   </div>
                 </div>

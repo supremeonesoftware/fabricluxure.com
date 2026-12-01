@@ -10,7 +10,7 @@ const getWishlist = async (userId) => {
     INNER JOIN product_master pm ON w.pro_id = pm.pro_id
     LEFT JOIN product_category pc ON pm.cat_id = pc.cat_id
     LEFT JOIN product_type pt ON pc.pro_type_id = pt.pro_type_id
-    WHERE w.user_id = ?
+    WHERE w.user_id = ? AND (pm.is_deleted = 0 OR pm.is_deleted IS NULL)
     ORDER BY w.wishlist_order ASC
   `;
   const [rows] = await ConnectDB.execute(query, [userId]);

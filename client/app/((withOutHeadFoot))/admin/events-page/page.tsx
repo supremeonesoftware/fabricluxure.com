@@ -52,7 +52,7 @@ const ScaledPreview = ({ children, bg = "bg-[#111111]" }: { children: React.Reac
   return (
     <div 
       ref={containerRef} 
-      className={`w-full relative overflow-hidden rounded border border-gray-800 shadow-2xl transition-all duration-300 ${bg}`}
+      className={`fl-theme-keep w-full relative overflow-hidden rounded border border-gray-800 shadow-2xl transition-all duration-300 ${bg}`}
       style={{ height: `${height}px` }}
     >
       <div 

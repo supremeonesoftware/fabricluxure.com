@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from 'react'
-import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import React, { useEffect, useState, useCallback } from 'react'
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import { motion, Variants } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import MarqueeList from '../../components/MarqueeList'
 
 interface HeroData {
@@ -26,19 +25,41 @@ interface MarqueeItem {
     is_enabled: number;
 }
 
-// Fallback Hardcoded Data
-const fallbackHero: HeroData = {
-    heading: "Character",
-    heading_enabled: 1,
-    sub_heading: "In Every Thread",
-    sub_heading_enabled: 1,
-    description_line_1: "Premium European Linen",
-    description_line_1_enabled: 1,
-    description_line_2: "For The Modern Man",
-    description_line_2_enabled: 1,
-    background_image: "/images/home/home hero banner.webp",
-    is_enabled: 1
-};
+// Home banner slides. Edit text / images here.
+const SLIDES = [
+    {
+        eyebrow: "Sold By The Meter",
+        title: ["Crafted to Be Stitched.", "Made to Be Felt."],
+        text: "Explore breathable 100% cotton, fluid viscose, rich kurta fabrics, and everyday blends sold by the meter for designers, tailors, and creators.",
+        image: "/images/home/home bg.webp",
+    },
+    {
+        eyebrow: "Giza Cotton",
+        title: ["Silky Lustre.", "Extra-Long Staple Giza Cotton."],
+        text: "Smooth, strong, and effortlessly refined, ideal for crisp shirts, festive kurtas, and elevated daily wear.",
+        image: "/images/home/heroimg.webp",
+    },
+    {
+        eyebrow: "100% Cotton",
+        title: ["Pure 100% Cotton.", "All-Day Breathability."],
+        text: "Soft on the skin, durable through every wash, and ready for shirts, dresses, loungewear, and custom tailoring.",
+        image: "/images/home/Rectangle 40087.webp",
+    },
+    {
+        eyebrow: "Kurta Fabrics",
+        title: ["Timeless Kurta Fabrics", "for Every Occasion."],
+        text: "From festive weaves and subtle textures to everyday comfort, find unstitched fabrics for classic and modern kurtas.",
+        image: "/images/home/home2.webp",
+    },
+    {
+        eyebrow: "Blended Fabrics",
+        title: ["Smart Blended Fabrics.", "Built for Everyday Ease."],
+        text: "The best of both worlds, combining softness, wrinkle resistance, and lasting structure for workwear and daily staples.",
+        image: "/images/contact/hero-contact.webp",
+    },
+];
+
+const SLIDE_MS = 6000;
 
 const fallbackMarquee: MarqueeItem[] = [
     { marquee_text: "100% Pure European Linen", item_order: 1, is_enabled: 1 },
@@ -51,121 +72,129 @@ const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 const API_URL = rawApiUrl.replace("localhost", "127.0.0.1");
 
 function Hero() {
-    const [heroData, setHeroData] = useState<HeroData>(fallbackHero);
+    const [heroEnabled, setHeroEnabled] = useState(true);
     const [marqueeData, setMarqueeData] = useState<MarqueeItem[]>(fallbackMarquee);
-    const [loading, setLoading] = useState(true);
+    const [index, setIndex] = useState(0);
+    const [paused, setPaused] = useState(false);
 
     useEffect(() => {
+        // The banner on/off switch and the scrolling strip still come from Admin -> Home Page -> Hero.
         const fetchHeroData = async () => {
             try {
                 const res = await fetch(`${API_URL}/api/home-page/hero`);
                 if (!res.ok) throw new Error("API Error");
                 const data = await res.json();
-                
                 if (data.success && data.hero) {
-                    setHeroData(data.hero);
+                    setHeroEnabled((data.hero as HeroData).is_enabled !== 0);
                     setMarqueeData(data.marquee || []);
                 }
             } catch (err) {
                 console.error("Failed to fetch dynamic Hero, using fallback.", err);
-            } finally {
-                setLoading(false);
             }
         };
-
         fetchHeroData();
     }, []);
 
-    const fadeUp: Variants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-    };
+    const go = useCallback((dir: number) => setIndex(i => (i + dir + SLIDES.length) % SLIDES.length), []);
 
-    const staggerContainer: Variants = {
-        hidden: { opacity: 0 },
-        visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-    };
+    useEffect(() => {
+        if (paused) return;
+        const timer = setInterval(() => go(1), SLIDE_MS);
+        return () => clearInterval(timer);
+    }, [paused, go, index]);
 
-    if (!loading && heroData.is_enabled === 0) {
+    if (!heroEnabled) {
         return null;
     }
 
-    // Process Marquee
     const activeMarquees = marqueeData
         .filter(m => m.is_enabled === 1)
         .sort((a, b) => a.item_order - b.item_order)
         .map(m => m.marquee_text);
-
-    // If no marquees are active, maybe fallback? No, user says respect DB.
-    // If we use fallback in catch, then if DB has 0 marquees, we show 0 marquees.
-    // MarqueeList requires at least some items to scroll properly, so we will pass an array.
     const combinedMarquee = activeMarquees.length > 0 ? [...activeMarquees, ...activeMarquees, ...activeMarquees, ...activeMarquees, ...activeMarquees] : [];
 
-    // Process Image URL
-    let bgImageUrl = heroData.background_image;
-    if (bgImageUrl && bgImageUrl.startsWith('/uploads')) {
-        bgImageUrl = `${API_URL}${bgImageUrl}`;
-    }
+    const slide = SLIDES[index];
 
     return (
-        <div className={`relative w-full min-h-screen overflow-hidden ${loading ? 'opacity-0' : 'opacity-100'} transition-opacity duration-500`}>
-            <div className='relative w-full min-h-screen flex items-center overflow-hidden px-6 md:px-16 lg:px-24'>
-                <img
-                    src={bgImageUrl || "/images/home/home hero banner.webp"}
-                    alt="Hero Background"
-                    className='absolute inset-0 w-full h-full object-cover object-center -z-10'
-                />
+        <div className='relative w-full min-h-screen overflow-hidden'>
+            <section
+                className='relative w-full min-h-screen flex items-center overflow-hidden px-6 md:px-16 lg:px-24 bg-[#0C1A3A]'
+                onMouseEnter={() => setPaused(true)}
+                onMouseLeave={() => setPaused(false)}
+                aria-roledescription="carousel"
+            >
+                {/* Background images (all mounted, cross-fade) */}
+                {SLIDES.map((s, i) => (
+                    <img
+                        key={s.image}
+                        src={s.image}
+                        alt=""
+                        aria-hidden="true"
+                        loading={i === 0 ? "eager" : "lazy"}
+                        className={`absolute inset-0 w-full h-full object-cover object-center transition-all duration-[1400ms] ease-out ${i === index ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}`}
+                    />
+                ))}
+                {/* Light readability shade: only behind the text (left side), so the photo stays clear */}
+                <div className="absolute inset-0 bg-black/20 md:bg-transparent md:bg-gradient-to-r md:from-black/50 md:via-black/15 md:to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/30 to-transparent" />
 
-                <div className="absolute inset-0 bg-black/20 -z-10" />
-
-                <motion.div
-                    initial="hidden"
-                    animate="visible"
-                    variants={staggerContainer}
-                    className='relative z-10 flex flex-col items-center text-center gap-4 max-w-lg md:ml-12 lg:ml-24'
-                >
-                    <motion.div variants={fadeUp} className="flex flex-col items-center w-full px-2">
-                        {heroData.heading_enabled === 1 && (
-                            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif tracking-widest text-[#F9F6EE] mb-1 sm:mb-2 uppercase">
-                                {heroData.heading}
-                            </h1>
-                        )}
-                        {heroData.sub_heading_enabled === 1 && (
-                            <h2 className="text-[13px] sm:text-xl md:text-2xl font-serif tracking-[0.2em] sm:tracking-[0.25em] text-[#F9F6EE] uppercase mb-4 text-center">
-                                {heroData.sub_heading}
-                            </h2>
-                        )}
-                        
-                        {(heroData.heading_enabled === 1 || heroData.sub_heading_enabled === 1) && (
-                            <div className="w-16 h-[1px] bg-[#F9F6EE]/60 my-3 sm:my-4"></div>
-                        )}
-                        
-                        <div className="flex flex-col items-center mt-2 gap-1 text-center">
-                            {heroData.description_line_1_enabled === 1 && (
-                                <p className="text-[9px] sm:text-sm md:text-base tracking-[0.15em] sm:tracking-[0.2em] font-medium text-[#F9F6EE]/90 uppercase">
-                                    {heroData.description_line_1}
-                                </p>
-                            )}
-                            {heroData.description_line_2_enabled === 1 && (
-                                <p className="text-[9px] sm:text-sm md:text-base tracking-[0.15em] sm:tracking-[0.2em] font-medium text-[#F9F6EE]/90 uppercase">
-                                    {heroData.description_line_2}
-                                </p>
-                            )}
-                        </div>
-                    </motion.div>
-                    
-                    <Link href="/shop" className="mt-8">
-                        <motion.button
-                            variants={fadeUp}
-                            type='button'
-                            className='group bg-transparent border border-[#F9F6EE] text-[#F9F6EE] rounded-sm px-8 py-3.5 uppercase font-medium tracking-[0.8px] flex items-center gap-2 cursor-pointer transition-all duration-300 ease-in-out hover:-translate-y-[2px] hover:bg-[#F9F6EE] hover:text-[#081B46] hover:border-transparent hover:shadow-lg hover:shadow-black/20'
+                {/* Text */}
+                <div className='relative z-10 w-full max-w-2xl md:ml-6 lg:ml-12 pt-24 pb-28'>
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, y: 24 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -16 }}
+                            transition={{ duration: 0.6, ease: "easeOut" }}
+                            className='flex flex-col items-center md:items-start text-center md:text-left'
                         >
-                            shop now
-                            <ArrowUpRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-                        </motion.button>
-                    </Link>
-                </motion.div>
-            </div>
+                            <div className='flex items-center gap-3'>
+                                <span className='h-px w-10 bg-[#D4AF37]' />
+                                <span className='text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#D4AF37] [text-shadow:0_1px_3px_rgba(0,0,0,0.7),0_1px_12px_rgba(0,0,0,0.6)]'>{slide.eyebrow}</span>
+                            </div>
+                            <h1 className='mt-5 font-instrumentserif text-[40px] leading-[1.05] sm:text-6xl lg:text-7xl text-[#F9F6EE] [text-shadow:0_2px_22px_rgba(0,0,0,0.5)]'>
+                                {slide.title[0]}
+                                <br />
+                                <span className='italic text-[#E6C068]'>{slide.title[1]}</span>
+                            </h1>
+                            <p className='mt-5 max-w-xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#F9F6EE]/95 [text-shadow:0_1px_12px_rgba(0,0,0,0.6)]'>
+                                {slide.text}
+                            </p>
+                            <Link
+                                href="/shop"
+                                className='group mt-8 inline-flex items-center gap-2 rounded-full bg-[#F9F6EE] text-[#0C1A3A] px-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 hover:bg-[#D4AF37] hover:-translate-y-0.5'
+                            >
+                                Shop Now
+                                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </Link>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+
+                {/* Controls */}
+                <div className='absolute z-10 bottom-20 sm:bottom-24 inset-x-0 px-6 md:px-16 lg:px-24 flex items-center justify-center md:justify-between gap-4'>
+                    <div className='flex items-center gap-2 md:ml-6 lg:ml-12'>
+                        {SLIDES.map((s, i) => (
+                            <button
+                                key={s.eyebrow}
+                                type="button"
+                                onClick={() => setIndex(i)}
+                                className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${i === index ? 'w-10 bg-[#D4AF37]' : 'w-5 bg-white/40 hover:bg-white/70'}`}
+                                aria-label={`Show slide ${i + 1}: ${s.eyebrow}`}
+                            />
+                        ))}
+                    </div>
+                    <div className='hidden md:flex items-center gap-3'>
+                        <button type="button" onClick={() => go(-1)} className='w-11 h-11 rounded-full border border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-[#0C1A3A] transition-colors cursor-pointer' aria-label="Previous slide">
+                            <ChevronLeft className='w-5 h-5' />
+                        </button>
+                        <button type="button" onClick={() => go(1)} className='w-11 h-11 rounded-full border border-white/40 text-white flex items-center justify-center hover:bg-white hover:text-[#0C1A3A] transition-colors cursor-pointer' aria-label="Next slide">
+                            <ChevronRight className='w-5 h-5' />
+                        </button>
+                    </div>
+                </div>
+            </section>
             {combinedMarquee.length > 0 && (
                 <MarqueeList lists={combinedMarquee as any} />
             )}

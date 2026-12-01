@@ -187,28 +187,28 @@ function ProfileHero() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-tertiary flex items-center justify-center text-light font-mono text-sm">
+            <div className="min-h-screen bg-white flex items-center justify-center text-tertiary font-mono text-sm">
                 Loading profile...
             </div>
         );
     }
 
     return (
-        <section className='bg-tertiary px-6 sm:px-12 lg:px-16 py-16 md:py-20 w-full flex justify-center overflow-hidden border-t border-[#E0D9CF]/10'>
+        <section className='bg-white px-6 sm:px-12 lg:px-16 pt-24 pb-16 md:pt-28 md:pb-20 w-full flex justify-center overflow-hidden border-t border-tertiary/10'>
             <div className='w-full mx-auto'>
 
                 {/* Breadcrumbs */}
-                <div className="text-xs uppercase font-mono tracking-wider text-Pinball/70 mb-10 text-left">
-                    <Link href="/" className="hover:text-light transition-colors">Home</Link>
+                <div className="text-xs uppercase font-mono tracking-wider text-grey-text/70 mb-10 text-left">
+                    <Link href="/" className="hover:text-tertiary transition-colors">Home</Link>
                     <span> &gt; profile</span>
                 </div>
 
                 {/* Header Title Block */}
                 <div className='text-center mb-16'>
-                    <h1 className="font-instrumentserif text-3xl sm:text-4xl lg:text-5xl font-medium text-light leading-[1.1] uppercase transform scale-y-130 tracking-tighter origin-center">
+                    <h1 className="font-instrumentserif text-3xl sm:text-4xl lg:text-5xl font-medium text-tertiary leading-[1.1] uppercase transform scale-y-130 tracking-tighter origin-center">
                         A Personalized VL Global Experience
                     </h1>
-                    <p className='text-sm text-Pinball font-normal leading-relaxed mt-6 max-w-xl mx-auto'>
+                    <p className='text-sm text-grey-text font-normal leading-relaxed mt-6 max-w-xl mx-auto'>
                         Access your orders and account settings designed to make <br className="hidden sm:block" /> every shopping experience seamless.
                     </p>
                 </div>
@@ -220,15 +220,15 @@ function ProfileHero() {
                     <div className="lg:col-span-4 flex flex-col gap-6 w-full">
 
                         {/* Profile Info Card */}
-                        <div className="bg-primary border border-white/5 p-6 rounded-xl">
+                        <div className="bg-white border border-tertiary/10 shadow-[0_2px_14px_rgba(12,26,58,0.06)] p-6 rounded-xl">
                             <div className='flex justify-between items-center mb-6'>
-                                <h2 className='uppercase font-instrumentserif text-2xl text-light leading-[1.1] transform scale-y-140 origin-left'>Profile Info</h2>
+                                <h2 className='uppercase font-instrumentserif text-2xl text-tertiary leading-[1.1] transform scale-y-140 origin-left'>Profile Info</h2>
                                 <div className="flex gap-4">
                                     <button className='text-bg-blue flex items-center underline gap-1 text-xs font-medium cursor-pointer hover:opacity-80' onClick={() => setIsEditModalOpen(true)}>
                                         Edit <Pencil size={13} />
                                     </button>
                                     <button 
-                                        className='text-red-400 flex items-center underline gap-1 text-xs font-medium cursor-pointer hover:opacity-80' 
+                                        className='text-red-600 flex items-center underline gap-1 text-xs font-medium cursor-pointer hover:opacity-80' 
                                         onClick={() => {
                                             localStorage.removeItem("token");
                                             localStorage.removeItem("user");
@@ -241,21 +241,21 @@ function ProfileHero() {
                                 </div>
                             </div>
                             <div className="flex flex-col gap-4 text-base">
-                                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center items-start gap-1 sm:gap-0 border-b border-white/5 pb-2'>
-                                    <span className="text-light">Full Name</span>
-                                    <span className='text-Pinball font-medium'>
+                                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center items-start gap-1 sm:gap-0 border-b border-tertiary/10 pb-2'>
+                                    <span className="text-tertiary">Full Name</span>
+                                    <span className='text-grey-text font-medium'>
                                         {user ? (user.name || "Unknown User") : "Rahul Sharma"}
                                     </span>
                                 </div>
-                                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center items-start gap-1 sm:gap-0 border-b border-white/5 pb-2'>
-                                    <span className="text-light">Phone Number</span>
-                                    <span className='text-Pinball font-medium'>
+                                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center items-start gap-1 sm:gap-0 border-b border-tertiary/10 pb-2'>
+                                    <span className="text-tertiary">Phone Number</span>
+                                    <span className='text-grey-text font-medium'>
                                         {user ? user.mobile : "+91 12345 78906"}
                                     </span>
                                 </div>
                                 <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center items-start gap-1 sm:gap-0'>
-                                    <span className="text-light">Email</span>
-                                    <span className='text-Pinball font-medium break-all'>
+                                    <span className="text-tertiary">Email</span>
+                                    <span className='text-grey-text font-medium break-all'>
                                         {user ? user.email : "rahul@mail.com"}
                                     </span>
                                 </div>
@@ -263,43 +263,43 @@ function ProfileHero() {
                         </div>
 
                         {/* Saved Addresses Submodule */}
-                        <div className="bg-primary border border-white/5 p-6 rounded-xl">
-                            <h2 className='uppercase font-instrumentserif text-2xl text-light leading-[1.1] transform scale-y-140 origin-left text-left mb-6'>Saved Address</h2>
+                        <div className="bg-white border border-tertiary/10 shadow-[0_2px_14px_rgba(12,26,58,0.06)] p-6 rounded-xl">
+                            <h2 className='uppercase font-instrumentserif text-2xl text-tertiary leading-[1.1] transform scale-y-140 origin-left text-left mb-6'>Saved Address</h2>
 
                             <div className="flex flex-col gap-5">
                                 {loadingAddresses ? (
-                                    <p className="text-xs text-Pinball/50 italic py-4">Loading saved addresses...</p>
+                                    <p className="text-xs text-grey-text/70 italic py-4">Loading saved addresses...</p>
                                ) : addresses.length === 0 ? (
-                                    <p className="text-xs text-Pinball/50 italic py-4">No saved addresses.</p>
+                                    <p className="text-xs text-grey-text/70 italic py-4">No saved addresses.</p>
                                 ) : (
                                     addresses.map((addr) => {
                                         const typeIcon = addr.addressType === 'Home' ? '🏠' : addr.addressType === 'Office' ? '💼' : '📍';
                                         return (
                                             <div
                                                 key={addr.addressId}
-                                                className="flex flex-col border border-white/10 rounded-xl p-4 bg-[#07122a] text-left relative transition-all"
+                                                className="flex flex-col border border-tertiary/10 rounded-xl p-4 bg-milk-jug text-left relative transition-all"
                                             >
                                                 {/* Header Section */}
                                                 <div className="flex justify-between items-center mb-2">
-                                                    <span className="text-sm font-semibold text-light flex items-center gap-1.5 select-none">
-                                                        {typeIcon} {addr.addressType} {addr.isDefault && <span className="text-[9px] bg-bg-blue/20 text-bg-blue border border-bg-blue/30 px-1.5 py-0.5 rounded-sm uppercase tracking-wider font-mono">Default</span>}
+                                                    <span className="text-sm font-semibold text-tertiary flex items-center gap-1.5 select-none">
+                                                        {typeIcon} {addr.addressType} {addr.isDefault && <span className="text-[9px] bg-bg-blue/10 text-bg-blue border border-bg-blue/30 px-1.5 py-0.5 rounded-sm uppercase tracking-wider font-mono">Default</span>}
                                                     </span>
                                                 </div>
 
                                                 {/* Details Section */}
-                                                <div className="space-y-1 text-sm text-Pinball leading-relaxed">
-                                                    <p className="font-semibold text-light text-base">{addr.fullName}</p>
+                                                <div className="space-y-1 text-sm text-grey-text leading-relaxed">
+                                                    <p className="font-semibold text-tertiary text-base">{addr.fullName}</p>
                                                     <p className="font-mono">{addr.mobile}</p>
-                                                    {addr.alternateMobile && <p className="font-mono text-xs text-Pinball/60">Alt: {addr.alternateMobile}</p>}
+                                                    {addr.alternateMobile && <p className="font-mono text-xs text-grey-text/70">Alt: {addr.alternateMobile}</p>}
                                                     <p>{addr.houseBuilding}</p>
                                                     <p>{addr.streetLocality}</p>
-                                                    {addr.landmark && <p className="text-xs text-Pinball/75">Landmark: {addr.landmark}</p>}
+                                                    {addr.landmark && <p className="text-xs text-grey-text/80">Landmark: {addr.landmark}</p>}
                                                     <p>{addr.city}, {addr.state} - {addr.postalCode}</p>
-                                                    <p className="text-xs text-Pinball/50">{addr.country}</p>
+                                                    <p className="text-xs text-grey-text/70">{addr.country}</p>
                                                 </div>
 
                                                 {/* Actions Footer */}
-                                                <div className="flex gap-4 border-t border-white/5 mt-3 pt-2.5 justify-end">
+                                                <div className="flex gap-4 border-t border-tertiary/10 mt-3 pt-2.5 justify-end">
                                                     <button
                                                         type="button"
                                                         onClick={() => {
@@ -317,7 +317,7 @@ function ProfileHero() {
                                                                 handleDeleteAddress(addr.addressId);
                                                             }
                                                         }}
-                                                        className="text-red-400 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider hover:text-red-300"
+                                                        className="text-red-600 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider hover:text-red-700"
                                                     >
                                                         Delete <Trash2 size={11} />
                                                     </button>
@@ -334,7 +334,7 @@ function ProfileHero() {
                                         setSelectedEditAddress(null)
                                         setIsAddressModalOpen(true)
                                     }}
-                                    className="relative w-full py-6 rounded-lg text-xs font-medium text-bg-blue uppercase tracking-wider bg-bg-light-blue hover:bg-bg-light-blue/5 transition-colors cursor-pointer mt-2 overflow-hidden border-none"
+                                    className="relative w-full py-6 rounded-lg text-xs font-medium text-bg-blue uppercase tracking-wider bg-bg-blue/5 hover:bg-bg-blue/10 transition-colors cursor-pointer mt-2 overflow-hidden border-none"
                                 >
                                     <svg
                                         className="absolute inset-0 w-full h-full pointer-events-none"
@@ -361,27 +361,27 @@ function ProfileHero() {
                     </div>
 
                     {/* MID COLUMN: Orders */}
-                    <div className="lg:col-span-4 w-full bg-primary border border-white/5 p-6 rounded-xl">
+                    <div className="lg:col-span-4 w-full bg-white border border-tertiary/10 shadow-[0_2px_14px_rgba(12,26,58,0.06)] p-6 rounded-xl">
                         <div className="flex justify-between items-baseline mb-6">
-                            <h2 className='uppercase font-instrumentserif text-2xl text-light leading-[1.1] transform scale-y-140 origin-left'>Your Orders</h2>
+                            <h2 className='uppercase font-instrumentserif text-2xl text-tertiary leading-[1.1] transform scale-y-140 origin-left'>Your Orders</h2>
                             <Link href="/profile/your-orders">
-                                <span className="text-sm text-light underline uppercase tracking-wider font-medium cursor-pointer hover:text-bg-blue">View All</span>
+                                <span className="text-sm text-tertiary underline uppercase tracking-wider font-medium cursor-pointer hover:text-bg-blue">View All</span>
                             </Link>
                         </div>
 
                         <div className="flex flex-col">
                             {loadingOrders ? (
-                                <p className="text-xs text-Pinball/50 italic py-4 text-center">Loading recent orders...</p>
+                                <p className="text-xs text-grey-text/70 italic py-4 text-center">Loading recent orders...</p>
                             ) : recentOrders.length === 0 ? (
-                                <p className="text-xs text-Pinball/50 italic py-4 text-center">No orders placed yet.</p>
+                                <p className="text-xs text-grey-text/70 italic py-4 text-center">No orders placed yet.</p>
                             ) : (
                                 recentOrders.map((item, idx) => (
                                     <Link
                                         href={`/profile/orders/${item.order_number}`}
                                         key={idx}
-                                        className="flex items-center gap-4 py-3 border-b last:border-0 border-white/5 group cursor-pointer"
+                                        className="flex items-center gap-4 py-3 border-b last:border-0 border-tertiary/10 group cursor-pointer"
                                     >
-                                        <div className="relative w-12 h-14 bg-[#FAF0E4]/10 rounded-md shrink-0">
+                                        <div className="relative w-12 h-14 bg-[#FAF0E4] rounded-md shrink-0">
                                             <Image
                                                 src={item.image?.startsWith("/uploads") ? `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${item.image}` : (item.image || "/images/profile/profile-img.webp")}
                                                 alt="product showcase"
@@ -391,10 +391,10 @@ function ProfileHero() {
                                             />
                                         </div>
                                         <div className="grow text-left">
-                                            <p className="text-sm font-medium text-light group-hover:text-bg-blue transition-colors leading-snug truncate max-w-[180px]">{item.name}</p>
-                                            <span className="text-xs text-Pinball tracking-wider font-mono">{item.type}</span>
+                                            <p className="text-sm font-medium text-tertiary group-hover:text-bg-blue transition-colors leading-snug truncate max-w-[180px]">{item.name}</p>
+                                            <span className="text-xs text-grey-text tracking-wider font-mono">{item.type}</span>
                                         </div>
-                                        <span className="text-light/40 group-hover:text-light transform group-hover:translate-x-0.5 transition-all text-sm font-mono">&gt;</span>
+                                        <span className="text-tertiary/40 group-hover:text-tertiary transform group-hover:translate-x-0.5 transition-all text-sm font-mono">&gt;</span>
                                     </Link>
                                 ))
                             )}
@@ -403,7 +403,7 @@ function ProfileHero() {
 
                     {/* RIGHT COLUMN: Editorial Banner */}
                     <div className="lg:col-span-4 w-full flex flex-col items-center">
-                        <div className="relative w-full h-[680px] rounded-xl overflow-hidden shadow-sm group border border-white/5">
+                        <div className="relative w-full h-[680px] rounded-xl overflow-hidden shadow-sm group border border-tertiary/10">
                             <Image
                                 src="/images/profile/profile-img.webp"
                                 alt="VL Global Heritage Collection editorial"

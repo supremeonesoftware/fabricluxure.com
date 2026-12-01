@@ -285,7 +285,7 @@ export default function ContactPageAdmin() {
           </div>
 
           <div className="w-full">
-            <div className="relative w-full aspect-[16/7] overflow-hidden rounded-xl border border-[#102554] pointer-events-none">
+            <div className="fl-theme-keep relative w-full aspect-[16/7] overflow-hidden rounded-xl border border-[#102554] pointer-events-none">
               <HeroContact previewConfig={dbHeroConfig} previewMode={true} />
             </div>
           </div>
@@ -330,7 +330,7 @@ export default function ContactPageAdmin() {
           </div>
 
           <div className="w-full">
-            <div className="relative w-full overflow-hidden rounded-xl border border-[#102554] pointer-events-none bg-tertiary px-6 sm:px-12 lg:px-16 py-16 font-sans text-charcoal">
+            <div className="fl-theme-keep relative w-full overflow-hidden rounded-xl border border-[#102554] pointer-events-none bg-tertiary px-6 sm:px-12 lg:px-16 py-16 font-sans text-charcoal">
               <ContactInformationSection activeConfig={dbContactInfo} />
             </div>
           </div>
@@ -364,7 +364,7 @@ export default function ContactPageAdmin() {
           </div>
 
           <div className="w-full">
-            <div className="relative w-full overflow-hidden rounded-xl border border-[#102554] pointer-events-none bg-tertiary px-6 sm:px-12 lg:px-16 py-16 font-sans text-charcoal">
+            <div className="fl-theme-keep relative w-full overflow-hidden rounded-xl border border-[#102554] pointer-events-none bg-tertiary px-6 sm:px-12 lg:px-16 py-16 font-sans text-charcoal">
               <ContactFormSection previewConfig={dbFormConfig} previewMode={true} />
             </div>
           </div>
@@ -405,7 +405,7 @@ export default function ContactPageAdmin() {
           </div>
 
           <div className="w-full">
-            <div className="relative w-full overflow-hidden rounded-xl border border-[#102554] pointer-events-none bg-tertiary px-6 sm:px-12 lg:px-16 py-16 font-sans text-charcoal">
+            <div className="fl-theme-keep relative w-full overflow-hidden rounded-xl border border-[#102554] pointer-events-none bg-tertiary px-6 sm:px-12 lg:px-16 py-16 font-sans text-charcoal">
               <EveryConversationSection previewConfig={dbConversationConfig} previewMode={true} />
             </div>
           </div>
@@ -484,13 +484,14 @@ export default function ContactPageAdmin() {
 
                   <div className="mb-4">
                     <label className="block text-[13px] font-bold uppercase tracking-wider text-[#D4AF37] mb-2">Heading Text</label>
-                    <input
-                      type="text"
+                    <textarea
+                      rows={3}
                       value={heroConfig.hero_content}
                       onChange={(e) => setHeroConfig({ ...heroConfig, hero_content: e.target.value })}
-                      className="w-full bg-[#0A1D4A]/50 border border-[#102554] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors"
+                      className="w-full bg-[#0A1D4A]/50 border border-[#102554] rounded-lg px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors resize-none leading-relaxed"
                       placeholder="e.g. We'd love to hear from you"
                     />
+                    <p className="mt-1.5 text-xs text-gray-400">First line is the big title. Press Enter and add a second line for the smaller description (optional).</p>
                   </div>
                 </div>
 

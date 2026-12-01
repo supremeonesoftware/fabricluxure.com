@@ -12,7 +12,7 @@ const API_URL = rawApiUrl.replace("localhost", "127.0.0.1");
 
 // Helper for preview
 const ScaledPreview = ({ children }: { children: React.ReactNode }) => (
-  <div className="relative w-full rounded overflow-hidden border border-gray-800 shadow-2xl pointer-events-none">
+  <div className="fl-theme-keep relative w-full rounded overflow-hidden border border-gray-800 shadow-2xl pointer-events-none">
     {children}
   </div>
 );

@@ -47,17 +47,17 @@ export default function EventsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-[#F8F4EC]">
       {/* HERO SECTION */}
       <EventsHero />
 
       {/* EVENTS LISTING */}
-      <section id="events-listing" className="py-24 px-4 md:px-8 max-w-[1400px] mx-auto">
+      <section id="events-listing" className="py-16 md:py-24 px-4 md:px-8 max-w-7xl mx-auto">
         {eventsData.length === 0 ? (
           <div className="text-center py-20 text-slate-500 font-light text-xl">Loading events...</div>
         ) : (
           <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
@@ -65,18 +65,18 @@ export default function EventsPage() {
           >
             {eventsData.map((event, index) => {
               const isOffset = index % 2 !== 0;
-              const offsetClass = isOffset ? "lg:mt-12 md:mt-8" : "";
+              const offsetClass = isOffset ? "" : ""; // even grid (staggered offset removed for a cleaner layout)
 
               return (
                 <motion.div
                   key={event.event_id}
                   variants={fadeUp}
-                  className={`group cursor-pointer flex flex-col bg-white border border-[#D4AF37]/40 hover:border-[#D4AF37] transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(212,175,55,0.2)] ${offsetClass}`}
+                  className={`group cursor-pointer flex flex-col bg-white rounded-2xl overflow-hidden border border-[#0C1A3A]/8 hover:border-[#D4AF37]/60 transition-all duration-500 hover:shadow-[0_20px_40px_-18px_rgba(12,26,58,0.35)] ${offsetClass}`}
                   whileHover={{ y: -10 }}
                 >
                   {/* Image/Video Container */}
                   <div 
-                    className="relative h-[400px] overflow-hidden bg-slate-100"
+                    className="relative aspect-[4/3] overflow-hidden bg-[#EFE8DC]"
                     onMouseEnter={(e) => {
                       if (event.media_type === "Video") {
                         const vid = e.currentTarget.querySelector('video');
@@ -118,7 +118,7 @@ export default function EventsPage() {
                     <div className="flex items-center justify-between text-xs text-slate-500 mb-4 font-mono">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-[#D4AF37]" />
-                        <span>{new Date(event.event_date).toLocaleDateString()}</span>
+                        <span>{new Date(event.event_date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</span>
                       </div>
                     </div>
 
@@ -168,7 +168,7 @@ export default function EventsPage() {
                   onClick={() => setFeaturedIndex(page - 1)}
                   className={`w-12 h-12 flex items-center justify-center border font-serif text-lg transition-colors duration-300 ${featuredIndex + 1 === page
                     ? 'border-[#081B46] bg-[#081B46] text-white'
-                    : 'border-slate-200 text-slate-600 hover:border-[#D4AF37] hover:text-[#D4AF37]'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-[#B8902F] hover:text-[#B8902F]'
                     }`}
                 >
                   {page}

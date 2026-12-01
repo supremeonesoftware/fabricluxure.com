@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, Variants } from "framer-motion";
+import PageBanner from "../../components/PageBanner";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -41,7 +41,7 @@ export default function BlogsHero({ previewConfig }: BlogsHeroProps) {
   }, [previewConfig]);
 
   if (loading) {
-    return <div className="min-h-[80vh] md:min-h-screen bg-[#FDFBF7]"></div>;
+    return <div className="min-h-[68vh] md:min-h-[78vh] bg-[#EAF0F8] animate-pulse"></div>;
   }
 
   const activeConfig = previewConfig || cmsConfig;
@@ -57,61 +57,22 @@ export default function BlogsHero({ previewConfig }: BlogsHeroProps) {
     return `${API_URL}${path}`;
   };
 
-  const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } },
-  };
-
-  const staggerContainer: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
-  };
-
   return (
-    <section className={`relative min-h-[80vh] md:min-h-screen pt-32 pb-16 flex flex-col items-center justify-center overflow-hidden bg-white ${activeConfig.is_enabled === 0 ? 'opacity-50 grayscale' : ''}`}>
-
-
-      <motion.div
-        className="absolute inset-0 z-0"
-        initial={{ opacity: 0, scale: 1.05 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 2, ease: "easeOut" }}
+    <PageBanner
+      image={getMediaUrl(activeConfig.background_image)}
+      eyebrow={activeConfig.eyebrow_text || "The Editorial"}
+      title={activeConfig.hero_title || "Journal & Stories"}
+      subtitle={activeConfig.hero_description || "Discover craftsmanship, premium fabrics, styling inspiration, care guides, tailoring knowledge, and everything behind the world of Fabric Luxure."}
+      crumb={previewConfig ? undefined : "blogs"}
+      compact={!!previewConfig}
+    >
+      <button
+        type="button"
+        onClick={() => document.getElementById('all-blogs')?.scrollIntoView({ behavior: 'smooth' })}
+        className="inline-flex items-center gap-2 rounded-full border border-[#F9F6EE]/80 text-[#F9F6EE] px-8 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider hover:bg-[#F9F6EE] hover:text-[#0C1A3A] transition-colors cursor-pointer"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/40 to-white/70 z-10" />
-        <img
-          src={getMediaUrl(activeConfig.background_image)}
-          alt="Journal Hero Background"
-          className="w-full h-full object-cover opacity-50"
-        />
-      </motion.div>
-
-      <div className="relative z-20 text-center px-4 max-w-4xl mx-auto">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={staggerContainer}
-          className="flex flex-col items-center"
-        >
-          <motion.p variants={fadeUp} className="text-[#D4AF37] tracking-[0.4em] text-sm md:text-base font-semibold uppercase mb-6">
-            {activeConfig.eyebrow_text || "THE EDITORIAL"}
-          </motion.p>
-          <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl lg:text-8xl font-serif text-[#081B46] mb-8">
-            {activeConfig.hero_title || "Journal & Stories"}
-          </motion.h1>
-          <motion.p variants={fadeUp} className="text-slate-600 text-lg md:text-xl font-light max-w-2xl mx-auto mb-12 leading-relaxed opacity-90">
-            {activeConfig.hero_description || "Discover craftsmanship, premium fabrics, styling inspiration, care guides, tailoring knowledge, and everything behind the world of Fabric Luxure."}
-          </motion.p>
-          <motion.button
-            onClick={() => document.getElementById('all-blogs')?.scrollIntoView({ behavior: 'smooth' })}
-            variants={fadeUp}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="bg-transparent border border-[#081B46] text-[#081B46] hover:bg-[#081B46] hover:text-white px-10 py-4 rounded-sm font-semibold tracking-widest uppercase transition-colors duration-300"
-          >
-            Read Latest Articles
-          </motion.button>
-        </motion.div>
-      </div>
-    </section>
+        Read Latest Articles
+      </button>
+    </PageBanner>
   );
 }

@@ -46,7 +46,7 @@ export default function AdminUsersPage() {
   }, []);
 
   return (
-    <div className="flex flex-col h-full overflow-hidden animate-fade-in text-white w-full">
+    <div className="flex flex-col animate-fade-in text-white w-full">
       <div className="shrink-0 bg-[#102554] p-6 rounded-xl border border-[#081A42]/50 text-left mb-6">
         <h2 className="font-instrumentserif text-3xl font-normal uppercase tracking-wider text-white">
           User Accounts

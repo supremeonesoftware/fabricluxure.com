@@ -1,0 +1,2 @@
+client/pages/profile/ProfileHero.tsx
+client/components/Header.tsx

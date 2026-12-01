@@ -1,0 +1,12 @@
+backend/src/services/sms.service.js
+backend/src/modules/SmsSettings/smsSettings.controller.js
+backend/src/modules/Auth/auth.controller.js
+client/app/((withOutHeadFoot))/admin/admin-theme.css
+client/app/((withOutHeadFoot))/admin/settings/sms/page.tsx
+client/app/((withOutHeadFoot))/admin/components/ProductsTable.tsx
+client/app/((withOutHeadFoot))/admin/products/page.tsx
+client/app/((withOutHeadFoot))/admin/inventory/page.tsx
+client/app/((withOutHeadFoot))/admin/categories/page.tsx
+client/app/((withOutHeadFoot))/admin/components/CategoriesTable.tsx
+client/app/((withOutHeadFoot))/admin/users/page.tsx
+client/app/((withOutHeadFoot))/admin/components/UsersTable.tsx

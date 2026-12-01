@@ -531,6 +531,9 @@ module.exports = {
     } else if (purpose === "forgot_password") {
       subject = "Password Reset OTP - Fabric Luxure";
       messageBody = "We received a request to reset your password. Please use the OTP below to set a new password. This OTP is valid for 5 minutes. If you did not request this, please ignore this email.";
+    } else if (purpose === "login") {
+      subject = "Your Sign-in OTP - Fabric Luxure";
+      messageBody = "Please use the OTP below to sign in to your Fabric Luxure account. This OTP is valid for 5 minutes. If you did not try to sign in, please ignore this email.";
     }
 
     const html = `

@@ -1,0 +1,2 @@
+backend/src/modules/Auth/auth.controller.js
+client/pages/authorization/SignInHero.tsx

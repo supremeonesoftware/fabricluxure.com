@@ -21,25 +21,25 @@ export default function PaymentFailedPage() {
   }, []);
 
   return (
-    <div className="bg-tertiary min-h-screen pt-28 md:pt-36 pb-16 px-6 sm:px-12 lg:px-16 flex flex-col items-center justify-center font-sans text-light">
-      <div className="max-w-md w-full bg-primary border border-light/5 rounded-2xl p-8 text-center shadow-2xl relative overflow-hidden animate-fade-in">
+    <div className="bg-white min-h-screen pt-28 md:pt-36 pb-16 px-6 sm:px-12 lg:px-16 flex flex-col items-center justify-center font-sans text-[#0C1A3A]">
+      <div className="max-w-md w-full bg-white border border-[#0C1A3A]/10 rounded-2xl p-8 text-center shadow-[0_12px_40px_rgba(12,26,58,0.10)] relative overflow-hidden animate-fade-in">
         
         {/* Red Glow Radial Background */}
         <div className="absolute -top-24 -left-24 w-48 h-48 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-red-500/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Failed Check Circle */}
-        <div className="relative mx-auto w-20 h-20 bg-red-500/10 border border-red-500/20 rounded-full flex items-center justify-center mb-6">
+        <div className="relative mx-auto w-20 h-20 bg-red-500/10 border border-red-200 rounded-full flex items-center justify-center mb-6">
           <div className="absolute inset-0 bg-red-500/5 rounded-full animate-ping opacity-30" />
-          <XCircle className="w-10 h-10 text-red-500 stroke-[1.5]" />
+          <XCircle className="w-10 h-10 text-red-600 stroke-[1.5]" />
         </div>
 
         {/* Header */}
-        <h2 className="font-instrumentserif text-3xl sm:text-4xl font-normal uppercase tracking-wider text-light mb-3 leading-tight">
+        <h2 className="font-instrumentserif text-3xl sm:text-4xl font-normal uppercase tracking-wider text-[#0C1A3A] mb-3 leading-tight">
           Payment Failed
         </h2>
         
-        <p className="text-sm text-Pinball leading-relaxed font-light mb-6 max-w-xs mx-auto">
+        <p className="text-sm text-[#4B4B4B] leading-relaxed font-light mb-6 max-w-xs mx-auto">
           We could not complete your transaction. {reason || "Please verify your payment details and try again."}
         </p>
 
@@ -55,9 +55,9 @@ export default function PaymentFailedPage() {
 
           <Link
             href="/shop"
-            className="w-full h-11 bg-transparent hover:bg-white/5 border border-white/10 text-light text-[11px] font-bold tracking-widest uppercase rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full h-11 bg-transparent hover:bg-[#0C1A3A]/5 border border-[#0C1A3A]/15 text-[#0C1A3A] text-[11px] font-bold tracking-widest uppercase rounded-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
-            <ShoppingBag className="w-4 h-4 text-Pinball" />
+            <ShoppingBag className="w-4 h-4 text-[#4B4B4B]" />
             <span>Continue Shopping</span>
           </Link>
         </div>

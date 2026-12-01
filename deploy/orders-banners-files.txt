@@ -1,0 +1,6 @@
+client/components/OrdersList.tsx
+client/pages/profile/YourOrders.tsx
+client/pages/home/Hero.tsx
+client/components/PageBanner.tsx
+client/components/CartItemMeasurements.tsx
+client/app/(withHeadFoot)/profile/orders/[orderNumber]/page.tsx

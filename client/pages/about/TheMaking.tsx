@@ -69,7 +69,7 @@ function TheMaking({ previewConfig }: TheMakingProps) {
   }, [previewConfig]);
 
   if (loading) {
-    return <div className="bg-primary md:py-24 py-16 w-full flex items-center justify-center min-h-[50vh]"></div>;
+    return <div className="bg-white md:py-24 py-16 w-full flex items-center justify-center min-h-[50vh]"></div>;
   }
 
   const activeConfig = previewConfig || cmsConfig;
@@ -100,7 +100,7 @@ function TheMaking({ previewConfig }: TheMakingProps) {
   };
 
   return (
-    <div className="flex flex-col md:flex-row w-full h-auto md:aspect-2/1 bg-primary md:items-stretch">
+    <div className="flex flex-col md:flex-row w-full h-auto md:aspect-2/1 bg-white md:items-stretch">
       <div className="w-full md:w-1/2 aspect-square md:aspect-auto relative min-h-87.5 md:min-h-0">
         <Image
           src={getImageUrl(activeConfig.section_image)}
@@ -114,16 +114,16 @@ function TheMaking({ previewConfig }: TheMakingProps) {
       </div>
       <div className="w-full md:w-1/2 px-6 sm:px-12 lg:pr-16 lg:pl-12 py-10 md:py-24 flex flex-col justify-center gap-4 lg:gap-6">
         {activeConfig.title_line_1_enabled === 1 && activeConfig.title_line_1 && (
-          <span className="uppercase font-instrumentserif text-3xl md:text-4xl lg:text-5xl text-light leading-[1.1] transform scale-y-150 origin-center block">
+          <span className="flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-[#B8902F] before:content-[''] before:h-px before:w-10 before:bg-[#B8902F]/50">
             {activeConfig.title_line_1}
           </span>
         )}
         {activeConfig.title_line_2_enabled === 1 && activeConfig.title_line_2 && (
-          <h2 className="font-instrumentserif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-light leading-[1.15] tracking-tight font-normal transform scale-y-130 origin-left my-2 md:my-1 text-balance">
+          <h2 className="font-instrumentserif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-[#0C1A3A] leading-[1.1] tracking-tight font-normal mt-4 text-balance">
             {activeConfig.title_line_2}
           </h2>
         )}
-        <div className="flex flex-col gap-5 mt-3 text-base sm:text-lg lg:text-xl text-Pinball leading-relaxed font-light">
+        <div className="flex flex-col gap-5 mt-3 text-base sm:text-lg lg:text-xl text-[#4B4B4B] leading-relaxed font-light">
           {activeConfig.paragraph_1_enabled === 1 && activeConfig.paragraph_1 && (
             <p className="whitespace-pre-wrap">{activeConfig.paragraph_1}</p>
           )}
@@ -140,7 +140,7 @@ function TheMaking({ previewConfig }: TheMakingProps) {
               return (
                 <div
                   className="group flex items-center justify-center rounded-full gap-2 px-2 sm:px-5 py-2 text-[11px] sm:text-sm md:text-base font-medium uppercase tracking-wide 
-                             bg-[#E6C068]/10 border border-[#E6C068]/30 text-[#E6C068] backdrop-blur-sm w-full sm:w-auto
+                             bg-[#F8F4EC] border border-[#B8902F]/30 text-[#8A6A1F] backdrop-blur-sm w-full sm:w-auto
                              transition-all duration-300 ease-in-out cursor-default
                              hover:-translate-y-1 hover:bg-gradient-to-r hover:from-[#C89B2B] hover:to-[#F7E08A] hover:text-[#0C1A3F] hover:shadow-[0_4px_15px_rgba(230,192,104,0.3)] hover:border-transparent"
                   key={i}

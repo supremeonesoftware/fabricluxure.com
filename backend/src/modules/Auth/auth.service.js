@@ -37,8 +37,8 @@ const createUser = async (userData) => {
     await connection.beginTransaction();
 
     const query = `
-      INSERT INTO users (name, email, mobile, password, is_active, email_verified, created_at, updated_at)
-      VALUES (?, ?, ?, ?, 1, 1, NOW(), NOW())
+      INSERT INTO users (name, email, mobile, password, is_active, email_verified, is_registered, created_at, updated_at)
+      VALUES (?, ?, ?, ?, 1, 1, 1, NOW(), NOW())
     `;
 
     const [result] = await connection.execute(query, [
@@ -234,8 +234,43 @@ const upgradeGuestToGoogle = async (email, name) => {
   await ConnectDB.execute(query, [name, email]);
 };
 
+/**
+ * Save SMS OTP Record (invalidates earlier OTPs for the number)
+ */
+const saveSmsOtp = async (mobile, otpHash, purpose, expiresAt) => {
+  await ConnectDB.execute("UPDATE sms_otp SET attempts = 99 WHERE mobile = ? AND purpose = ? AND verified = 0", [mobile, purpose]);
+  await ConnectDB.execute(
+    `INSERT INTO sms_otp (mobile, otp_hash, purpose, verified, expires_at, attempts, created_at)
+     VALUES (?, ?, ?, 0, ?, 0, NOW())`,
+    [mobile, otpHash, purpose, expiresAt]
+  );
+};
+
+/**
+ * Get the latest SMS OTP Record for a number and purpose
+ */
+const getSmsOtpRecord = async (mobile, purpose) => {
+  const [rows] = await ConnectDB.execute(
+    "SELECT * FROM sms_otp WHERE mobile = ? AND purpose = ? ORDER BY otp_id DESC LIMIT 1",
+    [mobile, purpose]
+  );
+  return rows[0] || null;
+};
+
+const incrementSmsOtpAttempts = async (otpId) => {
+  await ConnectDB.execute("UPDATE sms_otp SET attempts = attempts + 1 WHERE otp_id = ?", [otpId]);
+};
+
+const markSmsOtpVerified = async (otpId) => {
+  await ConnectDB.execute("UPDATE sms_otp SET verified = 1 WHERE otp_id = ?", [otpId]);
+};
+
 module.exports = {
   getUserByEmail,
+  saveSmsOtp,
+  getSmsOtpRecord,
+  incrementSmsOtpAttempts,
+  markSmsOtpVerified,
   getUserByMobile,
   createUser,
   createGoogleUser,

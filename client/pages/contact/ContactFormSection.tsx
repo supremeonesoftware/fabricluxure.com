@@ -36,7 +36,7 @@ function ContactFormSection({ previewConfig, previewMode }: { previewConfig?: an
 
     if (loadingConfig && !previewMode) {
         return (
-            <div className='w-full mt-16 bg-primary rounded-xl p-4 md:p-6 flex items-center justify-center min-h-[450px]'>
+            <div className='w-full mt-16 bg-white border border-[#0C1A3A]/10 rounded-2xl p-4 md:p-6 flex items-center justify-center min-h-[450px]'>
                 <div className="w-8 h-8 border-4 border-[#D4AF37] border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
@@ -148,7 +148,7 @@ function ContactFormSection({ previewConfig, previewMode }: { previewConfig?: an
     };
 
     return (
-        <div className='w-full mt-16 bg-primary rounded-xl p-4 md:p-6 flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch'>
+        <div className='w-full mt-16 bg-white border border-[#0C1A3A]/10 shadow-[0_20px_50px_-25px_rgba(12,26,58,0.3)] rounded-2xl p-4 md:p-6 flex flex-col lg:flex-row gap-8 lg:gap-12 items-stretch'>
             <div className="relative w-full lg:w-1/2 min-h-[350px] sm:min-h-[450px] rounded-lg overflow-hidden shrink-0">
                 <Image
                     src={getImageUrl(activeConfig.section_image)}
@@ -161,32 +161,32 @@ function ContactFormSection({ previewConfig, previewMode }: { previewConfig?: an
             </div>
             <div className="w-full flex flex-col justify-center py-4 pr-0 lg:pr-4">
                 <h2 
-                    className='font-instrumentserif text-4xl sm:text-5xl lg:text-6xl text-light tracking-tight leading-[1.05] mb-8 scale-y-105 origin-left'
+                    className='font-instrumentserif text-4xl sm:text-5xl lg:text-6xl text-[#0C1A3A] tracking-tight leading-[1.05] mb-8'
                     dangerouslySetInnerHTML={{ __html: (activeConfig.section_title || "Start Your <br />Linen Journey").replace(/\n/g, "<br />") }}
                 />
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full text-light">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5 w-full text-[#0C1A3A]">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div className="flex flex-col gap-1.5">
-                            <label htmlFor="name" className='text-Pinball font-medium text-xs tracking-wide uppercase'>Name</label>
-                            <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Enter your name" id="name" className={`w-full bg-bg-light-blue text-sm text-light rounded-md px-4 py-3 border outline-none transition-all placeholder:text-light/30 ${errors.name ? 'border-red-500' : 'border-transparent focus:border-white/20'}`} />
+                            <label htmlFor="name" className='text-[#4B4B4B] font-medium text-xs tracking-wide uppercase'>Name</label>
+                            <input type="text" name="name" value={formData.name} onChange={handleChange} placeholder="Enter your name" id="name" className={`w-full bg-white text-sm text-[#0C1A3A] rounded-md px-4 py-3 border outline-none transition-all placeholder:text-[#0C1A3A]/40 ${errors.name ? 'border-red-500' : 'border-[#0C1A3A]/15 focus:border-[#B8902F]'}`} />
                             {errors.name && <span className="text-red-500 text-xs mt-0.5">{errors.name}</span>}
                         </div>
                         <div className="flex flex-col gap-1.5">
-                            <label htmlFor="phone" className='text-Pinball font-medium text-xs tracking-wide uppercase'>Phone Number</label>
-                            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Enter your phone number" id="phone" className={`w-full bg-bg-light-blue text-sm text-light rounded-md px-4 py-3 border outline-none transition-all placeholder:text-light/30 ${errors.phone ? 'border-red-500' : 'border-transparent focus:border-white/20'}`} />
+                            <label htmlFor="phone" className='text-[#4B4B4B] font-medium text-xs tracking-wide uppercase'>Phone Number</label>
+                            <input type="tel" name="phone" value={formData.phone} onChange={handleChange} placeholder="Enter your phone number" id="phone" className={`w-full bg-white text-sm text-[#0C1A3A] rounded-md px-4 py-3 border outline-none transition-all placeholder:text-[#0C1A3A]/40 ${errors.phone ? 'border-red-500' : 'border-[#0C1A3A]/15 focus:border-[#B8902F]'}`} />
                             {errors.phone && <span className="text-red-500 text-xs mt-0.5">{errors.phone}</span>}
                         </div>
                     </div>
                     <div className="flex flex-col gap-1.5">
-                        <label htmlFor="email" className='text-Pinball font-medium text-xs tracking-wide uppercase'>Email</label>
-                        <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Enter your email id" id="email" className={`w-full bg-bg-light-blue text-sm text-light rounded-md px-4 py-3 border outline-none transition-all placeholder:text-light/30 ${errors.email ? 'border-red-500' : 'border-transparent focus:border-white/20'}`} />
+                        <label htmlFor="email" className='text-[#4B4B4B] font-medium text-xs tracking-wide uppercase'>Email</label>
+                        <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="Enter your email id" id="email" className={`w-full bg-white text-sm text-[#0C1A3A] rounded-md px-4 py-3 border outline-none transition-all placeholder:text-[#0C1A3A]/40 ${errors.email ? 'border-red-500' : 'border-[#0C1A3A]/15 focus:border-[#B8902F]'}`} />
                         {errors.email && <span className="text-red-500 text-xs mt-0.5">{errors.email}</span>}
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                        <label htmlFor="message" className='text-Pinball font-medium text-xs tracking-wide uppercase'>Message</label>
-                        <textarea placeholder="Type your message here..." name="message" value={formData.message} onChange={handleChange} id="message" rows={4} className={`w-full bg-bg-light-blue text-sm text-light rounded-md px-4 py-3 border outline-none resize-none transition-all placeholder:text-light/30 ${errors.message ? 'border-red-500' : 'border-transparent focus:border-white/20'}`}></textarea>
+                        <label htmlFor="message" className='text-[#4B4B4B] font-medium text-xs tracking-wide uppercase'>Message</label>
+                        <textarea placeholder="Type your message here..." name="message" value={formData.message} onChange={handleChange} id="message" rows={4} className={`w-full bg-white text-sm text-[#0C1A3A] rounded-md px-4 py-3 border outline-none resize-none transition-all placeholder:text-[#0C1A3A]/40 ${errors.message ? 'border-red-500' : 'border-[#0C1A3A]/15 focus:border-[#B8902F]'}`}></textarea>
                         {errors.message && <span className="text-red-500 text-xs mt-0.5">{errors.message}</span>}
                     </div>
 

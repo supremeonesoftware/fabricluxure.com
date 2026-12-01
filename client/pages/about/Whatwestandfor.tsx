@@ -63,7 +63,7 @@ function Whatwestandfor({ previewConfig }: WhatWeStandForProps) {
     }, [previewConfig]);
 
     if (loading) {
-        return <div className="bg-footers md:py-24 py-16 w-full flex items-center justify-center min-h-[50vh]"></div>;
+        return <div className="bg-[#F8F4EC] md:py-24 py-16 w-full flex items-center justify-center min-h-[50vh]"></div>;
     }
 
     const activeConfig = previewConfig || cmsConfig;
@@ -75,37 +75,37 @@ function Whatwestandfor({ previewConfig }: WhatWeStandForProps) {
     const allPillars = [
         {
             enabled: activeConfig.card_1_enabled,
-            icon: <Star className="w-5 h-5 text-secondary" />,
+            icon: <Star className="w-5 h-5 text-[#B8902F]" />,
             title: activeConfig.card_1_title,
             description: activeConfig.card_1_content
         },
         {
             enabled: activeConfig.card_2_enabled,
-            icon: <Shirt className="w-5 h-5 text-secondary" />,
+            icon: <Shirt className="w-5 h-5 text-[#B8902F]" />,
             title: activeConfig.card_2_title,
             description: activeConfig.card_2_content
         },
         {
             enabled: activeConfig.card_3_enabled,
-            icon: <User className="w-5 h-5 text-secondary" />,
+            icon: <User className="w-5 h-5 text-[#B8902F]" />,
             title: activeConfig.card_3_title,
             description: activeConfig.card_3_content
         },
         {
             enabled: activeConfig.card_4_enabled,
-            icon: <Leaf className="w-5 h-5 text-secondary" />,
+            icon: <Leaf className="w-5 h-5 text-[#B8902F]" />,
             title: activeConfig.card_4_title,
             description: activeConfig.card_4_content
         },
         {
             enabled: activeConfig.card_5_enabled,
-            icon: <ShieldCheck className="w-5 h-5 text-secondary" />,
+            icon: <ShieldCheck className="w-5 h-5 text-[#B8902F]" />,
             title: activeConfig.card_5_title,
             description: activeConfig.card_5_content
         },
         {
             enabled: activeConfig.card_6_enabled,
-            icon: <Heart className="w-5 h-5 text-secondary" />,
+            icon: <Heart className="w-5 h-5 text-[#B8902F]" />,
             title: activeConfig.card_6_title,
             description: activeConfig.card_6_content
         }
@@ -114,15 +114,15 @@ function Whatwestandfor({ previewConfig }: WhatWeStandForProps) {
     const activePillars = allPillars.filter(p => p.enabled === 1);
 
     return (
-        <div className="bg-footers md:py-24 px-6 sm:px-12 lg:px-16 py-16 w-full flex flex-col font-sans">
+        <div className="bg-[#F8F4EC] md:py-24 px-6 sm:px-12 lg:px-16 py-16 w-full flex flex-col font-sans">
             <div className="w-full mb-12 md:mb-16">
                 {activeConfig.heading_line_1_enabled === 1 && activeConfig.heading_line_1 && (
-                    <h2 className="mb-8 uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-secondary leading-[1.1] transform scale-y-150 origin-center">
+                    <h2 className="mb-4 flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-[#B8902F] before:content-[''] before:h-px before:w-10 before:bg-[#B8902F]/50">
                         {activeConfig.heading_line_1}
                     </h2>
                 )}
                 {activeConfig.heading_line_2_enabled === 1 && activeConfig.heading_line_2 && (
-                    <h1 className="text-secondary font-instrumentserif text-3xl sm:text-3xl md:text-4xl lg:text-5xl transform scale-y-160 origin-left tracking-tight">
+                    <h1 className="text-[#0C1A3A] font-instrumentserif text-3xl sm:text-4xl lg:text-5xl leading-tight">
                         {activeConfig.heading_line_2}
                     </h1>
                 )}
@@ -133,16 +133,16 @@ function Whatwestandfor({ previewConfig }: WhatWeStandForProps) {
                     {activePillars.map((pillar, index) => (
                         <div
                             key={index}
-                            className="border border-secondary/15 rounded-xl p-6 md:p-8 flex flex-col gap-4 bg-white/1 transition-all duration-300 ease-out hover:bg-[#373737] hover:border-secondary hover:shadow-[0_10px_30px_rgba(0,0,0,0.4)]"
+                            className="border border-[#0C1A3A]/8 rounded-2xl p-6 md:p-8 flex flex-col gap-4 bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#B8902F]/40 hover:shadow-[0_18px_40px_-20px_rgba(12,26,58,0.4)]"
                         >
                             <div className="flex items-center gap-3">
                                 {pillar.icon}
-                                <h3 className="text-secondary font-medium text-lg md:text-xl font-sans tracking-wide">
+                                <h3 className="text-[#0C1A3A] font-semibold text-lg md:text-xl font-sans">
                                     {pillar.title}
                                 </h3>
                             </div>
 
-                            <p className="text-secondary/70 text-sm md:text-base font-normal leading-relaxed whitespace-pre-wrap">
+                            <p className="text-[#4B4B4B] text-sm md:text-base font-normal leading-relaxed whitespace-pre-wrap">
                                 {pillar.description}
                             </p>
                         </div>

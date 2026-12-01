@@ -1,6 +1,7 @@
 "use client"
-import React, { useState } from 'react'
+import React from 'react'
 import Image from 'next/image'
+import { X } from 'lucide-react'
 import { Category, ProductType } from './shop'
 
 interface FilterbyProps {
@@ -20,9 +21,6 @@ function Filterby({
     onCategorySelect = () => { },
     visibleCategories = []
 }: FilterbyProps) {
-    const [isPaused, setIsPaused] = useState(false);
-
-    const useCarousel = visibleCategories.length >= 6;
 
     // Helper to handle category click (unselects if clicked again)
     const handleCategoryClick = (cat: Category) => {
@@ -33,139 +31,79 @@ function Filterby({
         }
     };
 
-    // NEVER duplicate category cards. Each category appears only once.
-    const carouselItems = visibleCategories;
-
-    // Dynamic animation duration calculation to maintain constant pixels-per-second speed.
-    // - 16 items -> 30s
-    // - 8 items -> 7s
-    // Linear interpolation: duration = max(5, Math.round(N * 2.875 - 16))
-    const animationDurationSecs = Math.max(5, Math.round(carouselItems.length * 2.875 - 16));
+    const typeTabs: { id: number | null; name: string }[] = [{ id: null, name: "All" }, ...productTypes];
 
     return (
         <div className='w-full mt-8'>
-            <div className='flex justify-between items-center pt-2 px-6 sm:px-12 lg:px-16'>
-                <h2 className="text-base md:text-lg font-400 uppercase text-light tracking-wider">
-                    Shop By Category
-                </h2>
-                <div className="relative inline-block">
-                    <select
-                        value={selectedProductTypeId ?? "All"}
-                        onChange={(e) => {
-                            const val = e.target.value;
-                            onProductTypeIdChange(val === "All" ? null : parseInt(val, 10));
-                        }}
-                        className="appearance-none text-base md:text-lg font-normal uppercase text-light bg-transparent border border-light/60 hover:border-light focus:border-light outline-none pl-4 pr-10 py-2 rounded-md cursor-pointer tracking-wider transition-colors duration-200"
-                    >
-                        <option value="All" className="text-Pinball bg-bg-light-blue">All</option>
-                        {productTypes.map((type) => (
-                            <option key={type.id} value={type.id} className="text-Pinball bg-bg-light-blue">
-                                {type.name}
-                            </option>
-                        ))}
-                    </select>
-
-                    {/* Custom Pro Arrow */}
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-light">
-                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                            <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            {/* Categories Showcase Container */}
-            {!useCarousel ? (
-                /* Center Aligned categories when count is less than 6 */
-                <div className="flex justify-center flex-wrap gap-4 mt-8 px-6 sm:px-12 lg:px-16 w-full">
-                    {visibleCategories.map((cat) => {
-                        const isSelected = selectedCategory?.id === cat.id;
+            {/* Product type tabs (same choices as the old dropdown) */}
+            <div className='px-4 sm:px-8 lg:px-16'>
+                <div role="tablist" aria-label="Product type" className='-mx-4 px-4 sm:mx-0 sm:px-0 flex gap-2 overflow-x-auto no-scrollbar'>
+                    {typeTabs.map((type) => {
+                        const isActive = selectedProductTypeId === type.id;
                         return (
-                            <div
-                                key={cat.id}
-                                onClick={() => handleCategoryClick(cat)}
-                                className={`group relative w-[calc((100vw-64px)/2)] md:w-[calc((100vw-128px)/3)] lg:w-[calc((100vw-208px)/6)] aspect-square rounded-md overflow-hidden cursor-pointer shadow-xs transition-all duration-300
-                                    ${isSelected ? 'ring-2 ring-bg-blue scale-105' : 'bg-[#F4EFEA]'}`}
+                            <button
+                                key={type.id ?? "all"}
+                                type="button"
+                                role="tab"
+                                aria-selected={isActive}
+                                onClick={() => onProductTypeIdChange(type.id)}
+                                className={`shrink-0 px-5 py-2 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider border transition-all duration-200 cursor-pointer
+                                    ${isActive
+                                        ? 'bg-[#0C1A3A] text-white border-[#0C1A3A] shadow-md'
+                                        : 'bg-white text-[#0C1A3A] border-[#0C1A3A]/12 hover:border-[#B8902F] hover:text-[#B8902F]'}`}
                             >
-                                <Image
-                                    src={cat.imgUrl}
-                                    alt={cat.name}
-                                    fill
-                                    sizes="(max-width: 640px) 50vw, (max-w-1024px) 33vw, 16vw"
-                                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 select-none pointer-events-none"
-                                    unoptimized
-                                />
-                                <div className={`absolute inset-0 transition-colors duration-300 ${isSelected ? 'bg-bg-blue/40' : 'bg-black/30 group-hover:bg-black/40'}`} />
-                                <div className="absolute inset-0 flex items-center justify-center text-center p-2">
-                                    <h3 className="text-light font-sans text-[10px] md:text-xs tracking-widest uppercase font-bold drop-shadow-xs leading-tight">
-                                        {cat.name}
-                                    </h3>
-                                </div>
-                            </div>
+                                {type.name}
+                            </button>
                         );
                     })}
                 </div>
-            ) : (
-                /* Carousel mode - scrolls in one direction infinitely with no duplicate category cards */
-                <div
-                    className="w-full overflow-hidden mt-8 relative select-none px-6 sm:px-12 lg:px-16"
-                    onMouseEnter={() => setIsPaused(true)}
-                    onMouseLeave={() => setIsPaused(false)}
-                >
-                    <style>{`
-                        @keyframes scrollLeftSingle {
-                            0% {
-                                transform: translateX(0);
-                            }
-                            100% {
-                                transform: translateX(calc(-100% + 100vw - 128px));
-                            }
-                        }
-                        .animate-shop-scroll-single {
-                            display: flex;
-                            gap: 16px;
-                            width: max-content;
-                            animation: scrollLeftSingle 30s linear infinite;
-                        }
-                        .no-scrollbar::-webkit-scrollbar {
-                            display: none;
-                        }
-                        .no-scrollbar {
-                            -ms-overflow-style: none;
-                            scrollbar-width: none;
-                        }
-                    `}</style>
-                    <div
-                        className="flex gap-4 no-scrollbar animate-shop-scroll-single"
-                        style={{
-                            animationPlayState: isPaused ? 'paused' : 'running',
-                            animationDuration: `${animationDurationSecs}s`
-                        }}
-                    >
-                        {carouselItems.map((cat, index) => {
+            </div>
+
+            {/* Categories: swipeable row, tap to filter, tap again to clear */}
+            {visibleCategories.length > 0 && (
+                <div className='mt-6 px-4 sm:px-8 lg:px-16'>
+                    <div className='flex items-center justify-between gap-3'>
+                        <h2 className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-[#4B4B4B]">
+                            Shop By Category
+                        </h2>
+                        {selectedCategory && (
+                            <button
+                                type="button"
+                                onClick={() => onCategorySelect(null)}
+                                className="inline-flex items-center gap-1 text-xs font-semibold text-[#B8902F] hover:text-[#0C1A3A] transition-colors cursor-pointer"
+                            >
+                                <X className="w-3.5 h-3.5" /> Clear category
+                            </button>
+                        )}
+                    </div>
+                    <div className='mt-3 -mx-4 px-4 sm:mx-0 sm:px-0 flex gap-3 overflow-x-auto no-scrollbar snap-x pb-1'>
+                        {visibleCategories.map((cat) => {
                             const isSelected = selectedCategory?.id === cat.id;
                             return (
-                                <div
-                                    key={`${cat.id}-${index}`}
+                                <button
+                                    key={cat.id}
+                                    type="button"
                                     onClick={() => handleCategoryClick(cat)}
-                                    className={`group relative w-[calc((100vw-64px)/2)] md:w-[calc((100vw-128px)/3)] lg:w-[calc((100vw-208px)/6)] aspect-square rounded-md overflow-hidden cursor-pointer shadow-xs shrink-0 transition-all duration-300
-                                        ${isSelected ? 'ring-2 ring-bg-blue scale-105' : 'bg-[#F4EFEA]'}`}
+                                    aria-pressed={isSelected}
+                                    className={`group snap-start shrink-0 w-[132px] sm:w-[150px] rounded-xl overflow-hidden text-left border transition-all duration-200 cursor-pointer
+                                        ${isSelected
+                                            ? 'border-[#0C1A3A] ring-2 ring-[#B8902F]/60 bg-[#0C1A3A]'
+                                            : 'border-[#0C1A3A]/10 bg-white hover:border-[#B8902F]/60 hover:-translate-y-0.5'}`}
                                 >
-                                    <Image
-                                        src={cat.imgUrl}
-                                        alt={cat.name}
-                                        fill
-                                        sizes="(max-width: 640px) 50vw, (max-w-1024px) 33vw, 16vw"
-                                        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 select-none pointer-events-none"
-                                        unoptimized
-                                    />
-                                    <div className={`absolute inset-0 transition-colors duration-300 ${isSelected ? 'bg-bg-blue/40' : 'bg-black/30 group-hover:bg-black/40'}`} />
-                                    <div className="absolute inset-0 flex items-center justify-center text-center p-2">
-                                        <h3 className="text-light font-sans text-[10px] md:text-xs tracking-widest uppercase font-bold drop-shadow-xs leading-tight">
-                                            {cat.name}
-                                        </h3>
+                                    <div className="relative w-full aspect-[4/3] bg-[#EFE8DC] overflow-hidden">
+                                        <Image
+                                            src={cat.imgUrl}
+                                            alt={cat.name}
+                                            fill
+                                            sizes="150px"
+                                            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 select-none pointer-events-none"
+                                            unoptimized
+                                        />
                                     </div>
-                                </div>
+                                    <span className={`block px-3 py-2 text-[11px] sm:text-xs font-semibold leading-tight line-clamp-2 ${isSelected ? 'text-white' : 'text-[#0C1A3A]'}`}>
+                                        {cat.name}
+                                    </span>
+                                </button>
                             );
                         })}
                     </div>

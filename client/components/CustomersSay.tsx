@@ -1,12 +1,18 @@
 "use client"
 import React, { useState, useEffect } from 'react'
-import { Star } from 'lucide-react'
+import { Star, ChevronLeft, ChevronRight } from 'lucide-react'
+import SectionHeading from './home/SectionHeading'
 
-// Testimonials will be fetched dynamically
+// Testimonials are fetched dynamically from approved product reviews
 
 interface CustomersSayProps {
     previewConfig?: any;
 }
+
+const AUTO_ADVANCE_MS = 6000;
+
+const initialsOf = (name: string = "") =>
+    name.trim().split(/\s+/).slice(0, 2).map(p => p[0]?.toUpperCase() || "").join("") || "FL";
 
 export default function CustomersSay({ previewConfig }: CustomersSayProps = {}) {
     const API_URL = process.env.NEXT_PUBLIC_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
@@ -18,6 +24,7 @@ export default function CustomersSay({ previewConfig }: CustomersSayProps = {}) 
 
     const [testimonials, setTestimonials] = useState<any[]>([])
     const [loading, setLoading] = useState(true)
+    const [index, setIndex] = useState(0)
     const [isPaused, setIsPaused] = useState(false)
 
     useEffect(() => {
@@ -56,14 +63,14 @@ export default function CustomersSay({ previewConfig }: CustomersSayProps = {}) 
         fetchTestimonials();
     }, [API_URL]);
 
-    const reviewCount = testimonials.length;
+    const count = testimonials.length;
 
-    // Pad base list to at least 4 items so that repeating it 3 times makes a smooth infinite loop
-    let baseList = [...testimonials];
-    while (baseList.length < 4 && baseList.length > 0) {
-        baseList = [...baseList, ...testimonials];
-    }
-    const combinedList = reviewCount > 0 ? [...baseList, ...baseList, ...baseList] : [];
+    // Move to the next review on its own unless the visitor is hovering it
+    useEffect(() => {
+        if (count < 2 || isPaused) return;
+        const timer = setInterval(() => setIndex(i => (i + 1) % count), AUTO_ADVANCE_MS);
+        return () => clearInterval(timer);
+    }, [count, isPaused]);
 
     const activeConfig = previewConfig || cmsConfig;
 
@@ -71,102 +78,102 @@ export default function CustomersSay({ previewConfig }: CustomersSayProps = {}) 
         return null;
     }
 
-    return (
-        <section className='bg-white py-12 md:py-20 lg:py-24 w-full flex flex-col items-center justify-center font-sans overflow-hidden'>
-            <div className='w-full flex flex-col items-center'>
+    const go = (dir: number) => setIndex(i => (i + dir + count) % count);
+    const item = count > 0 ? testimonials[index % count] : null;
 
-                <h2 className='text-center uppercase font-instrumentserif text-[19px] sm:text-2xl md:text-3xl lg:text-4xl text-[#081B46] leading-[1.1] transform scale-y-150 origin-center mb-8 sm:mb-12 md:mb-20 px-2 sm:px-4 whitespace-nowrap'>
-                    {activeConfig.section_name}
-                </h2>
+    return (
+        <section className='bg-[#EAF0F8] px-4 sm:px-8 lg:px-16 py-14 md:py-20 w-full'>
+            <div className='max-w-4xl mx-auto'>
+                <SectionHeading eyebrow="Testimonials" title={activeConfig.section_name} />
 
                 {loading ? (
-                    <div className='w-full min-h-[280px] sm:min-h-[320px] lg:min-h-[380px] flex justify-center items-center'>
-                        <div className="w-10 h-10 border-4 border-slate-200 border-t-[#081B46] rounded-full animate-spin"></div>
+                    <div className='min-h-[220px] flex justify-center items-center'>
+                        <div className="w-9 h-9 border-4 border-[#0C1A3A]/10 border-t-[#B8902F] rounded-full animate-spin"></div>
                     </div>
-                ) : reviewCount === 0 ? (
-                    <div className='w-full min-h-[280px] sm:min-h-[320px] lg:min-h-[380px] flex justify-center items-center flex-col gap-3 text-slate-500'>
-                        <Star size={40} className="text-slate-300" />
-                        <p className="font-medium text-lg">No customer reviews available yet.</p>
+                ) : !item ? (
+                    <div className='min-h-[220px] flex flex-col justify-center items-center gap-3 text-[#4B4B4B]'>
+                        <Star size={36} className="text-[#0C1A3A]/20" />
+                        <p className="text-base">No customer reviews available yet.</p>
                     </div>
                 ) : (
-                    <div
-                        className='w-full my-4 overflow-hidden relative'
-                        style={{
-                            WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
-                            maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)"
-                        }}
-                    >
+                    <>
                         <div
-                            className="flex gap-4 sm:gap-8 w-max py-8"
-                            style={{
-                                animationName: "marquee-reverse",
-                                animationDuration: "230s",
-                                animationTimingFunction: "linear",
-                                animationIterationCount: "infinite",
-                                animationPlayState: isPaused ? "paused" : "running",
-                                willChange: "transform",
-                            }}
+                            className='mt-10 flex items-center gap-3 sm:gap-6'
+                            onMouseEnter={() => setIsPaused(true)}
+                            onMouseLeave={() => setIsPaused(false)}
                         >
-                            {combinedList.map((item, index) => {
-                                if (!item) return null;
-                                return (
-                                    <div
-                                        key={`${item.review_id || item.id}-${index}`}
-                                        onMouseEnter={() => setIsPaused(true)}
-                                        onMouseLeave={() => setIsPaused(false)}
-                                        className='group cursor-pointer shrink-0 w-[280px] sm:w-[320px] lg:w-[380px]'
-                                    >
-                                        <div className={`
-                                            rounded-xl pt-6 sm:pt-8 lg:pt-10 px-0 pb-0
-                                            flex flex-col justify-between relative overflow-hidden
-                                            transition-all ease-in-out duration-300 select-none
-                                            min-h-[260px] sm:min-h-[300px] lg:min-h-[360px] h-full
-                                            bg-[#081B46] opacity-100 z-20 
-                                            border border-transparent group-hover:border-[#D4AF37]/30
-                                            group-hover:-translate-y-1 shadow-sm group-hover:shadow-[0_8px_30px_rgba(8,27,70,0.15)]
-                                        `}>
-                                            <div className='px-6 sm:px-8 lg:px-10'>
-                                                <div className='flex items-center gap-1 mb-4 sm:mb-6'>
-                                                    {Array.from({ length: 5 }).map((_, i) => (
-                                                        <Star key={i} size={14} className={i < item.rating ? 'fill-[#F4C443] text-[#F4C443] transition-all duration-300 group-hover:fill-[#FFD700] group-hover:text-[#FFD700] group-hover:drop-shadow-[0_0_4px_rgba(255,215,0,0.4)]' : 'text-white/20 transition-all duration-300'} strokeWidth={1} />
-                                                    ))}
-                                                </div>
-                                                <p className={`text-sm sm:text-base lg:text-lg leading-relaxed tracking-wide font-normal transition-colors duration-200 text-white font-medium whitespace-pre-wrap line-clamp-4`}>
-                                                    "{item.review_message}"
-                                                </p>
-                                            </div>
-                                            <div className='w-full mt-6 sm:mt-8 flex flex-col relative'>
-                                                <div className={`w-full h-px transition-colors duration-500 bg-white/10`} />
-                                                <div className='px-6 sm:px-8 lg:px-10 py-4 sm:py-5 mb-2 sm:mb-4 lg:mb-6'>
-                                                    <span className={`text-xs sm:text-sm font-semibold tracking-widest uppercase block transition-colors duration-500 text-white`}>
-                                                        {item.customer_name}
-                                                    </span>
-                                                    {item.product_name && (
-                                                        <span className={`text-[10px] sm:text-xs tracking-wider block transition-colors duration-500 mt-1 text-white/60 line-clamp-1`}>
-                                                            on {item.product_name}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
+                            {count > 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => go(-1)}
+                                    className='hidden sm:flex shrink-0 w-11 h-11 rounded-full border border-[#0C1A3A]/20 bg-white text-[#0C1A3A] items-center justify-center hover:bg-[#0C1A3A] hover:text-white transition-colors cursor-pointer'
+                                    aria-label="Previous review"
+                                >
+                                    <ChevronLeft className='w-5 h-5' />
+                                </button>
+                            )}
+
+                            <div key={index} className='flex-1 flex flex-col sm:flex-row items-center sm:items-center gap-5 sm:gap-8 rounded-2xl bg-white border border-[#0C1A3A]/8 shadow-[0_18px_40px_-24px_rgba(12,26,58,0.4)] p-6 sm:p-8 animate-fade-in'>
+                                <div className='flex flex-col items-center text-center shrink-0 sm:w-40'>
+                                    <div className='w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#8B5E00] p-[2px]'>
+                                        <div className='w-full h-full rounded-full bg-[#F8F4EC] flex items-center justify-center font-instrumentserif text-2xl sm:text-3xl text-[#B8902F]'>
+                                            {initialsOf(item.customer_name)}
                                         </div>
                                     </div>
-                                )
-                            })}
+                                    <p className='mt-3 text-sm font-semibold text-[#0C1A3A]'>{item.customer_name}</p>
+                                    {item.product_name && (
+                                        <p className='text-xs text-[#4B4B4B] line-clamp-1'>on {item.product_name}</p>
+                                    )}
+                                    <div className='mt-2 flex gap-0.5'>
+                                        {Array.from({ length: 5 }).map((_, i) => (
+                                            <Star key={i} size={14} strokeWidth={1} className={i < item.rating ? 'fill-[#E0A82E] text-[#E0A82E]' : 'text-[#0C1A3A]/15'} />
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className='hidden sm:block w-px self-stretch bg-[#0C1A3A]/10' />
+
+                                <p className='flex-1 text-center sm:text-left font-instrumentserif italic text-lg sm:text-2xl text-[#0C1A3A] leading-snug whitespace-pre-wrap line-clamp-6'>
+                                    &ldquo;{item.review_message}&rdquo;
+                                </p>
+                            </div>
+
+                            {count > 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => go(1)}
+                                    className='hidden sm:flex shrink-0 w-11 h-11 rounded-full border border-[#0C1A3A]/20 bg-white text-[#0C1A3A] items-center justify-center hover:bg-[#0C1A3A] hover:text-white transition-colors cursor-pointer'
+                                    aria-label="Next review"
+                                >
+                                    <ChevronRight className='w-5 h-5' />
+                                </button>
+                            )}
                         </div>
-                    </div>
+
+                        {count > 1 && (
+                            <div className='mt-6 flex items-center justify-center gap-4'>
+                                <button type="button" onClick={() => go(-1)} className='sm:hidden w-9 h-9 rounded-full border border-[#0C1A3A]/20 bg-white text-[#0C1A3A] flex items-center justify-center' aria-label="Previous review">
+                                    <ChevronLeft className='w-4 h-4' />
+                                </button>
+                                <div className='flex items-center gap-2'>
+                                    {testimonials.slice(0, 10).map((_, i) => (
+                                        <button
+                                            key={i}
+                                            type="button"
+                                            onClick={() => setIndex(i)}
+                                            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${i === index ?'w-6 bg-[#B8902F]' : 'w-2 bg-[#0C1A3A]/20 hover:bg-[#0C1A3A]/40'}`}
+                                            aria-label={`Show review ${i + 1}`}
+                                        />
+                                    ))}
+                                </div>
+                                <button type="button" onClick={() => go(1)} className='sm:hidden w-9 h-9 rounded-full border border-[#0C1A3A]/20 bg-white text-[#0C1A3A] flex items-center justify-center' aria-label="Next review">
+                                    <ChevronRight className='w-4 h-4' />
+                                </button>
+                            </div>
+                        )}
+                    </>
                 )}
             </div>
-
-            <style jsx global>{`
-                @keyframes marquee-reverse {
-                    0% {
-                        transform: translateX(calc(-100% / 3));
-                    }
-                    100% {
-                        transform: translateX(0);
-                    }
-                }
-            `}</style>
         </section>
     )
 }

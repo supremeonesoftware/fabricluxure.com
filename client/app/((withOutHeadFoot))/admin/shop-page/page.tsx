@@ -11,7 +11,7 @@ const API_URL = rawApiUrl.replace("localhost", "127.0.0.1");
 
 // Helper for preview
 const ScaledPreview = ({ children, bg = "bg-[#111111]" }: { children: React.ReactNode, bg?: string }) => (
-  <div className={`relative z-0 w-full min-h-[80vh] h-[80vh] rounded border border-gray-800 overflow-hidden shadow-2xl ${bg}`}>
+  <div className={`fl-theme-keep relative z-0 w-full min-h-[80vh] h-[80vh] rounded border border-gray-800 overflow-hidden shadow-2xl ${bg}`}>
     <div className="relative z-0 w-full h-full overflow-hidden pointer-events-none">
       {children}
     </div>
@@ -215,6 +215,7 @@ export default function ShopPageAdmin() {
                     <div>
                       <label className="block text-sm font-medium tracking-wide text-gray-300 mb-2 uppercase">Hero Content</label>
                       <textarea name="content" value={shopHero.content || ""} onChange={handleShopHeroChange} rows={3} className="w-full bg-[#1A1A1A] border border-gray-700 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] resize-none leading-relaxed" />
+                      <p className="mt-1.5 text-xs text-gray-400">First line is the big title. Press Enter and add a second line for the smaller description (optional).</p>
                     </div>
                   </div>
                 </div>

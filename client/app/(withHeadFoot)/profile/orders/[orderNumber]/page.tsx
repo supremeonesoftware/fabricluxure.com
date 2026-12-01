@@ -176,16 +176,16 @@ export default function OrderDetailsPage() {
 
   if (loading) {
     return (
-      <section className="bg-tertiary min-h-screen px-6 sm:px-12 lg:px-16 py-16 md:py-20 w-full flex justify-center items-center text-white border-t-2 border-[#E0D9CF]">
-        <div className="animate-pulse tracking-widest text-xs uppercase text-Pinball">Loading Order Details...</div>
+      <section className="bg-white min-h-screen px-6 sm:px-12 lg:px-16 pt-24 pb-16 md:pt-28 md:pb-20 w-full flex justify-center items-center text-[#0C1A3A] border-t border-[#0C1A3A]/10">
+        <div className="animate-pulse tracking-widest text-xs uppercase text-[#4B4B4B]">Loading Order Details...</div>
       </section>
     );
   }
 
   if (error || !order) {
     return (
-      <section className="bg-tertiary min-h-screen px-6 sm:px-12 lg:px-16 py-16 md:py-20 w-full flex flex-col justify-center items-center text-white border-t-2 border-[#E0D9CF] gap-6">
-        <div className="text-Pinball text-center max-w-md">
+      <section className="bg-white min-h-screen px-6 sm:px-12 lg:px-16 pt-24 pb-16 md:pt-28 md:pb-20 w-full flex flex-col justify-center items-center text-[#0C1A3A] border-t border-[#0C1A3A]/10 gap-6">
+        <div className="text-[#4B4B4B] text-center max-w-md">
           <p className="text-base font-semibold">{error || "Something went wrong."}</p>
         </div>
         <Link
@@ -200,25 +200,25 @@ export default function OrderDetailsPage() {
   }
 
   return (
-    <section className="bg-tertiary min-h-screen px-6 sm:px-12 lg:px-16 py-16 md:py-20 w-full flex justify-center overflow-hidden border-t-2 border-[#E0D9CF]">
+    <section className="bg-white min-h-screen px-6 sm:px-12 lg:px-16 pt-24 pb-16 md:pt-28 md:pb-20 w-full flex justify-center overflow-hidden border-t border-[#0C1A3A]/10">
       <div className="w-full max-w-5xl mx-auto">
         {/* Navigation Breadcrumb */}
-        <div className="text-xs uppercase text-Pinball font-mono tracking-wider text-pinball/70 mb-10 text-left flex items-center gap-2">
-          <Link href="/" className="hover:text-light transition-colors">Home</Link>
+        <div className="text-xs uppercase text-[#4B4B4B] font-mono tracking-wider mb-10 text-left flex items-center gap-2">
+          <Link href="/" className="hover:text-[#0C1A3A] transition-colors">Home</Link>
           <span> &gt; </span>
-          <Link href="/profile" className="hover:text-light transition-colors">Profile</Link>
+          <Link href="/profile" className="hover:text-[#0C1A3A] transition-colors">Profile</Link>
           <span> &gt; </span>
-          <Link href="/profile/your-orders" className="hover:text-light transition-colors">Your Orders</Link>
+          <Link href="/profile/your-orders" className="hover:text-[#0C1A3A] transition-colors">Your Orders</Link>
           <span> &gt; </span>
           <span>{order.order_number}</span>
         </div>
 
         <div className="text-left mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="font-instrumentserif text-3xl sm:text-4xl font-medium text-light leading-[1.1] uppercase transform scale-y-130 tracking-tighter origin-center">
+            <h1 className="font-instrumentserif text-3xl sm:text-4xl font-medium text-[#0C1A3A] leading-[1.1] uppercase transform scale-y-130 tracking-tighter origin-center">
               Order {order.order_number}
             </h1>
-            <p className="text-xs text-Pinball mt-2">
+            <p className="text-xs text-[#4B4B4B] mt-2">
               Placed on {new Date(order.created_at).toLocaleDateString("en-US", {
                 month: "long",
                 day: "numeric",
@@ -229,8 +229,8 @@ export default function OrderDetailsPage() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-3 py-1 bg-white/5 border border-white/10 rounded-md text-Pinball">
-              Status: <span className="text-[#D4AF37] font-semibold">{getOrderStatusLabel(order.order_status)}</span>
+            <span className="text-[10px] uppercase font-mono font-bold tracking-widest px-3 py-1 bg-[#FAF7F2] border border-[#0C1A3A]/10 rounded-md text-[#4B4B4B]">
+              Status: <span className="text-[#9C7A26] font-semibold">{getOrderStatusLabel(order.order_status)}</span>
             </span>
           </div>
         </div>
@@ -239,7 +239,7 @@ export default function OrderDetailsPage() {
           {/* Products & Tracking List */}
           <div className="md:col-span-2 space-y-6">
             <div className="space-y-4">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-light mb-4 pb-2 border-b border-white/5">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#0C1A3A] mb-4 pb-2 border-b border-[#0C1A3A]/10">
                 Items in this Order
               </h3>
 
@@ -269,9 +269,9 @@ export default function OrderDetailsPage() {
                 return (
                   <div
                     key={idx}
-                    className="bg-primary border border-white/5 rounded-xl p-6 flex gap-5 items-center"
+                    className="bg-white shadow-[0_2px_14px_rgba(12,26,58,0.06)] border border-[#0C1A3A]/10 rounded-xl p-6 flex gap-5 items-center"
                   >
-                    <div className="relative w-20 h-20 bg-tertiary rounded-lg shrink-0 overflow-hidden">
+                    <div className="relative w-20 h-20 bg-[#FAF7F2] rounded-lg shrink-0 overflow-hidden">
                       <Image
                         src={prod.product_image?.startsWith("/uploads") ? `${API_URL}${prod.product_image}` : (prod.product_image || "/images/shop/category.webp")}
                         alt={prod.product_name}
@@ -281,23 +281,23 @@ export default function OrderDetailsPage() {
                       />
                     </div>
                     <div className="grow min-w-0">
-                      <h4 className="font-instrumentserif text-lg text-light leading-tight tracking-tight uppercase truncate">
+                      <h4 className="font-instrumentserif text-lg text-[#0C1A3A] leading-tight tracking-tight uppercase truncate">
                         {prod.product_name}
                       </h4>
                       {prod.fit_style && (
-                        <div className="text-[11px] text-Pinball mt-0.5">
-                          Fit Style: <span className="text-light font-semibold">{prod.fit_style}</span>
+                        <div className="text-[11px] text-[#4B4B4B] mt-0.5">
+                          Fit Style: <span className="text-[#0C1A3A] font-semibold">{prod.fit_style}</span>
                         </div>
                       )}
                       {prod.selected_sleeve && (
-                        <div className="text-[11px] text-Pinball mt-0.5">
-                          Sleeve: <span className="text-light font-semibold">{prod.selected_sleeve}</span>
+                        <div className="text-[11px] text-[#4B4B4B] mt-0.5">
+                          Sleeve: <span className="text-[#0C1A3A] font-semibold">{prod.selected_sleeve}</span>
                         </div>
                       )}
-                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-[11px] text-Pinball font-mono">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-[11px] text-[#4B4B4B] font-mono">
                         {sizeStr && (
                           <div className="flex items-center gap-1">
-                            <Tag className="w-3 h-3 text-[#D4AF37]" />
+                            <Tag className="w-3 h-3 text-[#9C7A26]" />
                             <span>{sizeStr}</span>
                           </div>
                         )}
@@ -305,40 +305,40 @@ export default function OrderDetailsPage() {
                       </div>
                       {!prod.custom_measurement && prod.fit_style && prod.selected_size && (
                         <div className="w-full mt-1">
-                          <CartItemMeasurements productType={prod.pro_type_name || 'Shirt'} fitStyle={prod.fit_style} sizeName={prod.selected_size} />
+                          <CartItemMeasurements productType={prod.pro_type_name || 'Shirt'} fitStyle={prod.fit_style} sizeName={prod.selected_size} light />
                         </div>
                       )}
 
                       {prod.monogram && (
-                        <div className="mt-3 p-3 bg-tertiary border border-white/5 rounded-lg text-[12px] text-Pinball">
-                          <span className="text-[#D4AF37] font-semibold block mb-1">
+                        <div className="mt-3 p-3 bg-[#FAF7F2] border border-[#0C1A3A]/10 rounded-lg text-[12px] text-[#4B4B4B]">
+                          <span className="text-[#9C7A26] font-semibold block mb-1">
                             {prod.monogram.upload_file ? "Custom Monogram" : "Text Monogram"}
                           </span>
                           {prod.monogram.upload_file ? (
                             <div className="flex items-center justify-between">
-                              <span className="font-mono text-light text-xs truncate max-w-[200px]">
+                              <span className="font-mono text-[#0C1A3A] text-xs truncate max-w-[200px]">
                                 {prod.monogram.upload_file.split('/').pop()}
                               </span>
                               <a
                                 href={prod.monogram.upload_file.startsWith('http') ? prod.monogram.upload_file : `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}${prod.monogram.upload_file}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-xs text-[#D4AF37] hover:underline font-semibold uppercase tracking-wider"
+                                className="text-xs text-[#9C7A26] hover:underline font-semibold uppercase tracking-wider"
                               >
                                 View File
                               </a>
                             </div>
                           ) : (
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                              <div>Text: <span className="text-light">{prod.monogram.text}</span></div>
-                              <div>Placement: <span className="text-light">{prod.monogram.placement}</span></div>
-                              <div>Color: <span className="text-light">{prod.monogram.color}</span></div>
-                              <div>Font: <span className="text-light">{prod.monogram.font}</span></div>
+                              <div>Text: <span className="text-[#0C1A3A]">{prod.monogram.text}</span></div>
+                              <div>Placement: <span className="text-[#0C1A3A]">{prod.monogram.placement}</span></div>
+                              <div>Color: <span className="text-[#0C1A3A]">{prod.monogram.color}</span></div>
+                              <div>Font: <span className="text-[#0C1A3A]">{prod.monogram.font}</span></div>
                             </div>
                           )}
-                          <div className="mt-2 pt-2 border-t border-white/5 flex justify-between items-center text-light">
+                          <div className="mt-2 pt-2 border-t border-[#0C1A3A]/10 flex justify-between items-center text-[#0C1A3A]">
                             <span>Additional Charge:</span>
-                            <span className="font-semibold text-[#D4AF37]">₹{prod.monogram.price}</span>
+                            <span className="font-semibold text-[#9C7A26]">₹{prod.monogram.price}</span>
                           </div>
                         </div>
                       )}
@@ -349,9 +349,9 @@ export default function OrderDetailsPage() {
             </div>
 
             {/* Delivery Tracking Section */}
-            <div className="bg-primary rounded-xl border border-white/5 p-8 space-y-6">
-              <div className="flex justify-between items-center border-b border-white/5 pb-3">
-                <h3 className="text-base font-bold uppercase tracking-wider text-[#D4AF37] font-mono">
+            <div className="bg-white shadow-[0_2px_14px_rgba(12,26,58,0.06)] rounded-xl border border-[#0C1A3A]/10 p-8 space-y-6">
+              <div className="flex justify-between items-center border-b border-[#0C1A3A]/10 pb-3">
+                <h3 className="text-base font-bold uppercase tracking-wider text-[#9C7A26] font-mono">
                   Delivery Tracking
                 </h3>
                 {order.shipment?.tracking_url && (
@@ -359,7 +359,7 @@ export default function OrderDetailsPage() {
                     href={order.shipment.tracking_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-[#D4AF37] hover:underline uppercase font-mono tracking-wider flex items-center gap-1"
+                    className="text-xs text-[#9C7A26] hover:underline uppercase font-mono tracking-wider flex items-center gap-1"
                   >
                     Live Tracking Link <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -367,18 +367,18 @@ export default function OrderDetailsPage() {
               </div>
 
               {order.shipment?.awb_number && (
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-Pinball border-b border-white/5 pb-4">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-[#4B4B4B] border-b border-[#0C1A3A]/10 pb-4">
                   <div>
-                    Courier: <span className="text-light font-bold">{order.shipment.courier_name || "Delhivery"}</span>
+                    Courier: <span className="text-[#0C1A3A] font-bold">{order.shipment.courier_name || "Delhivery"}</span>
                   </div>
                   <div>
-                    AWB Number: <span className="text-light font-bold">{order.shipment.awb_number}</span>
+                    AWB Number: <span className="text-[#0C1A3A] font-bold">{order.shipment.awb_number}</span>
                   </div>
                 </div>
               )}
 
               {/* Vertical Progress Timeline */}
-              <div className="space-y-6 pl-3 relative border-l border-white/10 font-mono text-sm text-left">
+              <div className="space-y-6 pl-3 relative border-l border-[#0C1A3A]/15 font-mono text-sm text-left">
                 {((order as any).delivery_timeline || []).map((step: any, idx: number) => {
                   const isCompleted = step.completed;
                   const isActive = step.current;
@@ -390,22 +390,22 @@ export default function OrderDetailsPage() {
                           ? "bg-[#D4AF37] border-[#D4AF37]"
                           : isActive
                             ? "bg-transparent border-[#D4AF37] animate-pulse"
-                            : "bg-[#081A42] border-white/10"
+                            : "bg-white border-[#0C1A3A]/20"
                           }`}
                       />
                       <div className="flex justify-between items-baseline">
                         <span
                           className={`font-bold text-[12px] uppercase tracking-wide ${isActive
-                            ? "text-[#D4AF37]"
+                            ? "text-[#9C7A26]"
                             : isCompleted
-                              ? "text-light"
-                              : "text-Pinball/40"
+                              ? "text-[#0C1A3A]"
+                              : "text-[#4B4B4B]/45"
                             }`}
                         >
                           {step.label}
                         </span>
                         {step.timestamp && (
-                          <span className="text-[10px] text-Pinball">
+                          <span className="text-[10px] text-[#4B4B4B]">
                             {new Date(step.timestamp).toLocaleString("en-US", {
                               month: "short",
                               day: "numeric",
@@ -418,27 +418,27 @@ export default function OrderDetailsPage() {
 
                       {/* Description/Remarks details matching the step */}
                       {step.key === "ORDER_PLACED" && isCompleted && (
-                        <p className="text-[11px] text-Pinball/70">Order successfully created and payment verified.</p>
+                        <p className="text-[11px] text-[#4B4B4B]/80">Order successfully created and payment verified.</p>
                       )}
                       {step.key === "SELLER_PREPARING" && isCompleted && (
-                        <p className="text-[11px] text-Pinball/70">Seller has packaged your order and prepared shipment.</p>
+                        <p className="text-[11px] text-[#4B4B4B]/80">Seller has packaged your order and prepared shipment.</p>
                       )}
                       {step.key === "ON_THE_WAY" && isCompleted && (
-                        <p className="text-[11px] text-Pinball/70">Your package is in transit with courier.</p>
+                        <p className="text-[11px] text-[#4B4B4B]/80">Your package is in transit with courier.</p>
                       )}
                       {step.key === "OUT_FOR_DELIVERY" && isCompleted && (
-                        <p className="text-[11px] text-Pinball/70">Courier agent is delivering your package today.</p>
+                        <p className="text-[11px] text-[#4B4B4B]/80">Courier agent is delivering your package today.</p>
                       )}
                       {step.key === "DELIVERED" && isCompleted && (
-                        <p className="text-[11px] text-emerald-400 font-bold">Your package has been successfully delivered. Thank you!</p>
+                        <p className="text-[11px] text-emerald-600 font-bold">Your package has been successfully delivered. Thank you!</p>
                       )}
                       {step.key === "CANCELLED" && isCompleted && (
-                        <p className="text-[11px] text-[#ef4444]/90">Order cancelled. Refund has been initiated.</p>
+                        <p className="text-[11px] text-red-600">Order cancelled. Refund has been initiated.</p>
                       )}
 
                       {/* Display live tracking status directly from courier API */}
                       {isActive && trackingInfo?.raw_status && (
-                        <p className="text-[10px] uppercase text-[#D4AF37] mt-1 font-bold">
+                        <p className="text-[10px] uppercase text-[#9C7A26] mt-1 font-bold">
                           Live Status: {trackingInfo.raw_status}
                         </p>
                       )}
@@ -449,17 +449,17 @@ export default function OrderDetailsPage() {
 
               {/* Chronological Scan History Details if scans exist */}
               {trackingInfo?.scans && trackingInfo.scans.length > 0 && (
-                <div className="mt-8 pt-6 border-t border-white/5 text-left font-mono">
-                  <h4 className="text-[11px] uppercase tracking-wider font-bold text-Pinball mb-4">
+                <div className="mt-8 pt-6 border-t border-[#0C1A3A]/10 text-left font-mono">
+                  <h4 className="text-[11px] uppercase tracking-wider font-bold text-[#4B4B4B] mb-4">
                     Tracking Scans History
                   </h4>
-                  <div className="space-y-4 pl-3 relative border-l border-white/5 text-xs text-left">
+                  <div className="space-y-4 pl-3 relative border-l border-[#0C1A3A]/10 text-xs text-left">
                     {trackingInfo.scans.map((scan: any, idx: number) => (
                       <div key={idx} className="relative pl-3 space-y-0.5">
-                        <span className="absolute -left-[16px] top-1.5 w-1.5 h-1.5 rounded-full bg-Pinball/50" />
+                        <span className="absolute -left-[16px] top-1.5 w-1.5 h-1.5 rounded-full bg-[#0C1A3A]/30" />
                         <div className="flex justify-between items-baseline">
-                          <span className="font-bold text-light/95 text-[12px] uppercase">{scan.status}</span>
-                          <span className="text-[10px] text-Pinball/80">
+                          <span className="font-bold text-[#0C1A3A] text-[12px] uppercase">{scan.status}</span>
+                          <span className="text-[10px] text-[#4B4B4B]/85">
                             {new Date(scan.date).toLocaleString("en-US", {
                               month: "short",
                               day: "numeric",
@@ -468,8 +468,8 @@ export default function OrderDetailsPage() {
                             })}
                           </span>
                         </div>
-                        {scan.location && <p className="text-[11px] text-Pinball/70">Location: {scan.location}</p>}
-                        {scan.remarks && <p className="text-[11px] text-Pinball/70">{scan.remarks}</p>}
+                        {scan.location && <p className="text-[11px] text-[#4B4B4B]/80">Location: {scan.location}</p>}
+                        {scan.remarks && <p className="text-[11px] text-[#4B4B4B]/80">{scan.remarks}</p>}
                       </div>
                     ))}
                   </div>
@@ -483,7 +483,7 @@ export default function OrderDetailsPage() {
                   type="button"
                   onClick={handleCancelOrder}
                   disabled={cancelling}
-                  className="bg-[#AC2E2E]/15 hover:bg-[#AC2E2E]/25 text-red-400 border border-[#AC2E2E]/40 hover:border-[#AC2E2E]/60 text-xs font-semibold uppercase tracking-wider py-3 px-8 rounded-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+                  className="bg-[#AC2E2E]/15 hover:bg-[#AC2E2E]/25 text-red-600 border border-[#AC2E2E]/40 hover:border-[#AC2E2E]/60 text-xs font-semibold uppercase tracking-wider py-3 px-8 rounded-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                 >
                   {cancelling ? "Cancelling Order..." : "Cancel Order"}
                 </button>
@@ -493,21 +493,21 @@ export default function OrderDetailsPage() {
 
           {/* Pricing & Shipping Information (Right Column) */}
           <div className="space-y-6">
-            <div className="bg-primary rounded-xl border border-light/5 p-8 shadow-sm">
-              <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono mb-4 pb-2 border-b border-white/5">
+            <div className="bg-white shadow-[0_2px_14px_rgba(12,26,58,0.06)] rounded-xl border border-[#0C1A3A]/10 p-8">
+              <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono mb-4 pb-2 border-b border-[#0C1A3A]/10">
                 Summary
               </h3>
 
-              <div className="space-y-3.5 text-sm text-Pinball font-medium">
+              <div className="space-y-3.5 text-sm text-[#4B4B4B] font-medium">
                 <div className="flex justify-between">
                   <span>Grand Total</span>
-                  <span className="text-light font-mono font-bold">
+                  <span className="text-[#0C1A3A] font-mono font-bold">
                     Rs. {Number(order.grand_total || 0).toLocaleString()}/-
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Expected Delivery</span>
-                  <span className="text-light">
+                  <span className="text-[#0C1A3A]">
                     {order.expected_delivery
                       ? new Date(order.expected_delivery).toLocaleDateString("en-US", {
                         month: "short",
@@ -518,7 +518,7 @@ export default function OrderDetailsPage() {
                   </span>
                 </div>
                 {order.order_status === "CANCELLED" && order.refund_status && (
-                  <div className="flex justify-between border-t border-white/5 pt-3.5 mt-3.5 text-red-400">
+                  <div className="flex justify-between border-t border-[#0C1A3A]/10 pt-3.5 mt-3.5 text-red-600">
                     <span className="uppercase text-[10px] tracking-wider font-bold">Refund Status</span>
                     <span className="font-bold uppercase font-mono">{order.refund_status}</span>
                   </div>
@@ -527,14 +527,14 @@ export default function OrderDetailsPage() {
             </div>
 
             {order.address && (
-              <div className="bg-primary rounded-xl border border-light/5 p-8 shadow-sm">
-                <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono mb-4 pb-2 border-b border-white/5">
+              <div className="bg-white shadow-[0_2px_14px_rgba(12,26,58,0.06)] rounded-xl border border-[#0C1A3A]/10 p-8">
+                <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono mb-4 pb-2 border-b border-[#0C1A3A]/10">
                   Shipping Address
                 </h3>
-                <div className="text-sm text-light space-y-1.5 font-light leading-relaxed">
+                <div className="text-sm text-[#0C1A3A] space-y-1.5 font-light leading-relaxed">
                   <p className="font-semibold text-base">{order.address.fullName}</p>
-                  <p className="text-Pinball/80">Phone: {order.address.mobile}</p>
-                  <p className="text-Pinball/80">
+                  <p className="text-[#4B4B4B]/85">Phone: {order.address.mobile}</p>
+                  <p className="text-[#4B4B4B]/85">
                     {order.address.houseBuilding}, {order.address.streetLocality}
                     {order.address.landmark ? `, Near ${order.address.landmark}` : ""}
                     , {order.address.city}, {order.address.state} - {order.address.postalCode}
@@ -545,58 +545,58 @@ export default function OrderDetailsPage() {
 
             {/* Payment Details Card */}
             {order.payment && (
-              <div className="bg-primary rounded-xl border border-light/5 p-8 shadow-sm space-y-4">
-                <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono pb-2 border-b border-white/5">
+              <div className="bg-white shadow-[0_2px_14px_rgba(12,26,58,0.06)] rounded-xl border border-[#0C1A3A]/10 p-8 space-y-4">
+                <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono pb-2 border-b border-[#0C1A3A]/10">
                   Payment Details
                 </h3>
-                <div className="text-sm text-light space-y-2.5 font-mono">
+                <div className="text-sm text-[#0C1A3A] space-y-2.5 font-mono">
                   {order.payment.payment_type === "WALLET" && (
                     <>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Payment Method</span>
-                        <span className="text-light font-bold">Wallet Payment</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Payment Method</span>
+                        <span className="text-[#0C1A3A] font-bold">Wallet Payment</span>
                       </p>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Amount Paid</span>
-                        <span className="text-light font-bold">₹{parseFloat(String(order.payment.amount || 0)).toFixed(2)}</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Amount Paid</span>
+                        <span className="text-[#0C1A3A] font-bold">₹{parseFloat(String(order.payment.amount || 0)).toFixed(2)}</span>
                       </p>
                     </>
                   )}
                   {order.payment.payment_type === "GATEWAY" && (
                     <>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Payment Method</span>
-                        <span className="text-light font-bold">Bank Payment</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Payment Method</span>
+                        <span className="text-[#0C1A3A] font-bold">Bank Payment</span>
                       </p>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Amount Paid</span>
-                        <span className="text-light font-bold">₹{parseFloat(String(order.payment.amount || 0)).toFixed(2)}</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Amount Paid</span>
+                        <span className="text-[#0C1A3A] font-bold">₹{parseFloat(String(order.payment.amount || 0)).toFixed(2)}</span>
                       </p>
                     </>
                   )}
                   {order.payment.payment_type === "MIXED" && (
                     <>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Payment Method</span>
-                        <span className="text-light font-bold">Mixed Payment</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Payment Method</span>
+                        <span className="text-[#0C1A3A] font-bold">Mixed Payment</span>
                       </p>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Wallet Contribution</span>
-                        <span className="text-light font-bold">₹{parseFloat(String(order.payment.wallet_amount || 0)).toFixed(2)}</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Wallet Contribution</span>
+                        <span className="text-[#0C1A3A] font-bold">₹{parseFloat(String(order.payment.wallet_amount || 0)).toFixed(2)}</span>
                       </p>
                       <p className="flex justify-between">
-                        <span className="text-Pinball text-[11px] uppercase">Bank Contribution</span>
-                        <span className="text-light font-bold">₹{parseFloat(String(order.payment.gateway_amount || 0)).toFixed(2)}</span>
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Bank Contribution</span>
+                        <span className="text-[#0C1A3A] font-bold">₹{parseFloat(String(order.payment.gateway_amount || 0)).toFixed(2)}</span>
                       </p>
-                      <p className="flex justify-between border-t border-white/5 pt-2">
-                        <span className="text-Pinball text-[11px] uppercase">Total Paid</span>
-                        <span className="text-[#D4AF37] font-bold">₹{parseFloat(String(order.payment.amount || 0)).toFixed(2)}</span>
+                      <p className="flex justify-between border-t border-[#0C1A3A]/10 pt-2">
+                        <span className="text-[#4B4B4B] text-[11px] uppercase">Total Paid</span>
+                        <span className="text-[#9C7A26] font-bold">₹{parseFloat(String(order.payment.amount || 0)).toFixed(2)}</span>
                       </p>
                     </>
                   )}
                   <p className="flex justify-between">
-                    <span className="text-Pinball text-[11px] uppercase">Payment Status</span>
-                    <span className="text-emerald-500 font-bold uppercase tracking-wider">{order.payment.payment_status || "Success"}</span>
+                    <span className="text-[#4B4B4B] text-[11px] uppercase">Payment Status</span>
+                    <span className="text-emerald-600 font-bold uppercase tracking-wider">{order.payment.payment_status || "Success"}</span>
                   </p>
                 </div>
               </div>
@@ -604,25 +604,25 @@ export default function OrderDetailsPage() {
 
             {/* Compact Shipment Metadata Card */}
             {order.shipment && order.shipment.awb_number && (
-              <div className="bg-primary rounded-xl border border-light/5 p-8 shadow-sm">
-                <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono mb-4 pb-2 border-b border-white/5">
+              <div className="bg-white shadow-[0_2px_14px_rgba(12,26,58,0.06)] rounded-xl border border-[#0C1A3A]/10 p-8">
+                <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono mb-4 pb-2 border-b border-[#0C1A3A]/10">
                   Delivery Details
                 </h3>
-                <div className="text-sm text-light space-y-2 font-mono">
+                <div className="text-sm text-[#0C1A3A] space-y-2 font-mono">
                   <p className="flex justify-between">
-                    <span className="text-Pinball text-[11px] uppercase">Courier</span>
-                    <span className="text-light font-bold">Delhivery</span>
+                    <span className="text-[#4B4B4B] text-[11px] uppercase">Courier</span>
+                    <span className="text-[#0C1A3A] font-bold">Delhivery</span>
                   </p>
                   <p className="flex justify-between">
-                    <span className="text-Pinball text-[11px] uppercase">AWB Number</span>
-                    <span className="text-light font-bold select-all">{order.shipment.awb_number}</span>
+                    <span className="text-[#4B4B4B] text-[11px] uppercase">AWB Number</span>
+                    <span className="text-[#0C1A3A] font-bold select-all">{order.shipment.awb_number}</span>
                   </p>
                   {order.shipment.tracking_url && (
                     <a
                       href={order.shipment.tracking_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#D4AF37] hover:underline uppercase tracking-wider block pt-2 text-[11px]"
+                      className="text-[#9C7A26] hover:underline uppercase tracking-wider block pt-2 text-[11px]"
                     >
                       Track Package &gt;
                     </a>

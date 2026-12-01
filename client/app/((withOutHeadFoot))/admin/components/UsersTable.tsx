@@ -67,7 +67,7 @@ export default function UsersTable({ users, onViewDetails }: UsersTableProps) {
       </div>
 
       <div className="flex-1 overflow-hidden flex flex-col bg-[#102554] border-t border-[#081A42]/50 text-white min-h-0">
-        <div className="flex-1 overflow-y-auto">
+        <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead className="sticky top-0 bg-[#081A42] z-10 shadow-sm border-b border-[#102554]">
               <tr>

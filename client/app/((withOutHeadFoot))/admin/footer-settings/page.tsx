@@ -86,7 +86,7 @@ export default function FooterSettingsPage() {
             <p className="mt-4 text-[#A5A5A5]">Loading preview...</p>
           </div>
         ) : (
-          <div className="w-full relative pointer-events-none opacity-90 hover:opacity-100 transition-opacity">
+          <div className="fl-theme-keep w-full relative pointer-events-none opacity-90 hover:opacity-100 transition-opacity">
             <Footer forceShow={true} />
             {settings?.is_enabled === 0 && (
               <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] flex items-center justify-center z-50">

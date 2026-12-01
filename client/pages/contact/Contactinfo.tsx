@@ -44,7 +44,7 @@ function Contactinfo({ previewConfig, previewMode }: { previewConfig?: any, prev
 
     if (loadingConfig && !previewMode) {
         return (
-            <div className='bg-tertiary px-6 sm:px-12 lg:px-16 py-16 w-full min-h-[400px] flex items-center justify-center'>
+            <div className='bg-[#EAF0F8] px-6 sm:px-12 lg:px-16 py-16 w-full min-h-[400px] flex items-center justify-center'>
                 <div className="w-8 h-8 border-4 border-[#D4AF37] border-t-transparent rounded-full animate-spin"></div>
             </div>
         );
@@ -56,7 +56,7 @@ function Contactinfo({ previewConfig, previewMode }: { previewConfig?: any, prev
     // We will just return the full page here for the public view. The admin will import the specific sections directly.
 
     return (
-        <div className='bg-tertiary px-6 sm:px-12 lg:px-16 py-16 w-full font-sans text-charcoal'>
+        <div className='bg-[#EAF0F8] px-6 sm:px-12 lg:px-16 py-16 w-full font-sans text-charcoal'>
             <div className='w-full mx-auto'>
                 {showContactInfo && <ContactInformationSection activeConfig={activeConfig} />}
                 

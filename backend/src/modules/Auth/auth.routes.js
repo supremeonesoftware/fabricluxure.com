@@ -15,6 +15,14 @@ router.post("/send-otp", authController.sendOtp);
 router.post("/verify-otp", authController.verifyOtp);
 router.post("/reset-password", authController.resetPassword);
 
+// SMS (mobile OTP) login
+router.post("/sms/send-otp", authController.sendLoginSmsOtp);
+router.post("/sms/verify-otp", authController.verifyLoginSmsOtp);
+router.post("/sms/verify-signup", authController.verifySignupSmsOtp);
+
+// Email + OTP login (send the OTP via /send-otp with purpose "login")
+router.post("/login-otp", authController.loginWithEmailOtp);
+
 // Protected endpoints
 router.get("/profile", authenticateToken, authController.getProfile);
 router.put("/profile/update", authenticateToken, authController.updateProfile);

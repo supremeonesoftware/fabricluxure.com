@@ -86,7 +86,7 @@ export default function AdminCategoriesPage() {
   };
 
   return (
-    <div className="flex flex-col h-full overflow-hidden animate-fade-in text-white w-full">
+    <div className="flex flex-col animate-fade-in text-white w-full">
       <div className="shrink-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#102554] p-4 sm:p-6 rounded-xl border border-[#081A42]/50 text-left mb-6">
         <div className="flex flex-col gap-1.5">
           <h2 className="font-instrumentserif text-2xl sm:text-3xl font-normal uppercase tracking-wider text-white">

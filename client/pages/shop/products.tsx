@@ -9,6 +9,14 @@ import QuickAddModal from '../../components/QuickAddModal'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
+// Display only: "Rs. 2798/-" -> "₹2,798". Falls back to the original text if it isn't a plain number.
+const formatPrice = (price?: string) => {
+    const digits = (price || "").replace(/^\s*Rs\.?\s*/i, "").replace(/\/-\s*$/, "").replace(/,/g, "").trim();
+    const value = Number(digits);
+    if (!digits || Number.isNaN(value)) return price || "";
+    return `₹${value.toLocaleString("en-IN", { maximumFractionDigits: 2 })}`;
+};
+
 export interface ProductItem {
     id?: number;
     imgUrl: string;
@@ -73,18 +81,18 @@ function Products(props: { list?: ProductItem[], className?: string }) {
 
 
     return (
-        <div className={props.className || "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mt-8 px-4 sm:px-8 lg:px-16 mx-auto w-full"}>
+        <div className={props.className || "grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-8 px-4 sm:px-8 lg:px-16 mx-auto w-full"}>
             {combinedList.map((item, i) => {
                 const wishlisted = isWishlisted(Number(item.id));
                 return (
                     <div key={i} className="group block relative h-full">
                         <Link href={`/productdetailviewpage?id=${item.id || 1}`} className="block h-full">
                             <div
-                                className="bg-bg-light-blue hover:bg-primary rounded-md overflow-hidden shadow-sm hover:shadow-xl border border-transparent hover:border-light/10 transition-all duration-300 ease-in-out cursor-pointer flex flex-col h-full"
+                                className="bg-white rounded-xl overflow-hidden border border-[#0C1A3A]/8 hover:shadow-[0_18px_40px_-18px_rgba(12,26,58,0.45)] hover:-translate-y-0.5 transition-all duration-300 ease-out cursor-pointer flex flex-col h-full"
                             >
-                                <div className="relative aspect-square w-full bg-primary overflow-hidden shrink-0">
+                                <div className="relative aspect-square w-full bg-[#EFE8DC] overflow-hidden shrink-0">
                                     {(item.stock_quantity === 0) && (
-                                        <div className="absolute top-3 left-3 z-10 bg-red-600/90 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded shadow-md border border-red-500/50">
+                                        <div className="absolute top-2.5 left-2.5 z-10 bg-[#0C1A3A]/85 backdrop-blur-sm text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                                             Out of Stock
                                         </div>
                                     )}
@@ -92,59 +100,61 @@ function Products(props: { list?: ProductItem[], className?: string }) {
                                         src={item.imgUrl}
                                         alt={item.title || "product image"}
                                         fill
-                                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                                        className="object-cover group-hover:scale-105 transition-transform duration-500 ease-in-out"
+                                        sizes="(max-width: 1024px) 50vw, 25vw"
+                                        className={`object-cover group-hover:scale-105 transition-transform duration-700 ease-out ${item.stock_quantity === 0 ? 'opacity-70' : ''}`}
                                         unoptimized
                                     />
+                                    <button
+                                        className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shadow-sm transition-colors duration-200 cursor-pointer ${
+                                            wishlisted
+                                                ? 'bg-white text-red-500'
+                                                : 'bg-white/90 text-[#0C1A3A] hover:bg-white hover:text-red-500'
+                                        }`}
+                                        aria-label={wishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            e.preventDefault();
+                                            toggleWishlist(Number(item.id));
+                                        }}
+                                    >
+                                        <Heart
+                                            className="w-4 h-4"
+                                            fill={wishlisted ? "currentColor" : "none"}
+                                        />
+                                    </button>
                                 </div>
 
-                                <div className="p-5 flex flex-col justify-between flex-1 gap-5">
-                                    <div className="flex flex-col gap-3">
-                                        <div className="flex justify-between items-start">
-                                            <h3 className="text-[#F8F4EC] font-semibold text-sm sm:text-base tracking-wide uppercase text-left transition-colors duration-300 leading-[1.3] line-clamp-2 max-w-[85%]">
-                                                {item.title}
-                                            </h3>
-                                            <ArrowUpRight className="w-4 h-4 text-light/50 group-hover:text-[#E6C068] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 mt-0.5" />
-                                        </div>
-                                        
-                                        {/* Stock Badges */}
-                                        {(item.stock_quantity !== undefined && item.stock_quantity !== null && item.stock_quantity > 0 && item.stock_quantity <= 10) && (
-                                            <div className={`text-[10px] font-bold tracking-wider px-2 py-0.5 rounded-full w-max ${item.stock_quantity <= 5 ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-orange-500/20 text-orange-400 border border-orange-500/30'}`}>
-                                                {item.stock_quantity <= 5 ? `Hurry! Only ${item.stock_quantity} left` : `Only ${item.stock_quantity} left`}
-                                            </div>
-                                        )}
-
-                                        <p className="text-[#C7CFDD] font-normal text-sm sm:text-base text-left line-clamp-2 sm:line-clamp-3 leading-relaxed overflow-hidden">
-                                            {item.desc}
-                                        </p>
+                                <div className="p-3 sm:p-4 flex flex-col flex-1 gap-2">
+                                    {item.product_type_name && (
+                                        <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B8902F]">
+                                            {item.product_type_name}
+                                        </span>
+                                    )}
+                                    <div className="flex justify-between items-start gap-2">
+                                        <h3 className="text-[#0C1A3A] font-semibold text-sm sm:text-[15px] text-left leading-snug line-clamp-2 capitalize">
+                                            {(item.title || "").toLowerCase()}
+                                        </h3>
+                                        <ArrowUpRight className="hidden sm:block w-4 h-4 text-[#0C1A3A]/30 group-hover:text-[#B8902F] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0 mt-0.5" />
                                     </div>
 
-                                    <div className="flex justify-between items-center pt-4 border-t border-light/5 mt-auto">
-                                        <span className="text-base sm:text-lg font-bold tracking-wider text-[#E6C068] select-none">
-                                            {item.price}
+                                    {/* Stock Badges */}
+                                    {(item.stock_quantity !== undefined && item.stock_quantity !== null && item.stock_quantity > 0 && item.stock_quantity <= 10) && (
+                                        <div className={`text-[10px] font-bold tracking-wide px-2 py-0.5 rounded-full w-max ${item.stock_quantity <= 5 ? 'bg-red-50 text-red-600 border border-red-200' : 'bg-orange-50 text-orange-600 border border-orange-200'}`}>
+                                            {item.stock_quantity <= 5 ? `Hurry! Only ${item.stock_quantity} left` : `Only ${item.stock_quantity} left`}
+                                        </div>
+                                    )}
+
+                                    <p className="hidden sm:block text-[#4B4B4B] font-normal text-[13px] text-left line-clamp-1 leading-relaxed overflow-hidden">
+                                        {item.desc}
+                                    </p>
+
+                                    <div className="flex justify-between items-center gap-2 pt-3 mt-auto border-t border-[#0C1A3A]/8">
+                                        <span className="text-[15px] sm:text-lg font-bold text-[#0C1A3A] select-none whitespace-nowrap">
+                                            {formatPrice(item.price)}
                                         </span>
-                                        <div className="flex items-center gap-3">
+                                        <div className="flex items-center">
                                             <button
-                                                className={`p-1.5 border rounded-md transition-all duration-200 cursor-pointer ${
-                                                    wishlisted
-                                                        ? 'bg-red-500 border-transparent text-light'
-                                                        : 'border-[#D7DCE8] text-[#D7DCE8] hover:border-[#E6C068] hover:text-[#E6C068]'
-                                                }`}
-                                                aria-label={wishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    e.preventDefault();
-                                                    toggleWishlist(Number(item.id));
-                                                }}
-                                            >
-                                                <Heart
-                                                    className="w-4 h-4"
-                                                    fill={wishlisted ? "currentColor" : "none"}
-                                                />
-                                            </button>
-                                            
-                                            <button
-                                                className={`p-1.5 border rounded-md transition-all duration-200 ${item.stock_quantity === 0 ? 'border-light/5 text-light/20 cursor-not-allowed bg-transparent' : 'border-[#D7DCE8] text-[#D7DCE8] hover:border-[#E6C068] hover:text-[#E6C068] cursor-pointer'}`}
+                                                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider transition-colors duration-200 ${item.stock_quantity === 0 ? 'bg-[#0C1A3A]/10 text-[#0C1A3A]/35 cursor-not-allowed' : 'bg-[#0C1A3A] text-white hover:bg-[#B8902F] cursor-pointer'}`}
                                                 aria-label="Add to Cart"
                                                 onClick={(e) => {
                                                     e.stopPropagation();
@@ -161,7 +171,8 @@ function Products(props: { list?: ProductItem[], className?: string }) {
                                                 }}
                                                 disabled={item.stock_quantity === 0}
                                             >
-                                                <ShoppingCart className="w-4 h-4 stroke-[1.5]" />
+                                                <ShoppingCart className="w-3.5 h-3.5" />
+                                                <span className="hidden sm:inline">Add</span>
                                             </button>
                                         </div>
                                     </div>

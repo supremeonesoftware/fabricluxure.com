@@ -1,5 +1,6 @@
 const authService = require("./auth.service");
 const bcrypt = require("bcryptjs");
+const smsService = require("../../services/sms.service");
 
 /**
  * Register a new user (Sign Up)
@@ -78,8 +79,32 @@ const signup = async (req, res) => {
       });
     }
 
+    // Mobile must be verified via SMS OTP whenever SMS is configured
+    if (await smsService.isSmsLoginEnabled()) {
+      const smsRecord = await authService.getSmsOtpRecord(mobile, "signup");
+      const recentlyVerified =
+        smsRecord && smsRecord.verified === 1 &&
+        Date.now() - new Date(smsRecord.created_at).getTime() < SIGNUP_MOBILE_VERIFY_VALID_MINUTES * 60 * 1000;
+      if (!recentlyVerified) {
+        return res.status(403).json({
+          success: false,
+          error: "Mobile number is not verified. Please complete mobile OTP verification first.",
+        });
+      }
+    }
+
     let newUser;
     let token = null;
+
+    // Signing up also signs the user in (same records as a normal login).
+    const recordSignupLogin = async (userId) => {
+      try {
+        await authService.updateLastLogin(userId);
+        await authService.recordLoginHistory(userId, req.ip || req.connection?.remoteAddress, req.headers["user-agent"], "SUCCESS");
+      } catch (e) {
+        console.error("⚠️ Signup login history not recorded:", e.message);
+      }
+    };
 
     if (isGuestUpgrade) {
       await authService.updateGuestUserRegistration(email, {
@@ -91,6 +116,7 @@ const signup = async (req, res) => {
 
       const updatedUser = await authService.getUserByEmail(email);
       token = authService.generateToken(updatedUser);
+      await recordSignupLogin(updatedUser.user_id);
 
       console.log(`✅ Guest Upgrade Success: User Created -> ${email}`);
 
@@ -116,9 +142,13 @@ const signup = async (req, res) => {
       });
       console.log(`✅ Signup Success: User Created -> ${email}`);
 
+      token = authService.generateToken(newUser);
+      await recordSignupLogin(newUser.userId);
+
       return res.status(201).json({
         success: true,
         message: "User registered successfully.",
+        token,
         user: newUser,
       });
     }
@@ -607,6 +637,15 @@ const sendOtp = async (req, res) => {
       return res.status(404).json({ success: false, error: "No account found with this email." });
     }
 
+    if (purpose === "login") {
+      if (!existingUser || existingUser.is_registered !== 1) {
+        return res.status(404).json({ success: false, error: "No account found with this email." });
+      }
+      if (existingUser.is_active !== 1) {
+        return res.status(401).json({ success: false, error: "Your account is currently inactive." });
+      }
+    }
+
     // Generate secure 6-digit OTP
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     console.log(`🔑 OTP Generated for ${email}: [HIDDEN]`);
@@ -764,7 +803,202 @@ const checkGuestEmail = async (req, res) => {
   }
 };
 
+const SMS_OTP_EXPIRY_MINUTES = 10; // matches the DLT-approved SMS text ("valid for 10 minutes")
+const SMS_OTP_RESEND_SECONDS = 30;
+const mobileRegex = /^[6-9]\d{9}$/;
+
+const SIGNUP_MOBILE_VERIFY_VALID_MINUTES = 30;
+
+/**
+ * Check an SMS OTP; marks it verified on success. Returns an error message or null.
+ */
+const checkSmsOtp = async (mobile, otp, purpose) => {
+  const otpRecord = await authService.getSmsOtpRecord(mobile, purpose);
+  if (!otpRecord || otpRecord.verified === 1) return "No pending OTP found. Please request a new one.";
+  if (otpRecord.attempts >= 3) return "Too many failed attempts. Please request a new OTP.";
+  if (new Date() > new Date(otpRecord.expires_at)) return "OTP expired. Please request a new one.";
+
+  const isMatch = await bcrypt.compare(otp, otpRecord.otp_hash);
+  if (!isMatch) {
+    await authService.incrementSmsOtpAttempts(otpRecord.otp_id);
+    return "Invalid OTP.";
+  }
+  await authService.markSmsOtpVerified(otpRecord.otp_id);
+  return null;
+};
+
+/**
+ * Send SMS OTP — purpose "login" (mobile sign-in) or "signup" (verify mobile while registering)
+ */
+const sendLoginSmsOtp = async (req, res) => {
+  try {
+    const mobile = String(req.body.mobile || "").trim();
+    const purpose = req.body.purpose === "signup" ? "signup" : "login";
+    if (!mobileRegex.test(mobile)) {
+      return res.status(400).json({ success: false, error: "Enter a valid 10-digit Indian mobile number." });
+    }
+
+    if (!(await smsService.isSmsLoginEnabled())) {
+      return res.status(503).json({ success: false, error: "Mobile OTP is currently unavailable." });
+    }
+
+    const lastOtp = await authService.getSmsOtpRecord(mobile, purpose);
+    if (lastOtp && Date.now() - new Date(lastOtp.created_at).getTime() < SMS_OTP_RESEND_SECONDS * 1000) {
+      return res.status(429).json({ success: false, error: `Please wait ${SMS_OTP_RESEND_SECONDS} seconds before requesting another OTP.` });
+    }
+
+    const user = await authService.getUserByMobile(mobile);
+    if (purpose === "signup" && user && user.is_registered === 1) {
+      return res.status(409).json({ success: false, error: "Mobile number is already registered." });
+    }
+    if (purpose === "login") {
+      // Only accounts created through signup (email + mobile verified) can sign in by mobile
+      if (!user || user.is_registered !== 1 || !user.email) {
+        return res.status(404).json({ success: false, error: "This mobile number is not registered. Please create an account first." });
+      }
+      if (user.is_active !== 1) {
+        return res.status(401).json({ success: false, error: "Your account is currently inactive." });
+      }
+    }
+
+    const otp = require("crypto").randomInt(100000, 1000000).toString();
+    const otpHash = await bcrypt.hash(otp, 10);
+    const expiresAt = new Date(Date.now() + SMS_OTP_EXPIRY_MINUTES * 60 * 1000);
+
+    await authService.saveSmsOtp(mobile, otpHash, purpose, expiresAt);
+    await smsService.sendOtpSms(mobile, otp);
+
+    return res.status(200).json({ success: true, message: "OTP has been sent to your mobile number." });
+  } catch (error) {
+    console.error("❌ Send SMS OTP Error:", error.message);
+    return res.status(500).json({ success: false, error: "Failed to send OTP. Please try again." });
+  }
+};
+
+/**
+ * Verify the mobile number during signup (does not log in)
+ */
+const verifySignupSmsOtp = async (req, res) => {
+  try {
+    const mobile = String(req.body.mobile || "").trim();
+    const otp = String(req.body.otp || "").trim();
+    if (!mobileRegex.test(mobile) || !/^\d{6}$/.test(otp)) {
+      return res.status(400).json({ success: false, error: "Mobile number and 6-digit OTP are required." });
+    }
+    const error = await checkSmsOtp(mobile, otp, "signup");
+    if (error) return res.status(400).json({ success: false, error });
+    return res.status(200).json({ success: true, message: "Mobile number verified successfully." });
+  } catch (error) {
+    console.error("❌ Verify Signup SMS OTP Error:", error);
+    return res.status(500).json({ success: false, error: "Failed to verify OTP." });
+  }
+};
+
+/**
+ * Sign in with email + OTP (OTP sent via /send-otp with purpose "login")
+ */
+const loginWithEmailOtp = async (req, res) => {
+  try {
+    const email = String(req.body.email || "").trim();
+    const otp = String(req.body.otp || "").trim();
+    if (!email || !/^\d{6}$/.test(otp)) {
+      return res.status(400).json({ success: false, error: "Email and 6-digit OTP are required." });
+    }
+
+    const otpRecord = await authService.getOtpRecord(email, "login");
+    if (!otpRecord || otpRecord.verified === 1) {
+      return res.status(400).json({ success: false, error: "No pending OTP found. Please request a new one." });
+    }
+    if (otpRecord.attempts >= 3) {
+      return res.status(400).json({ success: false, error: "Too many failed attempts. Please request a new OTP." });
+    }
+    if (new Date() > new Date(otpRecord.expires_at)) {
+      return res.status(400).json({ success: false, error: "OTP expired. Please request a new one." });
+    }
+    const isMatch = await bcrypt.compare(otp, otpRecord.otp_hash);
+    if (!isMatch) {
+      await authService.incrementOtpAttempts(otpRecord.otp_id);
+      return res.status(400).json({ success: false, error: "Invalid OTP." });
+    }
+    await authService.markOtpVerified(otpRecord.otp_id);
+
+    const user = await authService.getUserByEmail(email);
+    if (!user || user.is_registered !== 1) {
+      return res.status(404).json({ success: false, error: "No account found with this email." });
+    }
+    if (user.is_active !== 1) {
+      return res.status(401).json({ success: false, error: "Your account is currently inactive." });
+    }
+
+    await authService.updateLastLogin(user.user_id);
+    await authService.recordLoginHistory(user.user_id, req.ip || req.connection.remoteAddress, req.headers["user-agent"], "SUCCESS");
+
+    return res.status(200).json({
+      success: true,
+      message: "Login successful.",
+      token: authService.generateToken(user),
+      user: { userId: user.user_id, name: user.name, email: user.email, mobile: user.mobile },
+    });
+  } catch (error) {
+    console.error("❌ Email OTP Login Error:", error);
+    return res.status(500).json({ success: false, error: "Failed to verify OTP." });
+  }
+};
+
+/**
+ * Verify SMS OTP and log the user in (creates an account for new numbers)
+ */
+const verifyLoginSmsOtp = async (req, res) => {
+  try {
+    const mobile = String(req.body.mobile || "").trim();
+    const otp = String(req.body.otp || "").trim();
+    if (!mobileRegex.test(mobile) || !/^\d{6}$/.test(otp)) {
+      return res.status(400).json({ success: false, error: "Mobile number and 6-digit OTP are required." });
+    }
+
+    const otpError = await checkSmsOtp(mobile, otp, "login");
+    if (otpError) return res.status(400).json({ success: false, error: otpError });
+
+    const ipAddress = req.ip || req.connection.remoteAddress;
+    const deviceInfo = req.headers["user-agent"];
+
+    const user = await authService.getUserByMobile(mobile);
+    const message = "Login successful.";
+    if (!user || user.is_registered !== 1 || !user.email) {
+      return res.status(404).json({ success: false, error: "This mobile number is not registered. Please create an account first." });
+    }
+    if (user.is_active !== 1) {
+      return res.status(401).json({ success: false, error: "Your account is currently inactive." });
+    }
+
+    await authService.updateLastLogin(user.user_id);
+    await authService.recordLoginHistory(user.user_id, ipAddress, deviceInfo, "SUCCESS");
+
+    const token = authService.generateToken(user);
+    console.log(`✅ SMS Login Success: user ${user.user_id}`);
+
+    return res.status(200).json({
+      success: true,
+      message,
+      token,
+      user: {
+        userId: user.user_id,
+        name: user.name,
+        email: user.email,
+        mobile: user.mobile,
+      },
+    });
+  } catch (error) {
+    console.error("❌ Verify SMS OTP Error:", error);
+    return res.status(500).json({ success: false, error: "Failed to verify OTP." });
+  }
+};
+
 module.exports = {
+  sendLoginSmsOtp,
+  verifyLoginSmsOtp,
+  verifySignupSmsOtp,
+  loginWithEmailOtp,
   updateProfile,
   signup,
   login,

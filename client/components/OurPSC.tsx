@@ -177,12 +177,12 @@ function OurPSC({ previewConfig }: OurPSCProps = {}) {
     ];
 
     return (
-        <section className='bg-tertiary px-6 sm:px-12 lg:px-16 py-16 md:py-24 w-full flex justify-center overflow-hidden border-t-2 border-bg-light-blue group/container'>
+        <section className='bg-[#F8F4EC] px-6 sm:px-12 lg:px-16 py-16 md:py-24 w-full flex justify-center overflow-hidden group/container'>
             <div className={`w-full grid grid-cols-1 ${pscData.length === 3 ? 'md:grid-cols-3' : pscData.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-1'} gap-10 md:gap-6 lg:gap-8`}>
                 {pscData.map((item) => (
                     <div key={item.id} className='flex flex-col group/card w-full'>
                         
-                        <h2 className='mb-6 uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center'>
+                        <h2 className='mb-6 uppercase font-instrumentserif text-xl md:text-2xl text-[#0C1A3A] tracking-wide leading-tight'>
                             {item.label}
                         </h2>
 
@@ -191,7 +191,7 @@ function OurPSC({ previewConfig }: OurPSCProps = {}) {
                             ref={(el) => { cardRefs.current[item.id] = el }}
                             onMouseEnter={() => handleMouseEnter(item.id)}
                             onMouseLeave={() => handleMouseLeave(item.id)}
-                            className='relative w-full aspect-4/5 overflow-hidden rounded-sm block cursor-pointer bg-[#F4EFEA] shadow-sm transform-gpu'
+                            className='relative w-full aspect-4/5 overflow-hidden rounded-2xl block cursor-pointer bg-[#EFE8DC] shadow-sm transform-gpu'
                         >
                             <Image
                                 src={item.imageSrc}
@@ -233,12 +233,12 @@ function OurPSC({ previewConfig }: OurPSCProps = {}) {
                         {item.hasOverlayText && (
                             <Link 
                                 href={item.href}
-                                className='flex lg:hidden justify-between items-center w-full mt-4 px-1 text-light/80 hover:text-bg-blue transition-colors'
+                                className='flex lg:hidden justify-between items-center w-full mt-4 px-1 text-[#0C1A3A]/80 hover:text-[#B8902F] transition-colors'
                             >
-                                <span className='text-xs font-bold tracking-widest uppercase italic font-sans border-b border-light/20 pb-0.5'>
+                                <span className='text-xs font-bold tracking-widest uppercase italic font-sans border-b border-[#0C1A3A]/20 pb-0.5'>
                                     {item.leftLinkText}
                                 </span>
-                                <span className='text-xs font-bold tracking-wider uppercase font-sans text-bg-blue'>
+                                <span className='text-xs font-bold tracking-wider uppercase font-sans text-[#B8902F]'>
                                     {item.rightLinkText}
                                 </span>
                             </Link>

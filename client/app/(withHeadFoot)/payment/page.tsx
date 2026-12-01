@@ -22,7 +22,7 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
     <div className="max-w-xl mx-auto mb-12 px-4">
       <div className="flex items-center justify-between relative">
         {/* Track Line */}
-        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-white/10 z-0" />
+        <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#0C1A3A]/10 z-0" />
         <div 
           className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-bg-blue transition-all duration-500 z-0" 
           style={{ width: currentStep === 1 ? "0%" : currentStep === 2 ? "50%" : "100%" }}
@@ -39,15 +39,15 @@ function StepIndicator({ currentStep }: { currentStep: number }) {
                   isCompleted
                     ? "bg-bg-blue border-transparent text-light"
                     : isActive
-                    ? "bg-[#EBE3D5] border-transparent text-black"
-                    : "bg-tertiary border-white/10 text-Pinball"
+                    ? "bg-[#0C1A3A] border-transparent text-white"
+                    : "bg-[#FAF7F2] border-[#0C1A3A]/15 text-[#4B4B4B]"
                 }`}
               >
                 {isCompleted ? "✓" : step.number}
               </div>
               <span
                 className={`text-[10px] sm:text-xs uppercase tracking-wider mt-2.5 font-semibold transition-colors duration-300 ${
-                  isActive ? "text-[#EBE3D5]" : isCompleted ? "text-bg-blue" : "text-Pinball/50"
+                  isActive ? "text-[#0C1A3A]" : isCompleted ? "text-bg-blue" : "text-[#4B4B4B]/70"
                 }`}
               >
                 {step.label}
@@ -126,7 +126,7 @@ export default function PaymentPage() {
   // If validation fails or is pending, show loading state or redirect
   if (isValidSession === null) {
     return (
-      <div className="min-h-screen bg-tertiary flex items-center justify-center text-light font-mono text-sm">
+      <div className="min-h-screen bg-white flex items-center justify-center text-[#0C1A3A] font-mono text-sm">
         Validating checkout session...
       </div>
     );
@@ -241,11 +241,11 @@ export default function PaymentPage() {
   };
 
   return (
-    <div className="bg-tertiary min-h-screen pt-28 md:pt-36 pb-16 px-4 sm:px-8 lg:px-16 font-sans text-light">
+    <div className="bg-white min-h-screen pt-28 md:pt-36 pb-16 px-4 sm:px-8 lg:px-16 font-sans text-[#0C1A3A]">
       <div className="max-w-6xl mx-auto">
         
         {/* Title */}
-        <h1 className="text-center uppercase font-instrumentserif text-2xl md:text-4xl lg:text-5xl text-light leading-[1.1] transform scale-y-130 origin-center mb-10 select-none">
+        <h1 className="text-center uppercase font-instrumentserif text-2xl md:text-4xl lg:text-5xl text-[#0C1A3A] leading-[1.1] transform scale-y-130 origin-center mb-10 select-none">
           ( Payment Method )
         </h1>
 
@@ -255,32 +255,32 @@ export default function PaymentPage() {
         {/* Centered card container (occupying around 600-700px) */}
         <div className="flex flex-col items-center justify-center w-full">
           
-          <div className="w-full max-w-[650px] bg-primary rounded-xl border border-light/5 p-8 shadow-md text-left">
-            <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono mb-6 pb-2 border-b border-white/5">
+          <div className="w-full max-w-[650px] bg-white rounded-xl border border-[#0C1A3A]/10 p-8 shadow-md text-left">
+            <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono mb-6 pb-2 border-b border-[#0C1A3A]/10">
               Price Details
             </h3>
 
             {/* Pricing details */}
-            <div className="space-y-4 text-sm text-Pinball font-medium">
+            <div className="space-y-4 text-sm text-[#4B4B4B] font-medium">
               <div className="flex justify-between">
                 <span>Subtotal (MRP)</span>
-                <span className="text-light font-mono">Rs. {subtotal}/-</span>
+                <span className="text-[#0C1A3A] font-mono">Rs. {subtotal}/-</span>
               </div>
               <div className="flex justify-between items-center text-xs">
-                <span className="text-[#D3D3D3]/80">GST (5%)</span>
-                <span className="font-bold text-[#D4AF37]">Included</span>
+                <span className="text-[#4B4B4B]/70">GST (5%)</span>
+                <span className="font-bold text-[#9C7A26]">Included</span>
               </div>
               {stitching > 0 && (
                 <div className="flex justify-between">
                   <span>Stitching Charge</span>
-                  <span className="text-light font-mono">Rs. {stitching}/-</span>
+                  <span className="text-[#0C1A3A] font-mono">Rs. {stitching}/-</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>Shipping</span>
-                <span className="text-light">
+                <span className="text-[#0C1A3A]">
                   {shipping === "FREE" ? (
-                    <span className="text-emerald-500 font-bold uppercase font-sans">Free</span>
+                    <span className="text-emerald-600 font-bold uppercase font-sans">Free</span>
                   ) : (
                     <span className="font-mono">Rs. {shipping}/-</span>
                   )}
@@ -288,27 +288,27 @@ export default function PaymentPage() {
               </div>
             </div>
 
-            <div className="border-t border-white/5 pt-4 mt-6 flex justify-between items-baseline mb-6">
-              <span className="text-sm uppercase font-bold tracking-wider text-light">Total Amount</span>
-              <span className="text-xl font-bold text-light font-mono">Rs. {grandTotal}/-</span>
+            <div className="border-t border-[#0C1A3A]/10 pt-4 mt-6 flex justify-between items-baseline mb-6">
+              <span className="text-sm uppercase font-bold tracking-wider text-[#0C1A3A]">Total Amount</span>
+              <span className="text-xl font-bold text-[#0C1A3A] font-mono">Rs. {grandTotal}/-</span>
             </div>
 
             {/* Amount Payable Box */}
-            <div className="bg-tertiary border border-white/5 rounded-xl p-4 mb-6 text-xs font-mono text-Pinball flex justify-between items-center select-none">
+            <div className="bg-[#FAF7F2] border border-[#0C1A3A]/10 rounded-xl p-4 mb-6 text-xs font-mono text-[#4B4B4B] flex justify-between items-center select-none">
               <span className="text-slate-400">Amount Payable:</span>
-              <span className="text-white font-bold">Rs. {grandTotal}/-</span>
+              <span className="text-[#0C1A3A] font-bold">Rs. {grandTotal}/-</span>
             </div>
 
             {/* Payment Method Section */}
             <div className="mb-6 space-y-4">
-              <h3 className="text-sm uppercase tracking-widest font-bold text-[#D4AF37] font-mono pb-2 border-b border-white/5">
+              <h3 className="text-sm uppercase tracking-widest font-bold text-[#9C7A26] font-mono pb-2 border-b border-[#0C1A3A]/10">
                 Payment Method
               </h3>
               
               <div className="space-y-3">
                 {/* Option 1: Gateway */}
                 {(activeGateways.length === 0 || activeGateways.includes("ICICI")) && (
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-tertiary/40 hover:bg-tertiary/80 cursor-pointer transition-all select-none">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-[#0C1A3A]/10 bg-[#FAF7F2] hover:bg-[#F3ECE1] cursor-pointer transition-all select-none">
                     <input
                       type="radio"
                       name="checkoutPaymentMethod"
@@ -318,15 +318,15 @@ export default function PaymentPage() {
                       className="accent-[#D4AF37] w-4 h-4 mt-0.5"
                     />
                     <div className="flex flex-col gap-1 text-left">
-                      <span className="font-semibold text-xs text-light uppercase tracking-wide">Pay through ICICI Secure Payment Gateway</span>
-                      <span className="text-[10px] text-Pinball/70">Secure online payment via ICICI Payment Gateway.</span>
+                      <span className="font-semibold text-xs text-[#0C1A3A] uppercase tracking-wide">Pay through ICICI Secure Payment Gateway</span>
+                      <span className="text-[10px] text-[#4B4B4B]/70">Secure online payment via ICICI Payment Gateway.</span>
                     </div>
                   </label>
                 )}
 
                 {/* Option 2: Cashfree */}
                 {activeGateways.includes("CASHFREE") && (
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-tertiary/40 hover:bg-tertiary/80 cursor-pointer transition-all select-none">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-[#0C1A3A]/10 bg-[#FAF7F2] hover:bg-[#F3ECE1] cursor-pointer transition-all select-none">
                     <input
                       type="radio"
                       name="checkoutPaymentMethod"
@@ -336,15 +336,15 @@ export default function PaymentPage() {
                       className="accent-[#D4AF37] w-4 h-4 mt-0.5"
                     />
                     <div className="flex flex-col gap-1 text-left">
-                      <span className="font-semibold text-xs text-light uppercase tracking-wide">Pay through Cashfree Secure Payment Gateway</span>
-                      <span className="text-[10px] text-Pinball/70">Secure online payment via Cashfree Payments.</span>
+                      <span className="font-semibold text-xs text-[#0C1A3A] uppercase tracking-wide">Pay through Cashfree Secure Payment Gateway</span>
+                      <span className="text-[10px] text-[#4B4B4B]/70">Secure online payment via Cashfree Payments.</span>
                     </div>
                   </label>
                 )}
 
                 {/* Option Instamojo */}
                 {activeGateways.includes("INSTAMOJO") && (
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-tertiary/40 hover:bg-tertiary/80 cursor-pointer transition-all select-none">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-[#0C1A3A]/10 bg-[#FAF7F2] hover:bg-[#F3ECE1] cursor-pointer transition-all select-none">
                     <input
                       type="radio"
                       name="checkoutPaymentMethod"
@@ -354,15 +354,15 @@ export default function PaymentPage() {
                       className="accent-[#D4AF37] w-4 h-4 mt-0.5"
                     />
                     <div className="flex flex-col gap-1 text-left">
-                      <span className="font-semibold text-xs text-light uppercase tracking-wide">Pay through Instamojo</span>
-                      <span className="text-[10px] text-Pinball/70">Secure online payment via Instamojo.</span>
+                      <span className="font-semibold text-xs text-[#0C1A3A] uppercase tracking-wide">Pay through Instamojo</span>
+                      <span className="text-[10px] text-[#4B4B4B]/70">Secure online payment via Instamojo.</span>
                     </div>
                   </label>
                 )}
 
                 {/* Option 3: Wallet */}
                 {!isGuest && (
-                  <label className="flex items-start gap-3 p-4 rounded-xl border border-white/5 bg-tertiary/40 hover:bg-tertiary/80 cursor-pointer transition-all select-none">
+                  <label className="flex items-start gap-3 p-4 rounded-xl border border-[#0C1A3A]/10 bg-[#FAF7F2] hover:bg-[#F3ECE1] cursor-pointer transition-all select-none">
                   <input
                     type="radio"
                     name="checkoutPaymentMethod"
@@ -373,10 +373,10 @@ export default function PaymentPage() {
                   />
                   <div className="flex flex-col gap-1 text-left w-full">
                     <div className="flex justify-between items-baseline w-full">
-                      <span className="font-semibold text-xs text-light uppercase tracking-wide">Pay using Wallet</span>
-                      <span className="text-[11px] font-mono text-[#D4AF37] font-bold">Balance: ₹{walletBalance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
+                      <span className="font-semibold text-xs text-[#0C1A3A] uppercase tracking-wide">Pay using Wallet</span>
+                      <span className="text-[11px] font-mono text-[#9C7A26] font-bold">Balance: ₹{walletBalance.toLocaleString("en-IN", { minimumFractionDigits: 2 })}</span>
                     </div>
-                    <span className="text-[10px] text-Pinball/70">Use your Wallet Balance to pay for this order.</span>
+                    <span className="text-[10px] text-[#4B4B4B]/70">Use your Wallet Balance to pay for this order.</span>
                   </div>
                 </label>
                 )}
@@ -407,7 +407,7 @@ export default function PaymentPage() {
             </button>
 
             {/* Redirection Notice */}
-            <p className="text-[12px] text-Pinball/60 text-center mt-4 leading-normal font-light">
+            <p className="text-[12px] text-[#4B4B4B]/70 text-center mt-4 leading-normal font-light">
               Secure Payments Powered by ICICI Bank. You will be redirected to the secure gateway to complete the transaction.
             </p>
           </div>
@@ -417,35 +417,35 @@ export default function PaymentPage() {
         {/* Insufficient Wallet Balance Modal — inline recharge */}
         {showWalletModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            <div className="bg-[#08142c] w-full max-w-md rounded-xl border border-[#D4AF37]/30 shadow-2xl overflow-hidden text-center transform transition-all">
+            <div className="bg-white w-full max-w-md rounded-xl border border-[#D4AF37]/30 shadow-2xl overflow-hidden text-center transform transition-all">
               <div className="p-8">
                 {/* Header */}
-                <h2 className="text-[#D4AF37] text-xl font-instrumentserif uppercase tracking-wider mb-1">Insufficient Wallet Balance</h2>
-                <p className="text-light/60 text-xs mb-5">Your wallet balance is insufficient to complete this purchase.</p>
+                <h2 className="text-[#9C7A26] text-xl font-instrumentserif uppercase tracking-wider mb-1">Insufficient Wallet Balance</h2>
+                <p className="text-[#4B4B4B]/70 text-xs mb-5">Your wallet balance is insufficient to complete this purchase.</p>
 
                 {/* Balance Summary */}
-                <div className="bg-white/5 rounded-lg p-4 space-y-3 mb-5 text-sm text-left">
+                <div className="bg-[#FAF7F2] rounded-lg p-4 space-y-3 mb-5 text-sm text-left">
                   <div className="flex justify-between">
-                    <span className="text-Pinball">Wallet Balance:</span>
-                    <span className="text-light font-mono font-bold">₹{walletBalance.toFixed(2)}</span>
+                    <span className="text-[#4B4B4B]">Wallet Balance:</span>
+                    <span className="text-[#0C1A3A] font-mono font-bold">₹{walletBalance.toFixed(2)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-Pinball">Order Total:</span>
-                    <span className="text-light font-mono font-bold">₹{grandTotal.toFixed(2)}</span>
+                    <span className="text-[#4B4B4B]">Order Total:</span>
+                    <span className="text-[#0C1A3A] font-mono font-bold">₹{grandTotal.toFixed(2)}</span>
                   </div>
-                  <div className="pt-3 border-t border-white/10 flex justify-between">
-                    <span className="text-[#D4AF37] font-semibold">Additional Amount Required:</span>
-                    <span className="text-[#D4AF37] font-mono font-bold">₹{(grandTotal - walletBalance).toFixed(2)}</span>
+                  <div className="pt-3 border-t border-[#0C1A3A]/15 flex justify-between">
+                    <span className="text-[#9C7A26] font-semibold">Additional Amount Required:</span>
+                    <span className="text-[#9C7A26] font-mono font-bold">₹{(grandTotal - walletBalance).toFixed(2)}</span>
                   </div>
                 </div>
 
                 {/* Inline Recharge Section */}
                 <div className="mb-5 text-left">
-                  <label className="block text-xs uppercase tracking-widest text-Pinball/70 font-semibold mb-2">
+                  <label className="block text-xs uppercase tracking-widest text-[#4B4B4B]/70 font-semibold mb-2">
                     Recharge Amount (₹)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#D4AF37] font-bold text-sm">₹</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-[#9C7A26] font-bold text-sm">₹</span>
                     <input
                       type="number"
                       min="1"
@@ -453,17 +453,17 @@ export default function PaymentPage() {
                       value={rechargeAmount}
                       onChange={e => setRechargeAmount(e.target.value)}
                       placeholder={`${(grandTotal - walletBalance).toFixed(2)}`}
-                      className="w-full bg-white/5 border border-white/10 focus:border-[#D4AF37]/60 outline-none rounded-md pl-8 pr-4 py-3 text-light font-mono text-sm placeholder-white/25 transition-colors"
+                      className="w-full bg-[#FAF7F2] border border-[#0C1A3A]/15 focus:border-[#D4AF37]/60 outline-none rounded-md pl-8 pr-4 py-3 text-[#0C1A3A] font-mono text-sm placeholder:text-[#4B4B4B]/50 transition-colors"
                     />
                   </div>
-                  <p className="text-[10px] text-Pinball/50 mt-1.5">You can recharge any amount. Min: ₹1 · Max: ₹50,000 per transaction.</p>
+                  <p className="text-[10px] text-[#4B4B4B]/70 mt-1.5">You can recharge any amount. Min: ₹1 · Max: ₹50,000 per transaction.</p>
                 </div>
 
                 {/* Actions */}
                 <div className="flex flex-col sm:flex-row gap-3">
                   <button
                     onClick={() => { setShowWalletModal(false); setRecharging(false); }}
-                    className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-semibold text-xs tracking-wider uppercase py-3 rounded-md transition-colors border border-red-500/20 cursor-pointer"
+                    className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-600 font-semibold text-xs tracking-wider uppercase py-3 rounded-md transition-colors border border-red-200 cursor-pointer"
                   >
                     Cancel
                   </button>

@@ -171,7 +171,7 @@ function ExperienceTheLinen({ previewConfig, previewMode = false }: ExperienceTh
               </div>
             </div>
             {activeConfig.title_line_1_enabled === 1 && (
-              <h2 className="font-instrumentserif mt-10 text-3xl md:text-5xl lg:text-7xl text-scroll-text tracking-wide leading-[1.15] text-balance transform scale-y-140">
+              <h2 className="font-instrumentserif mt-10 text-3xl md:text-5xl lg:text-7xl text-scroll-text tracking-wide leading-[1.15] text-balance">
                 {activeConfig.title_line_1}
                 {activeConfig.title_line_2_enabled === 1 && (
                   <>
@@ -181,7 +181,7 @@ function ExperienceTheLinen({ previewConfig, previewMode = false }: ExperienceTh
               </h2>
             )}
             {activeConfig.title_line_1_enabled !== 1 && activeConfig.title_line_2_enabled === 1 && (
-              <h2 className="font-instrumentserif mt-10 text-3xl md:text-5xl lg:text-7xl text-scroll-text tracking-wide leading-[1.15] text-balance transform scale-y-140">
+              <h2 className="font-instrumentserif mt-10 text-3xl md:text-5xl lg:text-7xl text-scroll-text tracking-wide leading-[1.15] text-balance">
                 {activeConfig.title_line_2}
               </h2>
             )}

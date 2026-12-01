@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
+import SectionHeading from '../../components/home/SectionHeading'
 
 interface ProductDescription {
   id: number;
@@ -63,8 +64,8 @@ function Description() {
 
   if (loading) {
     return (
-      <div className="bg-primary md:py-24 px-6 sm:px-12 lg:px-16 py-16 w-full flex flex-col items-center justify-center overflow-hidden font-sans text-light min-h-[400px]">
-        <div className="text-light/60 font-sans text-sm animate-pulse tracking-widest uppercase">
+      <div className="bg-white md:py-20 px-4 sm:px-8 lg:px-16 py-14 w-full flex flex-col items-center justify-center overflow-hidden font-sans text-[#0C1A3A] min-h-[400px]">
+        <div className="text-[#0C1A3A]/50 font-sans text-sm animate-pulse tracking-widest uppercase">
           Loading Descriptions...
         </div>
       </div>
@@ -87,13 +88,13 @@ function Description() {
   ].filter(Boolean).slice(0, 5);
 
   return (
-    <div className="bg-primary md:py-24 px-6 sm:px-12 lg:px-16 py-16 w-full flex flex-col items-center justify-center overflow-hidden font-sans text-light">
+    <div className="bg-white md:py-20 px-4 sm:px-8 lg:px-16 py-14 w-full flex flex-col items-center justify-center overflow-hidden font-sans text-[#0C1A3A]">
       <div className="w-full flex flex-col">
-        <h2 className="uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center">
+        <SectionHeading eyebrow="Product Details" title="Description" align="left" /><h2 className="sr-only">
           ( Description )
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-10 gap-6 w-full items-stretch my-6">
-          <div className="md:col-span-6 relative aspect-video md:aspect-auto md:h-80 rounded-xl overflow-hidden bg-light/5">
+          <div className="md:col-span-6 relative aspect-video md:aspect-auto md:h-80 rounded-xl overflow-hidden bg-[#EFE8DC]">
             {galleryImages[0] && (
               <Image
                 src={resolveImageUrl(galleryImages[0])}
@@ -105,19 +106,19 @@ function Description() {
               />
             )}
           </div>
-          <div className="md:col-span-4 bg-bg-light-blue rounded-xl overflow-hidden flex flex-col justify-between h-80">
+          <div className="md:col-span-4 bg-[#F8F4EC] border border-[#0C1A3A]/10 rounded-xl overflow-hidden flex flex-col justify-between h-80">
             {block1 && (
               <div className="p-6">
-                <h3 className="font-medium text-lg md:text-xl tracking-tight text-light mb-2">
+                <h3 className="font-semibold text-lg md:text-xl tracking-tight text-[#0C1A3A] mb-2">
                   {block1.title}
                 </h3>
-                <p className="text-sm text-Pinball leading-relaxed font-light">
+                <p className="text-sm text-[#4B4B4B] leading-relaxed">
                   {block1.text}
                 </p>
               </div>
             )}
             {galleryImages[1] && (
-              <div className="relative w-full h-35 mt-auto bg-light/5">
+              <div className="relative w-full h-35 mt-auto bg-[#EFE8DC]">
                 <Image
                   src={resolveImageUrl(galleryImages[1])}
                   alt={block1?.title || "Top Right Image"}
@@ -130,19 +131,19 @@ function Description() {
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full items-stretch">
-          <div className="bg-bg-light-blue rounded-xl overflow-hidden flex flex-col justify-between min-h-105">
+          <div className="bg-[#F8F4EC] border border-[#0C1A3A]/10 rounded-xl overflow-hidden flex flex-col justify-between min-h-105">
             {block2 && (
               <div className="p-6">
-                <h3 className="font-medium text-lg md:text-xl tracking-tight text-light mb-2">
+                <h3 className="font-semibold text-lg md:text-xl tracking-tight text-[#0C1A3A] mb-2">
                   {block2.title}
                 </h3>
-                <p className="text-sm text-Pinball leading-relaxed font-light">
+                <p className="text-sm text-[#4B4B4B] leading-relaxed">
                   {block2.text}
                 </p>
               </div>
             )}
             {galleryImages[2] && (
-              <div className="relative w-full h-65 mt-auto bg-light/5">
+              <div className="relative w-full h-65 mt-auto bg-[#EFE8DC]">
                 <Image
                   src={resolveImageUrl(galleryImages[2])}
                   alt={block2?.title || "Bottom Left Image"}
@@ -153,7 +154,7 @@ function Description() {
               </div>
             )}
           </div>
-          <div className="relative min-h-105 rounded-xl overflow-hidden bg-light/5">
+          <div className="relative min-h-105 rounded-xl overflow-hidden bg-[#EFE8DC]">
             {galleryImages[3] && (
               <Image
                 src={resolveImageUrl(galleryImages[3])}
@@ -164,19 +165,19 @@ function Description() {
               />
             )}
           </div>
-          <div className="bg-bg-light-blue rounded-xl overflow-hidden flex flex-col justify-between min-h-105">
+          <div className="bg-[#F8F4EC] border border-[#0C1A3A]/10 rounded-xl overflow-hidden flex flex-col justify-between min-h-105">
             {block3 && (
               <div className="p-6">
-                <h3 className="font-medium text-lg md:text-xl tracking-tight text-light mb-2">
+                <h3 className="font-semibold text-lg md:text-xl tracking-tight text-[#0C1A3A] mb-2">
                   {block3.title}
                 </h3>
-                <p className="text-sm text-Pinball leading-relaxed font-light">
+                <p className="text-sm text-[#4B4B4B] leading-relaxed">
                   {block3.text}
                 </p>
               </div>
             )}
             {galleryImages[4] && (
-              <div className="relative w-full h-65 mt-auto bg-light/5">
+              <div className="relative w-full h-65 mt-auto bg-[#EFE8DC]">
                 <Image
                   src={resolveImageUrl(galleryImages[4])}
                   alt={block3?.title || "Bottom Right Image"}
@@ -190,7 +191,7 @@ function Description() {
         </div>
         {finalDesc && (
           <div className="mt-12 w-full text-justify">
-            <p className="text-sm sm:text-base text-Pinball font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4B4B4B] leading-relaxed">
               {finalDesc.text}
             </p>
           </div>

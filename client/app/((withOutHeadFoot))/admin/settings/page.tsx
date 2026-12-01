@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CreditCard, ChevronRight } from "lucide-react";
+import { CreditCard, ChevronRight, MessageSquare } from "lucide-react";
 
 export default function AdminSettingsPage() {
   return (
@@ -29,6 +29,21 @@ export default function AdminSettingsPage() {
             <h2 className="text-lg font-bold tracking-wide text-white group-hover:text-[#D4AF37] transition-colors">Payment Gateway</h2>
             <p className="text-sm text-Pinball/70 mt-2 flex-grow">
               Configure active payment providers (ICICI / Cashfree / Instamojo) for the checkout flow.
+            </p>
+          </div>
+        </Link>
+
+        <Link href="/admin/settings/sms">
+          <div className="group bg-[#111A3A] border-2 border-white/5 hover:border-[#D4AF37]/50 rounded-xl p-6 transition-all duration-300 hover:shadow-[0_4px_20px_rgba(212,175,55,0.15)] hover:-translate-y-1 cursor-pointer flex flex-col h-full">
+            <div className="flex justify-between items-start mb-4">
+              <div className="p-3 rounded-lg bg-[#D4AF37]/10 text-[#D4AF37] group-hover:bg-[#D4AF37] group-hover:text-[#0A1128] transition-colors">
+                <MessageSquare className="w-6 h-6" />
+              </div>
+              <ChevronRight className="w-5 h-5 text-white/30 group-hover:text-[#D4AF37] transition-colors" />
+            </div>
+            <h2 className="text-lg font-bold tracking-wide text-white group-hover:text-[#D4AF37] transition-colors">SMS / botsyncwa</h2>
+            <p className="text-sm text-Pinball/70 mt-2 flex-grow">
+              Configure the botsyncwa API key, DLT template and sender for mobile OTP login.
             </p>
           </div>
         </Link>

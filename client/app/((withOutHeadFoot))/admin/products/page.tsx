@@ -21,6 +21,10 @@ export default function AdminProductsPage() {
   const [toggleTargetName, setToggleTargetName] = useState<string>("");
   const [toggleTargetStatus, setToggleTargetStatus] = useState<number>(1);
 
+  // Delete Confirmation Modal State
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
   const fetchProductsData = async () => {
     try {
       const res = await fetch(`${API_URL}/api/products`);
@@ -105,8 +109,47 @@ export default function AdminProductsPage() {
     router.push(`/admin/products/edit?id=${id}`);
   };
 
+  const handleDeleteProduct = (id: string) => {
+    const product = products.find((item) => String(item.pro_id) === id);
+    if (!product) return;
+    setDeleteTarget({ id, name: product.pro_name });
+  };
+
+  const executeDeleteProduct = async () => {
+    if (!deleteTarget) return;
+    const { id, name } = deleteTarget;
+    setIsDeleting(true);
+    try {
+      const res = await fetch(`${API_URL}/api/products/${id}`, { method: "DELETE" });
+      const resData = await res.json();
+
+      if (res.ok && resData.success) {
+        toast.success("Product deleted successfully");
+        fetchProductsData();
+
+        const act = getActivities();
+        setActivities([
+          {
+            id: `act-${Date.now()}`,
+            user: "Admin",
+            action: `Deleted product '${name}'`,
+            time: "Just now",
+          },
+          ...act,
+        ]);
+      } else {
+        toast.error(resData.error || "Failed to delete product.");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Failed to connect to backend server.");
+    } finally {
+      setIsDeleting(false);
+      setDeleteTarget(null);
+    }
+  };
+
   return (
-    <div className="flex flex-col h-auto sm:h-full overflow-visible sm:overflow-hidden animate-fade-in text-white w-full px-3.5 sm:px-6">
+    <div className="flex flex-col animate-fade-in text-white w-full px-3.5 sm:px-6">
       <div className="shrink-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#102554] p-4 sm:p-6 rounded-xl border border-[#081A42]/50 text-left mb-6">
         <div className="flex flex-col gap-1">
           <h2 className="font-instrumentserif text-2xl sm:text-3xl font-normal uppercase tracking-wider text-white">
@@ -127,7 +170,41 @@ export default function AdminProductsPage() {
         categories={categories}
         onToggleStatus={handleToggleStatus}
         onEdit={handleEditProduct}
+        onDelete={handleDeleteProduct}
       />
+
+      {/* Delete Confirmation Modal */}
+      {deleteTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm animate-fade-in px-4">
+          <div className="bg-[#102554] border border-[#D4AF37]/30 rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-6 text-center text-white">
+            <h3 className="font-instrumentserif text-2xl uppercase tracking-wider text-[#D4AF37]">
+              DELETE PRODUCT
+            </h3>
+            <p className="text-[15px] text-[#D3D3D3]/80 leading-relaxed">
+              Are you sure you want to delete the product "{deleteTarget.name}"?
+            </p>
+            <p className="text-[14px] text-[#D3D3D3]/60 leading-relaxed">
+              It will be removed from the catalog, the customer website, and all customer carts and wishlists. Existing orders will not be affected.
+            </p>
+            <div className="flex gap-3 justify-center pt-2">
+              <button
+                onClick={executeDeleteProduct}
+                disabled={isDeleting}
+                className="bg-red-500 hover:bg-red-600 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold px-6 py-2.5 rounded-full text-[14px] uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                {isDeleting ? "DELETING..." : "YES DELETE"}
+              </button>
+              <button
+                onClick={() => setDeleteTarget(null)}
+                disabled={isDeleting}
+                className="border border-[#102554] text-white hover:bg-white/5 disabled:opacity-60 font-semibold px-6 py-2.5 rounded-full text-[14px] uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                CANCEL
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Toggle Confirmation Modal */}
       {showConfirmModal && (

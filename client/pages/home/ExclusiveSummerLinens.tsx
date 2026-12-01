@@ -2,7 +2,9 @@
 import { useRouter } from "next/navigation";
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { ArrowUpRight, Heart, ShoppingCart, X } from 'lucide-react'
+import { ArrowRight, Heart, ShoppingCart, X } from 'lucide-react'
+import Link from 'next/link'
+import SectionHeading from '../../components/home/SectionHeading'
 import { useWishlist } from '../../context/wishlistContext'
 import { useCart } from '../../context/cartContext'
 import toast from 'react-hot-toast'
@@ -237,14 +239,10 @@ function ExclusiveSummerLinens({ previewConfig }: ExclusiveSummerProps = {}) {
 
     if (error) {
         return (
-            <section className='bg-tertiary px-6 sm:px-12 lg:px-16 py-16 md:py-24 w-full flex flex-col items-center overflow-hidden font-sans min-h-[300px] justify-center'>
-                <div className='max-w-7xl w-full flex flex-col items-center justify-center'>
-                    <h2 className='text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center mb-8'>
-                        {activeConfig.section_name}
-                    </h2>
-                    <div className="text-red-400 font-sans text-xs tracking-wider uppercase">
-                        Failed to load Exclusive Linens: {error}
-                    </div>
+            <section className='bg-[#EAF0F8] px-4 py-14 w-full flex flex-col items-center'>
+                <SectionHeading eyebrow="Best Sellers" title={activeConfig.section_name} />
+                <div className="mt-6 text-red-500 text-xs tracking-wider uppercase">
+                    Failed to load Exclusive Linens: {error}
                 </div>
             </section>
         );
@@ -256,93 +254,61 @@ function ExclusiveSummerLinens({ previewConfig }: ExclusiveSummerProps = {}) {
 
     return (
         <>
-            <section className='bg-tertiary px-6 sm:px-12 lg:px-16 py-16 md:py-24 w-full flex flex-col items-center overflow-hidden font-sans'>
-                <div className='max-w-7xl w-full flex flex-col'>
-
-                    <div className='w-full flex items-center justify-center mb-16 md:mb-20'>
-                        <h2 className='text-center uppercase font-instrumentserif text-2xl md:text-3xl lg:text-4xl text-light leading-[1.1] transform scale-y-150 origin-center'>
-                            {activeConfig.section_name}
-                        </h2>
+            <section className='bg-[#EAF0F8] px-4 sm:px-8 lg:px-16 py-14 md:py-20 w-full'>
+                <div className='max-w-7xl mx-auto'>
+                    <div className='flex flex-col sm:flex-row sm:items-end justify-between gap-5'>
+                        <SectionHeading eyebrow="Best Sellers" title={activeConfig.section_name} align="left" />
+                        <Link
+                            href="/shop"
+                            className='self-start sm:self-auto inline-flex items-center gap-2 rounded-full border border-[#0C1A3A]/20 bg-white px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0C1A3A] hover:bg-[#0C1A3A] hover:text-white transition-colors'
+                        >
+                            View All Products <ArrowRight size={14} />
+                        </Link>
                     </div>
 
-                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch w-full'>
-                        {products.map((item, idx) => {
-                            const isColSpan5 = idx === 0 || idx === 3;
-                            const isHeight95 = idx === 0 || idx === 1;
-
-                            const colSpanClass = isColSpan5 ? 'lg:col-span-5' : 'lg:col-span-7';
-                            const heightClass = isHeight95 ? 'lg:h-95' : 'lg:h-[380px]';
-                            const imageSizes = isColSpan5
-                                ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 41vw"
-                                : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 58vw";
-
-                            return (
-                                <div
-                                    key={item.pro_id}
-                                    onClick={() => { router.push(`/productdetailviewpage?id=${item.pro_id}`) }}
-                                    className={`col-span-1 ${colSpanClass} bg-primary rounded-md overflow-hidden flex flex-col justify-between group cursor-pointer shadow-xs`}
-                                >
-                                    <div className='py-4 px-5 md:p-8 flex flex-col justify-between w-full bg-primary relative z-10 grow'>
-                                        <div className='flex justify-between items-start gap-3 md:gap-4 w-full'>
-                                            <div className='max-w-[80%]'>
-                                                <h3 title={item.pro_name} className='text-[19px] md:text-2xl font-semibold text-light tracking-wide line-clamp-2 md:line-clamp-none'>
-                                                    {item.pro_name}
-                                                </h3>
-                                                <p className='mt-1 md:mt-2 text-Pinball text-[17px] md:text-lg font-light leading-[1.4] md:leading-relaxed max-w-62.5'>
-                                                    {item.cover_description || (item.descriptions && item.descriptions[0]?.text) || ""}
-                                                </p>
-                                            </div>
-                                            <button type='button' className='text-light hover:text-black transition-all duration-300 p-1 bg-transparent max-lg:opacity-100 lg:opacity-0 lg:-translate-y-1 group-hover:lg:opacity-100 group-hover:lg:translate-y-0'>
-                                                <ArrowUpRight className='w-4 h-4 md:w-5 md:h-5 stroke-[1.5]' />
-                                            </button>
-                                        </div>
-                                        <div className='mt-4 md:mt-6 flex justify-between items-center w-full'>
-                                            <span className='text-[19px] md:text-2xl font-bold text-brown'>
-                                                Rs. {item.price}/-
-                                            </span>
-                                            <div className='flex gap-1.5 md:gap-2 max-lg:opacity-100 lg:opacity-0 lg:translate-y-2 group-hover:lg:opacity-100 group-hover:lg:translate-y-0 transition-all duration-300'>
-                                                <button
-                                                    type='button'
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        toggleWishlist(item.pro_id);
-                                                    }}
-                                                    className={`p-2 border rounded-md transition-colors bg-transparent ${isWishlisted(item.pro_id)
-                                                        ? 'border-red-500 text-red-500'
-                                                        : 'border-light text-light hover:bg-white hover:text-black'
-                                                        }`}
-                                                >
-                                                    <Heart
-                                                        className='w-4 h-4 stroke-[1.5]'
-                                                        fill={isWishlisted(item.pro_id) ? "currentColor" : "none"}
-                                                    />
-                                                </button>
-                                                <button
-                                                    type='button'
-                                                    onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        handleAddToCartClick(item);
-                                                    }}
-                                                    className='p-2 border border-light rounded-md text-light hover:bg-white hover:text-black transition-colors bg-transparent'
-                                                >
-                                                    <ShoppingCart className='w-4 h-4 stroke-[1.5]' />
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className={`relative w-full aspect-4/3 lg:aspect-auto ${heightClass} overflow-hidden mt-auto shrink-0`}>
-                                        <Image
-                                            src={resolveImageUrl(item.pro_img)}
-                                            fill
-                                            sizes={imageSizes}
-                                            alt={item.pro_name}
-                                            className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-102'
-                                            unoptimized
-                                        />
+                    <div className='mt-8 md:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5'>
+                        {products.map((item) => (
+                            <div
+                                key={item.pro_id}
+                                onClick={() => { router.push(`/productdetailviewpage?id=${item.pro_id}`) }}
+                                className='group flex flex-col bg-white rounded-xl overflow-hidden cursor-pointer border border-[#0C1A3A]/5 hover:shadow-[0_18px_40px_-18px_rgba(12,26,58,0.35)] transition-shadow duration-300'
+                            >
+                                <div className='relative w-full aspect-square overflow-hidden bg-[#EFE8DC]'>
+                                    <Image
+                                        src={resolveImageUrl(item.pro_img)}
+                                        fill
+                                        sizes="(max-width: 1024px) 50vw, 25vw"
+                                        alt={item.pro_name}
+                                        className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
+                                        unoptimized
+                                    />
+                                    <button
+                                        type='button'
+                                        onClick={(e) => { e.stopPropagation(); toggleWishlist(item.pro_id); }}
+                                        className={`absolute top-2.5 right-2.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center shadow-sm transition-colors cursor-pointer ${isWishlisted(item.pro_id) ? 'bg-white text-red-500' : 'bg-white/90 text-[#0C1A3A] hover:bg-white'}`}
+                                        aria-label="Save to Wishlist"
+                                    >
+                                        <Heart className='w-4 h-4' fill={isWishlisted(item.pro_id) ? "currentColor" : "none"} />
+                                    </button>
+                                </div>
+                                <div className='p-3 sm:p-4 flex flex-col flex-1'>
+                                    <h3 title={item.pro_name} className='text-sm sm:text-base font-semibold text-[#0C1A3A] leading-snug line-clamp-2'>
+                                        {item.pro_name}
+                                    </h3>
+                                    <div className='mt-auto pt-3 flex items-center justify-between gap-2'>
+                                        <span className='text-base sm:text-lg font-bold text-[#0C1A3A]'>&#8377;{item.price}</span>
+                                        <button
+                                            type='button'
+                                            onClick={(e) => { e.stopPropagation(); handleAddToCartClick(item); }}
+                                            className='inline-flex items-center gap-1.5 rounded-full bg-[#0C1A3A] text-white px-3 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider hover:bg-[#B8902F] transition-colors cursor-pointer'
+                                            aria-label="Add to Cart"
+                                        >
+                                            <ShoppingCart className='w-3.5 h-3.5' /> <span className='hidden sm:inline'>Add</span>
+                                        </button>
                                     </div>
                                 </div>
-                            );
-                        })}
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

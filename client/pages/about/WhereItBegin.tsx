@@ -54,7 +54,7 @@ function WhereItBegin({ previewConfig }: WhereItBeginProps) {
   }, [previewConfig]);
 
   if (loading) {
-    return <div className="py-10 md:py-24 min-h-[50vh] bg-primary flex items-center justify-center"></div>;
+    return <div className="py-10 md:py-24 min-h-[50vh] bg-[#EAF0F8] flex items-center justify-center"></div>;
   }
 
   const activeConfig = previewConfig || cmsConfig;
@@ -71,24 +71,24 @@ function WhereItBegin({ previewConfig }: WhereItBeginProps) {
   };
 
   return (
-    <div className="flex flex-col md:flex-row w-full h-auto bg-primary md:items-stretch">
+    <div className="flex flex-col md:flex-row w-full h-auto bg-[#EAF0F8] md:items-stretch">
       <div className="w-full md:w-1/2 px-6 sm:px-12 lg:pl-16 lg:pr-12 py-10 md:py-24 flex flex-col justify-center gap-4 lg:gap-6">
         {activeConfig.heading_enabled === 1 && activeConfig.heading && (
-          <h2 className="uppercase font-instrumentserif text-3xl md:text-4xl lg:text-5xl text-light leading-[1.1] transform scale-y-150 origin-center">
+          <h2 className="flex items-center gap-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.25em] text-[#B8902F] before:content-[''] before:h-px before:w-10 before:bg-[#B8902F]/50">
             {activeConfig.heading}
           </h2>
         )}
         {activeConfig.title_enabled === 1 && activeConfig.title && (
-          <span className="font-instrumentserif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-light leading-[1.15] tracking-tight font-normal transform scale-y-130 origin-left my-2 md:my-1 text-balance">
+          <span className="font-instrumentserif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl text-[#0C1A3A] leading-[1.1] tracking-tight font-normal mt-4 text-balance">
             {activeConfig.title}
           </span>
         )}
         {activeConfig.quote_enabled === 1 && activeConfig.quote && (
-          <p className="font-square-peg italic text-3xl sm:text-4xl md:text-4xl lg:text-6xl text-brown leading-tight ">
+          <p className="font-square-peg italic text-3xl sm:text-4xl md:text-4xl lg:text-6xl text-[#B8902F] leading-tight ">
             {activeConfig.quote}
           </p>
         )}
-        <div className="flex flex-col gap-5 mt-3 text-base sm:text-lg lg:text-xl text-Pinball leading-relaxed font-light">
+        <div className="flex flex-col gap-5 mt-3 text-base sm:text-lg lg:text-xl text-[#4B4B4B] leading-relaxed font-light">
           {activeConfig.paragraph_1_enabled === 1 && activeConfig.paragraph_1 && (
             <p className="whitespace-pre-wrap">{activeConfig.paragraph_1}</p>
           )}

@@ -2,6 +2,9 @@
 
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight, Quote } from 'lucide-react'
+import SectionHeading from '../../components/home/SectionHeading'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -44,55 +47,50 @@ function WhoWeAre({ previewConfig }: WhoWeAreProps = {}) {
         return null;
     }
 
+    const showStory = activeConfig.content_1_enabled === 1;
+    const showFounder = activeConfig.content_2_enabled === 1;
+
     return (
-        <section className='bg-tertiary px-6 sm:px-12 lg:px-16 py-12 md:py-20 lg:py-24 w-full flex flex-col items-center justify-center overflow-hidden'>
-            <div className='max-w-5xl w-full flex flex-col items-center'>
-                <h2 className='text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-light leading-[1.1] transform scale-y-150 origin-center'>
-                    {activeConfig.section_name}
-                </h2>
-
-                <div className='relative mt-20 bg-primary w-full max-w-4xl rounded-xl p-8 sm:p-12 md:p-16 flex flex-col items-center justify-center text-center shadow-sm'>
-                    <p className='text-Pinball text-sm sm:text-base md:text-lg lg:text-xl font-normal leading-relaxed tracking-wide max-w-3xl pb-6 md:pb-8 select-none'>
-                        {activeConfig.content_1_enabled === 1 && (
-                            <>
-                                {activeConfig.content_1}
-                                {activeConfig.content_2_enabled === 1 && <br />}
-                            </>
-                        )}
-                        {activeConfig.content_2_enabled === 1 && (
-                            <>{activeConfig.content_2}</>
-                        )}
-                    </p>
-
-                    {/* Absolutely anchored bottom badge overlapping the card border */}
-                    <div
-                        className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 z-20 w-16 h-16 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full border-[5px] border-[#8A6500] flex items-center justify-center overflow-hidden transition-all duration-300 hover:scale-105 cursor-pointer"
-                        style={{
-                            background: "linear-gradient(135deg, #8B5E00 0%, #C89B2B 25%, #F7E08A 50%, #C89B2B 75%, #8B5E00 100%)",
-                            boxShadow: "0 10px 25px -5px rgba(200, 155, 43, 0.4), 0 8px 10px -6px rgba(200, 155, 43, 0.4)"
-                        }}
-                        onMouseEnter={(e) => {
-                            e.currentTarget.style.boxShadow = "0 0 35px 5px rgba(247, 224, 138, 0.65), 0 10px 25px -5px rgba(200, 155, 43, 0.5)";
-                        }}
-                        onMouseLeave={(e) => {
-                            e.currentTarget.style.boxShadow = "0 10px 25px -5px rgba(200, 155, 43, 0.4), 0 8px 10px -6px rgba(200, 155, 43, 0.4)";
-                        }}
+        <section className='w-full bg-[#F8F4EC] px-4 sm:px-8 lg:px-16 py-14 md:py-20'>
+            <div className={`max-w-7xl mx-auto grid grid-cols-1 ${showFounder ? 'lg:grid-cols-2' : ''} gap-10 lg:gap-16 items-center`}>
+                <div>
+                    <SectionHeading eyebrow="Our Promise" title={activeConfig.section_name} align="left" />
+                    {showStory && (
+                        <p className='mt-6 text-base sm:text-lg text-[#4B4B4B] leading-relaxed max-w-xl'>
+                            {activeConfig.content_1}
+                        </p>
+                    )}
+                    <Link
+                        href="/about"
+                        className='mt-8 inline-flex items-center gap-2 rounded-full bg-[#0C1A3A] px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white transition-all duration-300 hover:bg-[#1A2E5A] hover:gap-3'
                     >
-                        {/* Inner Circular Ring */}
-                        <div className="absolute inset-1 rounded-full border border-white/25 z-0" />
+                        Our Story <ArrowRight size={16} />
+                    </Link>
+                </div>
 
-                        <div className="relative w-[84%] h-[84%] z-10 flex items-center justify-center">
+                {showFounder && (
+                    <div className='relative bg-white rounded-2xl p-7 sm:p-10 border border-[#B8902F]/20 shadow-[0_20px_50px_-25px_rgba(12,26,58,0.35)]'>
+                        <div className='absolute -top-5 left-7 sm:left-10 w-10 h-10 rounded-full bg-[#0C1A3A] text-[#D4AF37] flex items-center justify-center'>
+                            <Quote className='w-4 h-4' fill="currentColor" />
+                        </div>
+                        <p className='font-instrumentserif italic text-xl sm:text-2xl text-[#0C1A3A] leading-snug'>
+                            {activeConfig.content_2}
+                        </p>
+                        <div className='mt-7 pt-6 border-t border-[#0C1A3A]/10 flex items-center gap-4'>
                             <Image
                                 src="/images/FL New Logo Final.png"
-                                alt="VL Global Premium Gold Seal Certification Badge"
-                                width={160}
-                                height={160}
-                                priority
-                                className="w-full h-full object-contain select-none pointer-events-none"
+                                alt="Fabric Luxure"
+                                width={64}
+                                height={64}
+                                className='w-14 h-14 object-contain'
                             />
+                            <div>
+                                <p className='text-sm font-semibold text-[#0C1A3A]'>Fabric Luxure</p>
+                                <p className='text-xs uppercase tracking-wider text-[#B8902F]'>A VL Global Company</p>
+                            </div>
                         </div>
                     </div>
-                </div>
+                )}
             </div>
         </section>
     )

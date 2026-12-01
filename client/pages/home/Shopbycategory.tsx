@@ -1,9 +1,9 @@
 "use client";
-import { useRouter } from "next/navigation";
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Plus, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import SectionHeading from '../../components/home/SectionHeading'
 
 interface Category {
     cat_id: number;
@@ -14,23 +14,11 @@ interface Category {
     product_type_name: string;
 }
 
-interface Product {
-    pro_id: number;
-    cat_id: number;
-    pro_name: string;
-    price: number;
-    pro_img: string;
-    cover_description?: string;
-    is_top_pics: number | boolean;
-    is_exclusive: number | boolean;
-    category_name: string;
-    product_type_name: string;
-}
-
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const MAX_CATEGORIES = 4; // one row; "View All" opens the shop for the selected type
 
 const resolveImageUrl = (img: string) => {
-    
+
     if (!img) return "/images/home/cat-01.webp";
     if (img.startsWith("/uploads")) {
         const baseUrl = process.env.NEXT_PUBLIC_API_URL || (typeof window !== "undefined" ? `http://${window.location.hostname}:5000` : "http://localhost:5000");
@@ -39,78 +27,35 @@ const resolveImageUrl = (img: string) => {
     return img;
 };
 
-// Check if category type name matches tab name (e.g. Shirt matches Shirts, Towel matches Towels)
-const isMatchingType = (catTypeName: string, activeTab: string) => {
-    if (!catTypeName || !activeTab) return false;
-    const catLower = catTypeName.toLowerCase();
-    const tabLower = activeTab.toLowerCase();
-    return catLower.startsWith(tabLower.slice(0, -1)) || catLower === tabLower;
-};
-
 interface ShopbycategoryProps {
     previewConfig?: { section_name: string; is_enabled: number };
 }
 
 function Shopbycategory({ previewConfig }: ShopbycategoryProps = {}) {
-    const router = useRouter();
     const [productTypes, setProductTypes] = useState<any[]>([]);
     const [activeTypeId, setActiveTypeId] = useState<number | null>(null);
-    const [page, setPage] = useState<number>(0);
-    const [itemsPerPage, setItemsPerPage] = useState<number>(4);
-    const [activeCategory, setActiveCategory] = useState<string>("");
-    const [typePage, setTypePage] = useState<number>(0);
-    const [typesPerPage, setTypesPerPage] = useState<number>(100);
-
     const [categories, setCategories] = useState<Category[]>([]);
-    const [products, setProducts] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
     const [cmsConfig, setCmsConfig] = useState({ section_name: "SHOP BY CATEGORY", is_enabled: 1 });
 
     useEffect(() => {
-        const updateItemsPerPage = () => {
-            setItemsPerPage(window.innerWidth < 768 ? 2 : 4);
-            setTypesPerPage(window.innerWidth < 768 ? 2 : 100);
-            setPage(0);
-            setTypePage(0);
-        };
-        updateItemsPerPage();
-        window.addEventListener('resize', updateItemsPerPage);
-        return () => window.removeEventListener('resize', updateItemsPerPage);
-    }, []);
-
-    useEffect(() => {
-        const fetchCategoriesAndProducts = async () => {
+        const fetchTypesAndCategories = async () => {
             try {
-                const typeRes = await fetch(`${API_URL}/api/product-types`);
-                const typeData = await typeRes.json();
+                const [typeRes, catRes] = await Promise.all([
+                    fetch(`${API_URL}/api/product-types`),
+                    fetch(`${API_URL}/api/product-categories`),
+                ]);
+                const [typeData, catData] = await Promise.all([typeRes.json(), catRes.json()]);
 
-                const catRes = await fetch(`${API_URL}/api/product-categories`);
-                const catData = await catRes.json();
-
-                const prodRes = await fetch(`${API_URL}/api/products`);
-                const prodData = await prodRes.json();
-
-                if (typeRes.ok && typeData.success && catRes.ok && catData.success && prodRes.ok && prodData.success) {
-                    const fetchedTypes = (typeData.data || []).filter((t: any) => t.is_active !== 0);
-                    setProductTypes(fetchedTypes);
-
-                    const fetchedCats = (catData.data || []).filter((c: any) => c.is_active !== 0);
+                if (typeRes.ok && typeData.success && catRes.ok && catData.success) {
+                    const fetchedCats: Category[] = (catData.data || []).filter((c: any) => c.is_active !== 0);
+                    // Only offer product types that actually have categories to show
+                    const fetchedTypes = (typeData.data || []).filter(
+                        (t: any) => t.is_active !== 0 && fetchedCats.some(c => c.pro_type_id === t.pro_type_id)
+                    );
                     setCategories(fetchedCats);
-
-                    const fetchedProducts = (prodData.data || []).filter((p: any) => p.is_active !== 0);
-                    setProducts(fetchedProducts);
-
-                    // Select the first product type initially
-                    if (fetchedTypes.length > 0) {
-                        const firstType = fetchedTypes[0];
-                        setActiveTypeId(firstType.pro_type_id);
-
-                        // Select the first category belonging to that product type
-                        const firstTypeCats = fetchedCats.filter((c: Category) => c.pro_type_id === firstType.pro_type_id);
-                        if (firstTypeCats.length > 0) {
-                            setActiveCategory(firstTypeCats[0].category_name);
-                        }
-                    }
+                    setProductTypes(fetchedTypes);
+                    if (fetchedTypes.length > 0) setActiveTypeId(fetchedTypes[0].pro_type_id);
                 }
             } catch (err) {
                 console.error("Failed to load Shop by Category backend data:", err);
@@ -134,225 +79,97 @@ function Shopbycategory({ previewConfig }: ShopbycategoryProps = {}) {
             }
         };
 
-        fetchCategoriesAndProducts();
+        fetchTypesAndCategories();
         fetchCMSConfig();
     }, [previewConfig]);
 
     const activeConfig = previewConfig || cmsConfig;
 
-    // Switch categories when tab type switches
-    useEffect(() => {
-        if (!loading && categories.length > 0 && activeTypeId !== null) {
-            const filtered = categories.filter(c => c.pro_type_id === activeTypeId);
-            if (filtered.length > 0) {
-                if (!filtered.some(c => c.category_name === activeCategory)) {
-                    setActiveCategory(filtered[0].category_name);
-                    setPage(0);
-                }
-            } else {
-                setActiveCategory("");
-                setPage(0);
-            }
-        }
-    }, [activeTypeId, categories, loading]);
-
-    const currentCategories = categories.filter(c => c.pro_type_id === activeTypeId);
-    const visibleCategories = currentCategories.slice(page * itemsPerPage, (page + 1) * itemsPerPage);
-
-    const currentCategory = categories.find(c => c.category_name === activeCategory);
-    const matchingProduct = currentCategory
-        ? products.find(p => p.cat_id === currentCategory.cat_id)
-        : null;
-
-    const itemLink = matchingProduct
-        ? `/productdetailviewpage?id=${matchingProduct.pro_id}`
-        : `/shop`;
-
-
-    if (categories.length === 0) {
-        return null; // Gracefully hide the section if no categories exist
-    }
-
     if (activeConfig.is_enabled === 0 && !previewConfig) {
         return null; // Hide if disabled and not in preview mode
     }
 
+    if (!loading && categories.length === 0) {
+        return null; // Gracefully hide the section if no categories exist
+    }
+
+    const currentCategories = categories.filter(c => c.pro_type_id === activeTypeId);
+
     return (
-        <div className='bg-light px-6 sm:px-12 lg:px-16 pt-6 pb-12 md:pt-8 md:pb-16 w-full flex flex-col justify-center overflow-hidden'>
-            <div className='mx-auto w-full'>
-                <h2 className='text-center uppercase font-instrumentserif text-lg md:text-2xl lg:text-2xl text-scroll-text leading-[1.1] transform scale-y-150 origin-center'>
-                    {activeConfig.section_name}
-                </h2>
-
-                {/* Product Type Selector */}
-                <div className='flex justify-center items-center gap-2 sm:gap-4 mt-8'>
-                    {/* Previous Button - Mobile Only */}
-                    <div className="md:hidden">
-                        <button
-                            type="button"
-                            disabled={typePage === 0}
-                            onClick={() => setTypePage(typePage - 1)}
-                            className="p-1 text-scroll-text hover:bg-charcoal/10 rounded-full disabled:opacity-20 disabled:pointer-events-none transition-all cursor-pointer flex items-center justify-center shrink-0"
-                            aria-label="Previous Product Types"
-                        >
-                            <ChevronLeft className="w-5 h-5" />
-                        </button>
-                    </div>
-
-                    {productTypes.slice(typePage * typesPerPage, (typePage + 1) * typesPerPage).map((typeObj) => {
-                        const isActive = activeTypeId === typeObj.pro_type_id;
-                        return (
-                            <button
-                                key={typeObj.pro_type_id}
-                                type="button"
-                                onClick={() => {
-                                    setActiveTypeId(typeObj.pro_type_id);
-                                    setPage(0);
-                                    const cats = categories.filter(c => c.pro_type_id === typeObj.pro_type_id);
-                                    if (cats.length > 0) {
-                                        setActiveCategory(cats[0].category_name);
-                                    }
-                                }}
-                                className={`px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer select-none border shadow-sm hover:-translate-y-[1px] shrink-0
-                                    ${isActive
-                                        ? 'bg-[#0C1A3F] text-[#F8F4EC] border-[#E6C068]'
-                                        : 'bg-[#F8F4EC] text-[#0C1A3F] border-gray-300 hover:bg-[#E6C068] hover:text-[#0C1A3F] hover:border-[#E6C068]'
-                                    }`}
-                            >
-                                {typeObj.product_type}
-                            </button>
-                        );
-                    })}
-
-                    {/* Next Button - Mobile Only */}
-                    <div className="md:hidden">
-                        <button
-                            type="button"
-                            disabled={(typePage + 1) * typesPerPage >= productTypes.length}
-                            onClick={() => setTypePage(typePage + 1)}
-                            className="p-1 text-scroll-text hover:bg-charcoal/10 rounded-full disabled:opacity-20 disabled:pointer-events-none transition-all cursor-pointer flex items-center justify-center shrink-0"
-                            aria-label="Next Product Types"
-                        >
-                            <ChevronRight className="w-5 h-5" />
-                        </button>
-                    </div>
+        <section className='bg-[#F8F4EC] px-4 sm:px-8 lg:px-16 py-14 md:py-20 w-full'>
+            <div className='max-w-7xl mx-auto'>
+                <div className='flex items-end justify-between gap-4'>
+                    <SectionHeading eyebrow="Find Your Fit" title={activeConfig.section_name} align="left" />
+                    <Link
+                        href={activeTypeId !== null ? `/shop?productType=${activeTypeId}` : '/shop'}
+                        className='shrink-0 inline-flex items-center gap-2 rounded-full border border-[#0C1A3A]/20 bg-white px-4 sm:px-6 py-2 sm:py-2.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#0C1A3A] hover:bg-[#0C1A3A] hover:text-white transition-colors'
+                    >
+                        View All <ArrowRight size={14} />
+                    </Link>
                 </div>
 
-                <div className='relative border border-bg-grey p-4 sm:p-8 mt-16 lg:mt-20'>
-                    {/* Category Tabs Wrapper with Navigation Arrows */}
-                    <div className='absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-bg-grey rounded-full p-1.5 w-[92%] sm:w-4/5 md:w-2/3 flex items-center gap-2 shadow-sm border border-[#E0D9CF]/60 px-3 z-20'>
-                        {/* Previous Button */}
-                        <button
-                            type="button"
-                            disabled={page === 0}
-                            onClick={() => {
-                                const prevPage = page - 1;
-                                setPage(prevPage);
-                                const cats = currentCategories.slice(prevPage * itemsPerPage, (prevPage + 1) * itemsPerPage);
-                                if (cats.length > 0) {
-                                    setActiveCategory(cats[0].category_name);
-                                }
-                            }}
-                            className="p-1.5 text-scroll-text hover:bg-charcoal/5 rounded-full disabled:opacity-20 disabled:pointer-events-none transition-all cursor-pointer flex items-center justify-center shrink-0"
-                            aria-label="Previous Category Page"
-                        >
-                            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </button>
-
-                        {/* Visible Category Tabs */}
-                        <div className="flex-1 flex gap-2">
-                            {visibleCategories.map((cat) => {
-                                const isActive = activeCategory === cat.category_name;
-                                return (
-                                    <div
-                                        key={cat.cat_id}
-                                        onClick={() => setActiveCategory(cat.category_name)}
-                                        className={`relative flex-1 rounded-full py-2 text-center text-[8px] sm:text-sm uppercase font-medium tracking-wider cursor-pointer transition-all duration-300 select-none truncate px-1 group
-                                            ${isActive ? 'bg-gradient-to-r from-[#D4AF37] to-[#E6C068] text-[#0C1A3F] shadow-sm' : 'bg-transparent text-gray-500 hover:text-[#D4AF37]'}`}
-                                    >
-                                        <span className="relative z-10">{cat.category_name}</span>
-                                        {!isActive && <span className="absolute bottom-1.5 left-1/2 w-0 h-[1.5px] bg-[#D4AF37] transition-all duration-300 ease-in-out group-hover:w-[40%] group-hover:left-[30%]"></span>}
-                                    </div>
-                                );
-                            })}
-                        </div>
-
-                        {/* Next Button */}
-                        <button
-                            type="button"
-                            disabled={(page + 1) * itemsPerPage >= currentCategories.length}
-                            onClick={() => {
-                                const nextPage = page + 1;
-                                setPage(nextPage);
-                                const cats = currentCategories.slice(nextPage * itemsPerPage, (nextPage + 1) * itemsPerPage);
-                                if (cats.length > 0) {
-                                    setActiveCategory(cats[0].category_name);
-                                }
-                            }}
-                            className="p-1.5 text-scroll-text hover:bg-charcoal/5 rounded-full disabled:opacity-20 disabled:pointer-events-none transition-all cursor-pointer flex items-center justify-center shrink-0"
-                            aria-label="Next Category Page"
-                        >
-                            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </button>
-                    </div>
-
-                    <div className='w-full mt-4'>
-                        {currentCategory ? (
-                            <>
-                                <div
-                                    onClick={() => { router.push(itemLink) }}
-                                    className='relative w-full aspect-video min-h-87.5 sm:min-h-112.5 md:min-h-125 rounded-xl overflow-hidden shadow-sm cursor-pointer'
+                {/* Product type pills */}
+                {productTypes.length > 1 && (
+                    <div className='mt-8 -mx-4 px-4 lg:mx-0 lg:px-0 flex gap-2 sm:gap-3 overflow-x-auto no-scrollbar'>
+                        {productTypes.map((typeObj) => {
+                            const isActive = activeTypeId === typeObj.pro_type_id;
+                            return (
+                                <button
+                                    key={typeObj.pro_type_id}
+                                    type="button"
+                                    onClick={() => setActiveTypeId(typeObj.pro_type_id)}
+                                    className={`shrink-0 px-5 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer border
+                                        ${isActive
+                                            ? 'bg-[#0C1A3A] text-white border-[#0C1A3A] shadow-md'
+                                            : 'bg-white text-[#0C1A3A] border-[#0C1A3A]/10 hover:border-[#B8902F]/50'
+                                        }`}
                                 >
+                                    {typeObj.product_type}
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
+
+                {/* Single row: first 4 categories on desktop, swipe row on smaller screens */}
+                <div className='mt-8 md:mt-10 -mx-4 px-4 lg:mx-0 lg:px-0 flex lg:grid lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar'>
+                    {loading
+                        ? Array.from({ length: 4 }).map((_, i) => (
+                            <div key={i} className='shrink-0 w-[68%] sm:w-[40%] lg:w-auto aspect-[4/3] rounded-2xl bg-white animate-pulse' />
+                        ))
+                        : currentCategories.slice(0, MAX_CATEGORIES).map((cat) => (
+                            <Link
+                                key={cat.cat_id}
+                                href={`/shop?category=${cat.cat_id}`}
+                                className='group shrink-0 w-[68%] sm:w-[40%] lg:w-auto snap-start flex flex-col rounded-2xl overflow-hidden bg-white border border-[#0C1A3A]/8 hover:shadow-[0_18px_40px_-18px_rgba(12,26,58,0.35)] hover:-translate-y-1 transition-all duration-300'
+                            >
+                                <div className='relative w-full aspect-[4/3] overflow-hidden'>
                                     <Image
-                                        src={resolveImageUrl(currentCategory.category_img)}
-                                        alt={currentCategory.category_name}
+                                        src={resolveImageUrl(cat.category_img)}
+                                        alt={cat.category_name}
                                         fill
-                                        priority
-                                        className='object-cover object-center'
+                                        sizes="(max-width: 640px) 72vw, (max-width: 1024px) 50vw, 25vw"
+                                        className='object-cover transition-transform duration-700 ease-out group-hover:scale-105'
                                         unoptimized
                                     />
-                                    <div className='absolute top-[45%] left-1/2 -translate-x-1/2 w-[88%] max-w-85 sm:max-w-105 sm:left-auto sm:right-[2%] sm:translate-x-0 sm:w-auto flex items-center z-10' onClick={(e) => e.stopPropagation()}>
-                                        <div className='absolute -top-5 -left-11 bg-bg-blue text-light p-2.5 sm:p-3.5 rounded-full shadow-md cursor-pointer hover:scale-105 transition-transform z-20 translate-x-1/2 -translate-y-1 shrink-0'
-                                            onClick={() => { router.push(itemLink) }}>
-                                            <Plus size={18} strokeWidth={2.5} />
-                                        </div>
-                                        <div className='bg-primary py-3 px-4 sm:p-7 pl-6 sm:pl-14 rounded-lg shadow-xl border border-charcoal/5 flex flex-col justify-center min-h-[75px] sm:min-h-[130px]'>
-                                            <p className="text-[13px] sm:text-base lg:text-[17px] text-Pinball font-normal leading-[1.4] sm:leading-[1.7] text-left">
-                                                {currentCategory.category_desc}
-                                            </p>
-                                        </div>
-                                    </div>
+                                    <span className='absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-[#0C1A3A] flex items-center justify-center opacity-0 -translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300'>
+                                        <ArrowUpRight className='w-4 h-4' />
+                                    </span>
                                 </div>
-
-                                <div className='flex flex-row justify-between items-center gap-6 mt-6 px-1 w-full'>
-                                    <div className='min-w-0 text-left'>
-                                        <h3
-                                            onClick={() => { router.push(itemLink) }}
-                                            className='text-base sm:text-[26px] lg:text-[28px] text-tertiary tracking-tight leading-none font-semibold cursor-pointer hover:underline'
-                                        >
-                                            {currentCategory.category_name}
-                                        </h3>
-                                    </div>
-                                    <div className='shrink-0'>
-                                        <Link
-                                            href={itemLink}
-                                            className='flex items-center gap-1.5 text-xs sm:text-sm font-medium uppercase tracking-wider text-bg-blue hover:opacity-80 transition-opacity pb-1'
-                                        >
-                                            <span>View Product</span>
-                                            <ArrowUpRight size={16} strokeWidth={2} />
-                                        </Link>
-                                    </div>
+                                <div className='p-3.5 sm:p-4 flex flex-col flex-1'>
+                                    <h3 className='font-instrumentserif text-2xl text-[#0C1A3A] leading-tight'>{cat.category_name}</h3>
+                                    {cat.category_desc && (
+                                        <p className='mt-1 text-[13px] text-[#4B4B4B] leading-snug line-clamp-1'>{cat.category_desc}</p>
+                                    )}
+                                    <span className='mt-auto pt-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8902F]'>
+                                        Explore <ArrowRight className='w-3.5 h-3.5 transition-transform group-hover:translate-x-1' />
+                                    </span>
                                 </div>
-                            </>
-                        ) : (
-                            <div className="text-center py-12 text-scroll-text/50 text-sm">
-                                No categories found for this product type.
-                            </div>
-                        )}
-                    </div>
+                            </Link>
+                        ))}
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
 

@@ -113,9 +113,9 @@ function SearchContent() {
   };
 
   return (
-    <div className="bg-[#081529] min-h-screen text-white pt-28 pb-20 px-6 md:px-12 lg:px-20">
-      <div className="max-w-[1400px] mx-auto">
-        <h1 className="text-4xl md:text-5xl font-instrumentserif tracking-wider text-[#A37646] mb-4 uppercase">
+    <div className="bg-[#F8F4EC] min-h-screen text-[#0C1A3A] pt-28 pb-20 px-6 md:px-12 lg:px-20">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-instrumentserif text-[#0C1A3A] mb-4">
           Search Results
         </h1>
         
@@ -124,12 +124,12 @@ function SearchContent() {
           {activeFilters.map((filter, idx) => (
             <div 
               key={`${filter.key}-${idx}`}
-              className="flex items-center gap-2 px-4 py-2 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300"
+              className="flex items-center gap-2 px-4 py-2 bg-white border border-[#0C1A3A]/15 rounded-full text-sm text-[#0C1A3A]"
             >
               <span>{filter.label}</span>
               <button 
                 onClick={() => removeFilter(filter.key, filter.value)}
-                className="w-5 h-5 rounded-full hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+                className="w-5 h-5 rounded-full hover:bg-[#0C1A3A]/10 flex items-center justify-center text-[#0C1A3A]/50 hover:text-[#0C1A3A] transition-colors"
               >
                 <X size={14} />
               </button>
@@ -138,7 +138,7 @@ function SearchContent() {
           {activeFilters.length > 0 && (
              <button 
                 onClick={() => router.push('/search')}
-                className="text-xs uppercase tracking-widest text-gray-500 hover:text-[#D4AF37] transition-colors ml-2"
+                className="text-xs uppercase tracking-widest text-[#4B4B4B] hover:text-[#B8902F] transition-colors ml-2"
               >
                 Clear All
              </button>
@@ -150,24 +150,24 @@ function SearchContent() {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 animate-pulse">
             {[1,2,3,4,5,6,7,8].map(i => (
               <div key={i} className="space-y-4">
-                <div className="w-full aspect-[3/4] bg-white/5 rounded-xl"></div>
-                <div className="h-4 w-3/4 bg-white/5 rounded"></div>
-                <div className="h-4 w-1/2 bg-white/5 rounded"></div>
+                <div className="w-full aspect-[3/4] bg-[#0C1A3A]/[0.06] rounded-xl"></div>
+                <div className="h-4 w-3/4 bg-[#0C1A3A]/[0.06] rounded"></div>
+                <div className="h-4 w-1/2 bg-[#0C1A3A]/[0.06] rounded"></div>
               </div>
             ))}
           </div>
         ) : products.length > 0 ? (
           <>
-            <p className="text-sm uppercase tracking-widest text-gray-400 mb-8">Showing {products.length} Products</p>
+            <p className="text-sm uppercase tracking-widest text-[#4B4B4B] mb-8">Showing {products.length} Products</p>
             <Products list={products} />
           </>
         ) : (
           <div className="flex flex-col items-center justify-center py-32 text-center">
-            <div className="w-20 h-20 rounded-full bg-white/5 flex items-center justify-center mb-6 border border-white/10 shadow-[0_0_30px_rgba(163,118,70,0.1)]">
-              <Search className="text-[#A37646]" size={32} />
+            <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mb-6 border border-[#0C1A3A]/10 shadow-sm">
+              <Search className="text-[#B8902F]" size={32} />
             </div>
-            <h3 className="text-2xl font-instrumentserif tracking-wider text-white mb-3 uppercase">No products found</h3>
-            <p className="text-gray-400 max-w-md mx-auto">
+            <h3 className="text-2xl font-instrumentserif text-[#0C1A3A] mb-3">No products found</h3>
+            <p className="text-[#4B4B4B] max-w-md mx-auto">
               We couldn't find any products matching your current filters. Try removing some filters or adjusting your search criteria.
             </p>
           </div>
@@ -179,7 +179,7 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#081529] flex items-center justify-center text-[#A37646] font-instrumentserif text-2xl uppercase tracking-widest animate-pulse">Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F4EC] flex items-center justify-center text-[#B8902F] font-instrumentserif text-2xl uppercase tracking-widest animate-pulse">Loading...</div>}>
       <SearchContent />
     </Suspense>
   );

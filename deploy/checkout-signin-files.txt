@@ -1,0 +1,6 @@
+client/app/(withHeadFoot)/cart/page.tsx
+client/app/(withHeadFoot)/order-summary/page.tsx
+client/app/(withHeadFoot)/payment/page.tsx
+client/app/(withHeadFoot)/payment-failed/page.tsx
+client/pages/authorization/SignInHero.tsx
+client/components/Header.tsx

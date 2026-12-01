@@ -1,7 +1,8 @@
 "use client";
 import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
-import { Wind, Feather, Leaf } from 'lucide-react'
+import { Tag, Gem, Sparkles } from 'lucide-react'
+import SectionHeading from '../../components/home/SectionHeading'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
@@ -20,14 +21,14 @@ interface WhyLinenProps {
 
 function WhyLinen({ previewConfig }: WhyLinenProps = {}) {
     const [cmsConfig, setCmsConfig] = useState({
-        section_name: "WHY LINEN",
+        section_name: "Why Choose Us",
         background_image: "/images/home/whylinen.webp",
-        feature_1_title: "Comfort That Lasts",
-        feature_1_description: "True comfort is something you notice from the moment you wear it. Our fabrics are chosen to feel light, breathable, and comfortable throughout the day, helping you stay at ease wherever life takes you.",
-        feature_2_title: "Your Identity, Your Style",
-        feature_2_description: "Every man has his own way of dressing. Whether your style is classic, modern, or understated, our fabric collections help you express your personality with confidence.",
-        feature_3_title: "Character In Every Thread",
-        feature_3_description: "Character is built through the choices you make, and what you wear is one of them. Every fabric is selected with care to create shirts that reflect confidence, purpose, and timeless style.",
+        feature_1_title: "Direct Mill Pricing",
+        feature_1_description: "Skip the heavy retail markups and buy straight from the source. We bring you genuine mill-rate pricing on every single meter. Get luxury shirt, kurta, and suit fabrics without the middlemen. Unbeatable value whether you are buying a single cut or in bulk.",
+        feature_2_title: "Unmatched Fabric Quality",
+        feature_2_description: "Every roll is handpicked for superior weave, finish, and durability. Experience breathable pure linens, crisp cottons, and rich suiting blends. Colors that stay vibrant and textures that feel comfortable all day. Tailoring-grade materials crafted to hold a sharp, lasting drape.",
+        feature_3_title: "Curated for Every Occasion",
+        feature_3_description: "From everyday office shirts to festive kurtas and formal suits. Explore timeless solids, classic stripes, and fresh seasonal weaves. Conveniently cut and packed for personal wardrobes and boutiques alike. Fast, reliable doorstep delivery straight from the mill to your tailor.",
         is_enabled: 1
     });
 
@@ -57,62 +58,45 @@ function WhyLinen({ previewConfig }: WhyLinenProps = {}) {
     }
 
     const featuresData = [
-        {
-            id: 1,
-            icon: <Wind className="w-5 h-5 text-[#C49A6C]" strokeWidth={1.5} />,
-            title: activeConfig.feature_1_title,
-            description: activeConfig.feature_1_description
-        },
-        {
-            id: 2,
-            icon: <Feather className="w-5 h-5 text-[#C49A6C]" strokeWidth={1.5} />,
-            title: activeConfig.feature_2_title,
-            description: activeConfig.feature_2_description
-        },
-        {
-            id: 3,
-            icon: <Leaf className="w-5 h-5 text-[#C49A6C]" strokeWidth={1.5} />,
-            title: activeConfig.feature_3_title,
-            description: activeConfig.feature_3_description
-        }
+        { id: 1, Icon: Tag, title: activeConfig.feature_1_title, description: activeConfig.feature_1_description },      // pricing
+        { id: 2, Icon: Gem, title: activeConfig.feature_2_title, description: activeConfig.feature_2_description },      // quality
+        { id: 3, Icon: Sparkles, title: activeConfig.feature_3_title, description: activeConfig.feature_3_description }, // occasions
     ];
 
     return (
-        <section className='w-full flex flex-col'>
-            {/* Top Showcase Banner with Tint Overlay */}
-            <div className='relative w-full aspect-[21/9] min-h-[360px] sm:min-h-[450px] md:min-h-[520px] flex items-center justify-center overflow-hidden px-4'>
-                <Image
-                    src={resolveImageUrl(activeConfig.background_image)}
-                    alt="Why Linen Showcase Background"
-                    fill
-                    priority
-                    className='object-cover object-top -z-20 select-none pointer-events-none'
-                    unoptimized
-                />
-                {/* Visual Matching Overlay Tint */}
-                <div className='absolute inset-0 bg-[#0000008C] -z-10' />
+        <section className='w-full bg-white px-4 sm:px-8 lg:px-16 py-14 md:py-20'>
+            <div className='max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center'>
+                {/* Image with offset gold frame */}
+                <div className='relative mx-2 sm:mx-6 lg:mx-0'>
+                    <div className='absolute -inset-0 translate-x-3 translate-y-3 sm:translate-x-5 sm:translate-y-5 rounded-2xl border border-[#B8902F]/40' />
+                    <div className='relative w-full aspect-[4/3] lg:aspect-[5/6] rounded-2xl overflow-hidden'>
+                        <Image
+                            src={resolveImageUrl(activeConfig.background_image)}
+                            alt={activeConfig.section_name || "Why Linen"}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className='object-cover object-top'
+                            unoptimized
+                        />
+                    </div>
+                </div>
 
-                <span className='text-light font-instrumentserif text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wider uppercase transform scale-y-150 origin-center text-center select-none'>
-                    {activeConfig.section_name}
-                </span>
-            </div>
-            <div className='w-full bg-black-wash text-light px-6 sm:px-12 lg:px-16 py-20 md:py-24 flex justify-center border-t border-white/5'>
-                <div className='w-full grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 lg:gap-16'>
-                    {featuresData.map((item) => (
-                        <div key={item.id} className='flex flex-1 flex-col items-center text-center group select-none'>
-                            <div className='w-12 h-12 rounded-lg bg-primary flex items-center justify-center shadow-inner mb-6 transition-transform duration-300 group-hover:scale-105'>
-                                {item.icon}
+                {/* Reasons */}
+                <div>
+                    <SectionHeading eyebrow="The Fabric Difference" title={activeConfig.section_name} align="left" />
+                    <div className='mt-8 flex flex-col divide-y divide-[#0C1A3A]/10'>
+                        {featuresData.map(({ id, Icon, title, description }) => (
+                            <div key={id} className='flex gap-4 sm:gap-5 py-5 first:pt-0 last:pb-0'>
+                                <div className='w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-full border border-[#B8902F]/30 bg-[#F8F4EC] flex items-center justify-center text-[#B8902F]'>
+                                    <Icon className='w-5 h-5' strokeWidth={1.5} />
+                                </div>
+                                <div>
+                                    <h3 className='font-instrumentserif text-2xl sm:text-[28px] text-[#0C1A3A] leading-tight'>{title}</h3>
+                                    <p className='mt-1.5 text-sm sm:text-base text-[#4B4B4B] leading-relaxed'>{description}</p>
+                                </div>
                             </div>
-
-                            <h3 className='text-2xl sm:text-3xl font-medium tracking-wide text-light mb-3 opacity-95'>
-                                {item.title}
-                            </h3>
-
-                            <p className='text-Pinball text-base sm:text-lg font-normal leading-relaxed tracking-wide max-w-sm opacity-80 mt-4'>
-                                {item.description}
-                            </p>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
@@ -120,4 +104,3 @@ function WhyLinen({ previewConfig }: WhyLinenProps = {}) {
 }
 
 export default WhyLinen
-
